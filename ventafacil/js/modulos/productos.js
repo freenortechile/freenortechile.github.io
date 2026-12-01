@@ -758,6 +758,24 @@ function cargarExcel() {
 // Entrega un archivo binario: en iPhone abre «Compartir» (Guardar en Archivos, WhatsApp…), en lo demás lo descarga
 async function entregarArchivo(nombre, blob) {
 
+    // App de Android (.apk): se guarda en el celular y se abre el menú de compartir
+    const cap = window.Capacitor;
+    if (cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+        try {
+            const base64 = await new Promise((resolver, rechazar) => {
+                const lector = new FileReader();
+                lector.onload = () => resolver(String(lector.result).split(",")[1] || "");
+                lector.onerror = () => rechazar(new Error("No se pudo preparar el archivo."));
+                lector.readAsDataURL(blob);
+            });
+            const guardado = await cap.Plugins.Filesystem.writeFile({ path: "archivos/" + nombre, data: base64, directory: "CACHE", recursive: true });
+            await cap.Plugins.Share.share({ title: nombre, text: nombre, files: [guardado.uri], dialogTitle: "Guardar o enviar el archivo" });
+        } catch (error) {
+            if (!/cancel|abort|dismiss/i.test(String((error && error.message) || error))) throw error;
+        }
+        return;
+    }
+
     try {
         const archivo = new File([blob], nombre, { type: blob.type });
         if (esIOS() && navigator.canShare && navigator.canShare({ files: [archivo] })) {
