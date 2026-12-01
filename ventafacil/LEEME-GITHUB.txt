@@ -1,0 +1,23 @@
+VentaFácil 1.3 en GitHub Pages (fotos compartidas entre equipos)
+=================================================================
+
+Dirección (Android, iPhone y computador):
+  https://freenortechile.github.io/ventafacil/
+
+Instalar
+  - Android: abrir la dirección en Chrome > menú ⋮ > "Instalar app" (o "Agregar a pantalla principal").
+  - iPhone: abrir en Safari > botón Compartir > "Agregar a inicio".
+  - Computador: Chrome o Edge > ícono de instalar en la barra de direcciones.
+
+Nube de la tienda (todos los equipos con los mismos datos y FOTOS)
+  - Equipo principal: Configuración / nube de la barra > "Conectar con la nube" >
+    correo de la tienda + clave (marcar "crear la cuenta" solo la primera vez) y
+    confirmar el correo que llega a la bandeja de entrada.
+  - Otros equipos: en la bienvenida, "Unir este celular a la tienda" con el MISMO correo y clave.
+  - Las fotos se suben aparte y en grupos chicos; si fallan, lo demás sigue sincronizando
+    y en el cuadro de la nube aparece "Fotos: ..." con el motivo.
+
+Importante
+  - Esta copia guarda sus datos con nombres propios (vftienda_) para no mezclarse con
+    la demostración de VentaFácil que está en este mismo sitio (demos/articulos).
+  - Para actualizar: cambiar los archivos y subir el número en sw.js (vftienda-v2, v3...).

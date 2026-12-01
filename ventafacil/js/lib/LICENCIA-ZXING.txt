@@ -1,0 +1,3 @@
+zxing-browser 0.1.5 (https://github.com/zxing-js/browser)
+Licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Se incluye sin modificaciones para leer códigos de barras con la cámara sin necesitar internet.

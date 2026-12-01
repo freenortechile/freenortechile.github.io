@@ -1,0 +1,25 @@
+/* VentaFácil — tema rosa (solo la app de Android) */
+:root {
+    --azul: #db2777;
+    --azul-hover: #be185d;
+    --azul-oscuro: #9d174d;
+    --azul-claro: #fdf2f8;
+    --azul-borde: #fbcfe8;
+    --morado: #a21caf;
+    --morado-fondo: #fae8ff;
+    --fondo: #fdf4f8;
+}
+
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18); }
+.resultado:hover { box-shadow: 0 2px 8px rgba(219, 39, 119, 0.10); }
+
+:root[data-tema="oscuro"] {
+    --azul: #f472b6;
+    --azul-hover: #ec4899;
+    --azul-oscuro: #fbcfe8;
+    --azul-claro: #3b1226;
+    --azul-borde: #831843;
+    --morado: #e879f9;
+    --morado-fondo: #3b1244;
+    --fondo: #140b10;
+}
