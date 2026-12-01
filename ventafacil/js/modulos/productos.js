@@ -167,9 +167,200 @@ const Productos = {
 
     exportar() {
 
+        const conFoto = Datos.productos().filter(p => Fotos.producto(p.id)).length;
+
+        abrirModal({
+            titulo: "Exportar productos",
+            clase: "angosto",
+            html: `
+                <p class="texto-2" style="margin:0 0 10px">La planilla de Excel lleva la foto de cada producto (${numero(conFoto)} con foto). Se puede abrir y editar en Excel, y al importarla en otro celular, iPhone o computador se cargan también las fotos.</p>
+                <p class="chico texto-3" style="margin:0">El CSV es la planilla simple de siempre, sin fotos.</p>`,
+            botones: [
+                { texto: "CSV sin fotos", accion: cerrar => { cerrar(); this.exportarCSV(); } },
+                {
+                    texto: "Excel con fotos",
+                    clase: "btn-primario",
+                    icono: "descargar",
+                    accion: async cerrar => {
+                        try {
+                            avisar("Preparando la planilla…");
+                            await this.exportarExcel();
+                            cerrar();
+                        } catch (error) {
+                            avisar(error.message || String(error), "error");
+                        }
+                    }
+                }
+            ]
+        });
+    },
+
+
+    exportarCSV() {
+
         const filas = [this.COLUMNAS.map(c => c[1])].concat(Datos.productos().map(p => this.COLUMNAS.map(([k]) => k === "codigosAlternativos" ? Codigos.de(p).slice(1).join("|") : p[k] ?? "")));
 
         descargarArchivo("productos.csv", aCSV(filas), "text/csv");
+    },
+
+
+    // Planilla .xlsx con la foto de cada producto en la última columna
+    async exportarExcel() {
+
+        const ExcelJS = await cargarExcel();
+        const libro = new ExcelJS.Workbook();
+        libro.creator = SISTEMA.nombre;
+
+        const hoja = libro.addWorksheet("Productos", { views: [{ state: "frozen", ySplit: 1 }] });
+        const anchos = { nombre: 42, categoria: 16, marca: 16, codigoBarras: 18, codigosAlternativos: 22, foto: 9 };
+        const columnas = this.COLUMNAS.concat([["foto", "Foto"]]);
+
+        hoja.columns = columnas.map(([k, t]) => ({ header: t, key: k, width: anchos[k] || 12 }));
+        hoja.getRow(1).font = { bold: true };
+        hoja.getColumn("codigoBarras").numFmt = "@";
+        hoja.getColumn("codigosAlternativos").numFmt = "@";
+
+        let conFoto = 0;
+
+        Datos.productos().forEach(p => {
+
+            const valores = {};
+            this.COLUMNAS.forEach(([k]) => {
+                valores[k] = k === "codigosAlternativos" ? Codigos.de(p).slice(1).join("|")
+                    : k === "codigoBarras" ? String(p[k] ?? "")
+                    : p[k] ?? "";
+            });
+
+            const fila = hoja.addRow(valores);
+            fila.alignment = { vertical: "middle" };
+
+            const foto = Fotos.producto(p.id);
+            const tipo = foto && /^data:image\/(jpeg|jpg|png);base64,/.exec(foto);
+
+            if (tipo) {
+                const imagen = libro.addImage({ base64: foto, extension: tipo[1] === "png" ? "png" : "jpeg" });
+                fila.height = 48;
+                const c = columnas.length - 1, r = fila.number - 1;
+                hoja.addImage(imagen, { tl: { col: c + 0.08, row: r + 0.06 }, br: { col: c + 0.92, row: r + 0.94 }, editAs: "oneCell" });
+                conFoto++;
+            }
+        });
+
+        const datos = await libro.xlsx.writeBuffer();
+        const nombre = "productos-con-fotos-" + hoyISO() + ".xlsx";
+
+        await entregarArchivo(nombre, new Blob([datos], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+
+        avisar(`Planilla lista: ${plural(Datos.productos().length, "producto", "productos")}, ${numero(conFoto)} con foto.`);
+    },
+
+
+    // Lee la primera hoja de un .xlsx: filas de texto y las fotos que hay en cada fila
+    async leerExcel(archivo) {
+
+        const ExcelJS = await cargarExcel();
+        const libro = new ExcelJS.Workbook();
+
+        await libro.xlsx.load(await archivo.arrayBuffer());
+
+        const hoja = libro.worksheets[0];
+        if (!hoja) throw new Error("La planilla no tiene hojas.");
+
+        const texto = v => {
+            if (v === null || v === undefined) return "";
+            if (v instanceof Date) return v.toISOString().slice(0, 10);
+            if (typeof v === "object") {
+                if (v.richText) return v.richText.map(t => t.text).join("");
+                if (v.text !== undefined) return texto(v.text);
+                if (v.result !== undefined) return texto(v.result);
+                return "";
+            }
+            if (typeof v === "number") return Number.isInteger(v) ? v.toFixed(0) : String(v);
+            return String(v);
+        };
+
+        const filas = [];
+        const ultimaColumna = hoja.columnCount;
+
+        hoja.eachRow({ includeEmpty: true }, (fila, n) => {
+            const valores = [];
+            for (let c = 1; c <= ultimaColumna; c++) valores.push(texto(fila.getCell(c).value));
+            filas[n - 1] = valores;
+        });
+
+        for (let i = 0; i < filas.length; i++) if (!filas[i]) filas[i] = [];
+
+        // la foto se asigna a la fila donde queda su centro
+        const fotosFila = new Map();
+
+        hoja.getImages().forEach(img => {
+            const r = img.range || {};
+            const filaDe = a => a ? Number(a.nativeRow ?? Math.floor(a.row)) : NaN;
+            const arriba = filaDe(r.tl);
+            if (isNaN(arriba)) return;
+            const abajo = filaDe(r.br);
+            const fila = isNaN(abajo) ? arriba : Math.floor((arriba + abajo) / 2);
+            const datos = libro.getImage(Number(img.imageId));
+            if (datos && datos.buffer && !fotosFila.has(fila)) fotosFila.set(fila, { buffer: datos.buffer, ext: datos.extension || "jpeg" });
+        });
+
+        return { filas, fotosFila };
+    },
+
+
+    // Foto que viene en la planilla → dataURL liviana (si ya es una JPG chica se usa tal cual)
+    async fotoDePlanilla(imagen) {
+
+        const bytes = imagen.buffer instanceof Uint8Array ? imagen.buffer : new Uint8Array(imagen.buffer);
+        const ext = String(imagen.ext || "jpeg").toLowerCase().replace("jpg", "jpeg");
+
+        if (ext === "jpeg" && bytes.length <= 150000) {
+            let binario = "";
+            for (let i = 0; i < bytes.length; i += 0x8000) binario += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            return "data:image/jpeg;base64," + btoa(binario);
+        }
+
+        return reducirImagen(new Blob([bytes], { type: "image/" + ext }), 500, "image/jpeg", 0.75);
+    },
+
+
+    // Respaldo (.json) de otro equipo: toma solo las fotos y las pone en los productos que coinciden
+    async fotosDesdeRespaldo(archivo) {
+
+        let respaldo;
+
+        try { respaldo = JSON.parse(await leerArchivoTexto(archivo)); } catch (e) { throw new Error("El archivo no es un respaldo válido."); }
+
+        const fotos = respaldo && respaldo.fotos;
+        if (!fotos || typeof fotos !== "object" || !Object.keys(fotos).length) throw new Error("Ese respaldo no trae fotos.");
+
+        const productos = Datos.productos();
+        const locales = new Map(productos.map(p => [String(p.id), p]));
+        const otros = respaldo.datos && Array.isArray(respaldo.datos.productos) ? respaldo.datos.productos : [];
+        const delRespaldo = new Map(otros.map(p => [String(p.id), p]));
+        const r = { puestas: 0, iguales: 0, sinProducto: 0 };
+
+        for (const [clave, dato] of Object.entries(fotos)) {
+
+            if (!clave.startsWith("p:") || typeof dato !== "string" || !dato.startsWith("data:image")) continue;
+
+            const id = clave.slice(2);
+            const origen = delRespaldo.get(id);
+            let destino = locales.get(id) || null;
+
+            if (!destino && origen) {
+                destino = Codigos.de(origen).map(c => Codigos.buscar(c, null, productos)).find(Boolean)
+                    || productos.find(p => normalizar(p.nombre) === normalizar(origen.nombre || "")) || null;
+            }
+
+            if (!destino) { r.sinProducto++; continue; }
+            if (Fotos.producto(destino.id) === dato) { r.iguales++; continue; }
+
+            await Fotos.guardar("p:" + destino.id, dato);
+            r.puestas++;
+        }
+
+        return r;
     },
 
 
@@ -180,13 +371,14 @@ const Productos = {
             clase: "ancho",
             html: `
                 <ol style="margin:0 0 16px;padding-left:20px;line-height:1.9">
-                    <li>Descargue la plantilla y ábrala en Excel.</li>
-                    <li>Complete una fila por producto (Nombre y Precio son obligatorios).</li>
-                    <li>Guárdela como <strong>CSV (delimitado por punto y coma)</strong> y súbala aquí.</li>
+                    <li>Descargue la plantilla (o use <strong>Exportar → Excel con fotos</strong> de otro equipo) y ábrala en Excel.</li>
+                    <li>Complete una fila por producto (Nombre y Precio son obligatorios). Para agregar una foto en Excel: <em>Insertar → Imágenes → Colocar sobre las celdas</em>, en la columna Foto de esa fila.</li>
+                    <li>Guárdela tal cual (<strong>.xlsx</strong>) o como CSV, y súbala aquí.</li>
                 </ol>
                 <button class="btn" type="button" id="ipPlantilla">${icono("descargar")} Descargar plantilla</button>
-                <div class="campo" style="margin-top:16px"><label for="ipArchivo">Archivo CSV</label><input type="file" id="ipArchivo" accept=".csv,text/csv"></div>
-                <div class="mensaje-info" style="margin-top:14px">Si el producto ya existe (mismo código o mismo nombre) se actualiza el precio y solo los datos que vengan escritos: lo que deje en blanco no se borra. Un código nuevo se suma como alternativo y no reemplaza al actual. Varios códigos alternativos van separados con <strong>|</strong>. El stock de los existentes no cambia.</div>
+                <div class="campo" style="margin-top:16px"><label for="ipArchivo">Planilla Excel (.xlsx), CSV o respaldo (.json)</label><input type="file" id="ipArchivo" accept=".xlsx,.csv,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+                <div class="mensaje-info" style="margin-top:14px">Si el producto ya existe (mismo código o mismo nombre) se actualiza el precio y solo los datos que vengan escritos: lo que deje en blanco no se borra. Un código nuevo se suma como alternativo y no reemplaza al actual. Varios códigos alternativos van separados con <strong>|</strong>. El stock de los existentes no cambia. Las fotos de la planilla reemplazan la foto del producto.</div>
+                <div class="mensaje-aviso" style="margin-top:10px">¿Las fotos están en un equipo con versión antigua? Allí descargue <strong>Configuración → Respaldo</strong> y suba ese archivo .json aquí: se copian <strong>solo las fotos</strong>, sin tocar productos, ventas ni caja.</div>
                 <div id="ipResultado" style="margin-top:14px"></div>
             `,
             alAbrir: raiz => {
@@ -206,11 +398,32 @@ const Productos = {
                         const archivo = $("#ipArchivo", raiz).files[0];
                         const resultado = $("#ipResultado", raiz);
 
-                        if (!archivo) { resultado.innerHTML = '<div class="mensaje-error">Elija el archivo CSV.</div>'; return; }
+                        if (!archivo) { resultado.innerHTML = '<div class="mensaje-error">Elija el archivo.</div>'; return; }
 
                         try {
 
-                            const filas = leerCSV(await leerArchivoTexto(archivo));
+                            const nombreArchivo = String(archivo.name || "").toLowerCase();
+
+                            if (nombreArchivo.endsWith(".json")) {
+                                resultado.innerHTML = '<div class="chico texto-2">Copiando fotos del respaldo…</div>';
+                                const r = await this.fotosDesdeRespaldo(archivo);
+                                this.pintar();
+                                resultado.innerHTML = `<div class="mensaje-info"><strong>${numero(r.puestas)}</strong> fotos copiadas · ${numero(r.iguales)} ya estaban${r.sinProducto ? ` · <span class="rojo">${numero(r.sinProducto)} sin producto que coincida</span>` : ""}</div>`;
+                                if (!r.sinProducto) { cerrar(); avisar(`Listo: ${numero(r.puestas)} fotos copiadas.`); }
+                                return;
+                            }
+
+                            let filas;
+                            let fotosFila = new Map();
+
+                            if (nombreArchivo.endsWith(".xlsx")) {
+                                resultado.innerHTML = '<div class="chico texto-2">Leyendo la planilla…</div>';
+                                ({ filas, fotosFila } = await this.leerExcel(archivo));
+                            } else if (nombreArchivo.endsWith(".xls")) {
+                                throw new Error("Ese es el formato antiguo de Excel (.xls). En Excel use Guardar como → Libro de Excel (.xlsx).");
+                            } else {
+                                filas = leerCSV(await leerArchivoTexto(archivo));
+                            }
 
                             if (filas.length < 2) throw new Error("El archivo no tiene filas con datos.");
 
@@ -222,10 +435,13 @@ const Productos = {
                             if (col.nombre === undefined || col.precio === undefined) throw new Error('Faltan las columnas "Nombre" y "Precio". Use la plantilla.');
 
                             const productos = Datos.productos();
-                            let nuevos = 0, actualizados = 0, codigosNuevos = 0;
+                            let nuevos = 0, actualizados = 0, codigosNuevos = 0, fotosNuevas = 0;
                             const errores = [];
+                            const conFoto = [];
 
                             filas.slice(1).forEach((f, n) => {
+
+                                if (!f.some(c => String(c ?? "").trim() !== "")) return;   // fila vacía
 
                                 const v = k => col[k] === undefined ? "" : String(f[col[k]] ?? "").trim();
                                 const nombre = v("nombre");
@@ -273,16 +489,30 @@ const Productos = {
 
                                 if (existente) actualizados++;
                                 else { productos.push(producto); nuevos++; }
+
+                                if (fotosFila.has(n + 1)) conFoto.push({ producto, imagen: fotosFila.get(n + 1) });
                             });
 
                             Datos.guardarProductos(productos);
+
+                            for (let i = 0; i < conFoto.length; i++) {
+                                const { producto, imagen } = conFoto[i];
+                                resultado.innerHTML = `<div class="chico texto-2">Guardando fotos… ${i + 1} de ${conFoto.length}</div>`;
+                                try {
+                                    const url = await this.fotoDePlanilla(imagen);
+                                    if (Fotos.producto(producto.id) !== url) { await Fotos.guardar("p:" + producto.id, url); fotosNuevas++; }
+                                } catch (e) {
+                                    errores.push(`La foto de «${producto.nombre}» no se pudo leer.`);
+                                }
+                            }
+
                             this.pintar();
 
-                            resultado.innerHTML = `<div class="mensaje-info"><strong>${nuevos}</strong> nuevos · <strong>${actualizados}</strong> actualizados${codigosNuevos ? ` · ${plural(codigosNuevos, "código agregado", "códigos agregados")}` : ""}${errores.length ? ` · <span class="rojo">${errores.length} con aviso</span><br><span class="chico">${errores.slice(0, 5).map(esc).join("<br>")}</span>` : ""}</div>`;
+                            resultado.innerHTML = `<div class="mensaje-info"><strong>${nuevos}</strong> nuevos · <strong>${actualizados}</strong> actualizados${codigosNuevos ? ` · ${plural(codigosNuevos, "código agregado", "códigos agregados")}` : ""}${fotosNuevas ? ` · ${plural(fotosNuevas, "foto", "fotos")}` : ""}${errores.length ? ` · <span class="rojo">${errores.length} con aviso</span><br><span class="chico">${errores.slice(0, 5).map(esc).join("<br>")}</span>` : ""}</div>`;
 
                             if (!errores.length) {
                                 cerrar();
-                                avisar(`Importación lista: ${nuevos} nuevos, ${actualizados} actualizados.`);
+                                avisar(`Importación lista: ${nuevos} nuevos, ${actualizados} actualizados${fotosNuevas ? `, ${fotosNuevas} fotos` : ""}.`);
                             }
 
                         } catch (error) {
@@ -505,3 +735,43 @@ Modulos.productos = {
     roles: ["admin", "vendedor", "bodega"],
     render: vista => Productos.render(vista)
 };
+
+
+// ==========================================
+// EXCEL (se carga solo al exportar o importar: pesa cerca de 1 MB)
+// ==========================================
+
+function cargarExcel() {
+
+    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+
+    return new Promise((resolver, rechazar) => {
+        const s = document.createElement("script");
+        s.src = "js/vendor/exceljs.min.js";
+        s.onload = () => window.ExcelJS ? resolver(window.ExcelJS) : rechazar(new Error("No se pudo abrir el lector de Excel."));
+        s.onerror = () => { s.remove(); rechazar(new Error("No se pudo cargar el lector de Excel. Revise la conexión e intente de nuevo.")); };
+        document.head.appendChild(s);
+    });
+}
+
+
+// Entrega un archivo binario: en iPhone abre «Compartir» (Guardar en Archivos, WhatsApp…), en lo demás lo descarga
+async function entregarArchivo(nombre, blob) {
+
+    try {
+        const archivo = new File([blob], nombre, { type: blob.type });
+        if (esIOS() && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            await navigator.share({ files: [archivo], title: nombre });
+            return;
+        }
+    } catch (error) {
+        if (error && error.name === "AbortError") return;
+    }
+
+    const enlace = document.createElement("a");
+    enlace.href = URL.createObjectURL(blob);
+    enlace.download = nombre;
+    document.body.appendChild(enlace);
+    enlace.click();
+    setTimeout(() => { URL.revokeObjectURL(enlace.href); enlace.remove(); }, 1500);
+}

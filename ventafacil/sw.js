@@ -6,7 +6,7 @@
 // Solo borra sus propias versiones viejas (no las de otros sistemas del mismo sitio).
 // ==========================================
 
-const VERSION = "vftienda-v1";
+const VERSION = "vftienda-v2";
 
 const ARCHIVOS = [
     "./",
@@ -41,6 +41,7 @@ const ARCHIVOS = [
     "js/vendor/html2canvas.min.js",
     "js/android-pdf.js",
     "js/vendor/supabase.js",
+    "js/vendor/exceljs.min.js",
     "js/nube-config.js",
     "js/nube.js",
     "iconos/icono-192.png",

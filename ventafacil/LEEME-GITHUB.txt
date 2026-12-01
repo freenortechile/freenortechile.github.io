@@ -1,4 +1,4 @@
-VentaFácil 1.3 en GitHub Pages (fotos compartidas entre equipos)
+VentaFácil 1.4 en GitHub Pages (fotos compartidas y planilla Excel con fotos)
 =================================================================
 
 Dirección (Android, iPhone y computador):
@@ -20,4 +20,4 @@ Nube de la tienda (todos los equipos con los mismos datos y FOTOS)
 Importante
   - Esta copia guarda sus datos con nombres propios (vftienda_) para no mezclarse con
     la demostración de VentaFácil que está en este mismo sitio (demos/articulos).
-  - Para actualizar: cambiar los archivos y subir el número en sw.js (vftienda-v2, v3...).
+  - Para actualizar: cambiar los archivos y subir el número en sw.js (vftienda-v3, v4...).
