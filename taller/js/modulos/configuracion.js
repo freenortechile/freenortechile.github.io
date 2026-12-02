@@ -14,7 +14,7 @@ const Configuracion = {
 
         vista.innerHTML = `
             <div class="pestanas" id="cfPestanas">
-                <button class="pestana" data-pestana="farmacia">${icono("tienda")} <span>Tienda</span></button>
+                <button class="pestana" data-pestana="farmacia">${icono("herramienta")} <span>Taller</span></button>
                 <button class="pestana" data-pestana="comprobante">${icono("impresora")} <span class="texto-largo">Comprobante</span><span class="texto-corto">Impresión</span></button>
                 <button class="pestana" data-pestana="usuarios">${icono("usuarios")} <span>Usuarios</span></button>
                 <button class="pestana" data-pestana="nube">${icono("base")} <span>Nube</span></button>
@@ -67,7 +67,7 @@ const Configuracion = {
 
         $("#cfContenido").innerHTML = `
             <div class="tarjeta" style="max-width:860px">
-                <div class="tarjeta-cabeza"><h3>Datos de la tienda</h3><span class="chico texto-2">Aparecen en el comprobante y los informes</span></div>
+                <div class="tarjeta-cabeza"><h3>Datos del taller</h3><span class="chico texto-2">Aparecen en el comprobante y los informes</span></div>
                 <div class="tarjeta-cuerpo">
                     <div class="fila" style="align-items:flex-start;gap:20px;margin-bottom:18px">
                         <div class="logo-vista" id="cfLogoVista">${c.logo ? `<img src="${c.logo}" alt="Logo">` : icono("tienda")}</div>
@@ -136,7 +136,7 @@ const Configuracion = {
             const rut = $("#cfRut").value.trim();
 
             if (!nombre) {
-                error.textContent = "Escriba el nombre de la tienda.";
+                error.textContent = "Escriba el nombre del taller.";
                 error.classList.remove("oculto");
                 return;
             }
@@ -308,7 +308,7 @@ const Configuracion = {
                     <div class="campo">
                         <label for="ufRol">Rol</label>
                         <select id="ufRol" ${esActual ? "disabled" : ""}>
-                            ${Object.entries(ROLES).map(([k, t]) => `<option value="${k}" ${usuario && usuario.rol === k ? "selected" : ""}>${t}</option>`).join("")}
+                            ${Object.entries(ROLES).map(([k, t]) => `<option value="${k}" ${(usuario ? usuario.rol === k : k === "vendedor") ? "selected" : ""}>${t}</option>`).join("")}
                         </select>
                     </div>
                     ${!usuario ? `
@@ -603,7 +603,7 @@ const Configuracion = {
                 <div class="tarjeta" style="grid-column:1 / -1;border-color:#f5c2c2">
                     <div class="tarjeta-cabeza"><h3 class="rojo">Borrar datos</h3></div>
                     <div class="tarjeta-cuerpo">
-                        <p style="margin-bottom:14px">Elimina productos, ventas, caja y movimientos. Se mantienen los datos de la tienda y los usuarios. Descargue un respaldo antes.</p>
+                        <p style="margin-bottom:14px">Elimina repuestos, ventas, caja, movimientos, clientes, vehículos y órdenes. Se mantienen los datos del taller y los usuarios. Descargue un respaldo antes.</p>
                         <button class="btn btn-peligro" id="ssBorrar">${icono("basura")} Borrar datos de operación</button>
                     </div>
                 </div>
@@ -654,7 +654,20 @@ const Configuracion = {
                 return;
             }
 
-            ["productos", "ventas", "movimientos", "caja", "cierres", "contadores", "carrito", "clientes", "activos", "ordenes", "compras", "precios"].forEach(clave => DB.borrar(clave));
+            const claves = ["productos", "ventas", "movimientos", "caja", "cierres", "contadores", "carrito", "clientes", "activos", "ordenes", "compras", "precios"];
+
+            // con la nube conectada se borra también allá; si no, los datos volverían desde la nube
+            if (Nube.estado().conectado) {
+                try {
+                    avisar("Borrando también en la nube…");
+                    await Nube.borrarEnNube(claves);
+                } catch (error) {
+                    avisar("No se borró nada: " + ((error && error.message) || "no se pudo conectar con la nube") + ".", "error");
+                    return;
+                }
+            }
+
+            claves.forEach(clave => DB.borrar(clave));
 
             try {
                 await Fotos.reemplazarTodas({});

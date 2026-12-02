@@ -30,7 +30,7 @@ const Inicio = {
                     <h1>${saludo}, ${esc(usuario.nombre.split(" ")[0])}</h1>
                     <p class="sub">${esc(fechaLarga().replace(/^./, l => l.toUpperCase()))}</p>
                 </div>
-                <a class="btn btn-primario btn-grande" href="#vender">${icono("carro")} Nueva venta</a>
+                ${typeof Ordenes !== "undefined" && Modulos.ordenes && App.modulosPermitidos().includes("ordenes") ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-grande" href="#vender">${icono("carro")} Nueva venta</a><a class="btn btn-primario btn-grande" href="#ordenes" id="inNuevaOrden">${icono("mas")} Nueva orden</a></div>` : `<a class="btn btn-primario btn-grande" href="#vender">${icono("carro")} Nueva venta</a>`}
             </div>
 
             ${esCelular() && Instalacion.posible() && !DB.leer("avisoInstalarVisto", false) ? `
@@ -97,6 +97,8 @@ const Inicio = {
         const abrir = $("#inAbrirCaja");
 
         if (abrir) abrir.addEventListener("click", () => abrirCajaModal(() => App.refrescar()));
+        const nuevaOrden = $("#inNuevaOrden");
+        if (nuevaOrden) nuevaOrden.addEventListener("click", () => { Ordenes.abrirNueva = true; });
     }
 };
 

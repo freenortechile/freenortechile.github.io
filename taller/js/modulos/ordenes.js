@@ -112,6 +112,9 @@ const Ordenes = {
         });
 
         this.pintar();
+
+        // "Nueva orden" desde Inicio: abre el formulario directo
+        if (this.abrirNueva) { this.abrirNueva = false; setTimeout(() => this.nueva(), 50); }
     },
 
 
@@ -145,22 +148,22 @@ const Ordenes = {
         const hoy = hoyISO();
 
         $("#otTabla").innerHTML = `
-            <div class="tabla-contenedor"><table class="tabla">
+            <div class="tabla-contenedor"><table class="tabla tabla-ot">
                 <thead><tr><th>N°</th><th>Ingreso</th><th>Cliente</th><th>${esc(cfg.objeto.nombre)}</th><th>Estado</th><th>Prometida</th><th class="num">Total</th><th class="num">Saldo</th><th></th></tr></thead>
                 <tbody>${lista.slice(0, 300).map(o => {
                     const t = totalOrden(o);
                     const e = estadoDe(o);
                     const atrasada = ordenAbierta(o) && o.fechaPrometida && o.fechaPrometida < hoy;
                     return `<tr class="${o.estado === "anulada" ? "anulada" : ""}">
-                        <td class="negrita">${numeroOrden(o)}</td>
-                        <td class="nowrap">${fechaCorta(o.fecha)}</td>
-                        <td><div class="celda-titulo">${esc(o.clienteNombre || "—")}</div></td>
-                        <td style="max-width:230px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(o.objetoTitulo)}">${o.etiqueta ? `<strong>${esc(o.etiqueta)}</strong> · ` : ""}${esc(o.objetoTitulo || "—")}</div></td>
-                        <td><span class="badge ${e.clase || ""}">${esc(e.texto)}</span></td>
-                        <td class="nowrap ${atrasada ? "rojo negrita" : ""}">${o.fechaPrometida ? fechaCorta(o.fechaPrometida) : "—"}${atrasada ? " ⚠" : ""}</td>
-                        <td class="num">${t.total ? dinero(t.total) : "—"}</td>
-                        <td class="num ${t.saldo > 0 && o.estado !== "anulada" ? "amarillo negrita" : ""}">${o.estado === "anulada" || o.ventaId ? "—" : t.total ? dinero(t.saldo) : "—"}</td>
-                        <td class="acciones"><button class="btn btn-chico" data-ver="${o.id}">${icono("ojo")} Abrir</button></td>
+                        <td class="negrita ot-num">${numeroOrden(o)}</td>
+                        <td class="nowrap ot-ing">${fechaCorta(o.fecha)}</td>
+                        <td class="ot-cli"><div class="celda-titulo">${esc(o.clienteNombre || "—")}</div></td>
+                        <td class="ot-veh" style="max-width:230px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(o.objetoTitulo)}">${o.etiqueta ? `<strong>${esc(o.etiqueta)}</strong> · ` : ""}${esc(o.objetoTitulo || "—")}</div></td>
+                        <td class="ot-est"><span class="badge ${e.clase || ""}">${esc(e.texto)}</span></td>
+                        <td class="nowrap ot-pro ${atrasada ? "rojo negrita" : ""}">${o.fechaPrometida ? fechaCorta(o.fechaPrometida) : "—"}${atrasada ? " ⚠" : ""}</td>
+                        <td class="num ot-tot">${t.total ? dinero(t.total) : "—"}</td>
+                        <td class="num ot-sal ${t.saldo > 0 && o.estado !== "anulada" ? "amarillo negrita" : ""}">${o.estado === "anulada" || o.ventaId ? "—" : t.total ? dinero(t.saldo) : "—"}</td>
+                        <td class="acciones ot-acc"><button class="btn btn-chico" data-ver="${o.id}">${icono("ojo")} Abrir</button></td>
                     </tr>`;
                 }).join("")}</tbody>
             </table></div>
@@ -458,7 +461,7 @@ const Ordenes = {
                     ${filaDato("Cliente", cliente.nombre)}${filaDato("Teléfono", cliente.telefono)}
                     ${filaDato(o.nombre, tituloActivo(activo) || orden.objetoTitulo)}${tc.objeto ? filaDato(o.etiquetaClave || "Dato", etiquetaActivo(activo)) : ""}
                     ${filaDato("Ingreso", fechaHora(orden.fecha))}${filaDato("Recibió", orden.usuarioNombre)}
-                    ${(tc.camposOrden || []).map(c => filaDato(c.etiqueta, c.tipo === "fecha" && orden.extra && orden.extra[c.id] ? fechaCorta(orden.extra[c.id]) : orden.extra && orden.extra[c.id])).join("")}
+                    ${(tc.camposOrden || []).map(c => filaDato(c.etiqueta, c.tipo === "fecha" && orden.extra && orden.extra[c.id] ? fechaCorta(orden.extra[c.id]) : c.tipo === "numero" && /km/i.test(c.id) && orden.extra && Number(orden.extra[c.id]) ? numero(orden.extra[c.id]) + " km" : orden.extra && orden.extra[c.id])).join("")}
                 </div>
 
                 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
@@ -573,7 +576,18 @@ const Ordenes = {
             pintar();
         };
 
+        // falla y diagnóstico se guardan mientras se escribe (antes se perdían al cerrar con Esc)
+        let tGuardarTexto = null;
+        const guardarTexto = el => {
+            clearTimeout(tGuardarTexto);
+            tGuardarTexto = setTimeout(() => {
+                const campo = el.id === "otProb" ? "problema" : "diagnostico";
+                if (Datos.orden(id) && Datos.orden(id)[campo] !== el.value.trim()) guardar(x => { x[campo] = el.value.trim(); });
+            }, 500);
+        };
+
         raiz.addEventListener("input", ev => {
+            if (ev.target.id === "otProb" || ev.target.id === "otDiag") { guardarTexto(ev.target); return; }
             if (ev.target.id === "otBuscaProd") { busquedaTexto = ev.target.value; mostrarProductos(); }
             if (ev.target.dataset.precio !== undefined || ev.target.id === "otDesc" || ev.target.id === "otMoPrecio") {
                 ev.target.value = ev.target.value.trim() ? numero(aEntero(ev.target.value)) : "";
@@ -886,8 +900,10 @@ const Ordenes = {
         const o = tc.objeto || { campos: [] };
         const titulos = { ingreso: "COMPROBANTE DE INGRESO", presupuesto: "PRESUPUESTO", entrega: "COMPROBANTE DE ENTREGA" };
 
-        const datosObj = (o.campos || []).map(c => activo && activo.datos && activo.datos[c.id] ? `<tr><td>${esc(c.etiqueta)}</td><td class="d">${esc(activo.datos[c.id])}</td></tr>` : "").join("");
-        const datosOrden = (tc.camposOrden || []).map(c => orden.extra && orden.extra[c.id] ? `<tr><td>${esc(c.etiqueta)}</td><td class="d">${esc(c.tipo === "fecha" ? fechaCorta(orden.extra[c.id]) : orden.extra[c.id])}</td></tr>` : "").join("");
+        // kilometrajes con punto de miles (62.000); el año queda igual
+        const valorCampo = (c, v) => c.tipo === "numero" && /km/i.test(c.id) && Number(v) ? numero(Number(v)) : v;
+        const datosObj = (o.campos || []).map(c => activo && activo.datos && activo.datos[c.id] ? `<tr><td>${esc(c.etiqueta)}</td><td class="d">${esc(valorCampo(c, activo.datos[c.id]))}</td></tr>` : "").join("");
+        const datosOrden = (tc.camposOrden || []).map(c => orden.extra && orden.extra[c.id] ? `<tr><td>${esc(c.etiqueta)}</td><td class="d">${esc(c.tipo === "fecha" ? fechaCorta(orden.extra[c.id]) : valorCampo(c, orden.extra[c.id]))}</td></tr>` : "").join("");
 
         const cuerpo = `
             ${Impresion.cabecera(config)}
@@ -923,7 +939,8 @@ const Ordenes = {
             <div class="centro peq">Documento interno, no válido como boleta</div>
         `;
 
-        imprimirHTML(Impresion.ticket(cuerpo, config.anchoPapel));
+        const nombreDoc = { ingreso: "Ingreso", presupuesto: "Presupuesto", entrega: "Entrega" }[modo] || "Comprobante";
+        imprimirHTML(Impresion.ticket(cuerpo, config.anchoPapel).replace("<title>Comprobante</title>", `<title>${nombreDoc}</title>`));
     },
 
 
@@ -956,6 +973,7 @@ const Ordenes = {
 
 Modulos.ordenes = {
     titulo: (window.RUBRO && RUBRO.ordenes && RUBRO.ordenes.menu) || "Órdenes",
+    corto: "Órdenes",
     icono: "herramienta",
     roles: ["admin", "vendedor"],
     render: vista => Ordenes.render(vista)

@@ -13,7 +13,7 @@ const Impresion = {
         return `
             <div class="cab ${centrado ? "centro" : ""}">
                 ${config.logo ? `<img src="${config.logo}" class="logo" alt="">` : ""}
-                <div class="nombre">${esc(config.nombre || "Tienda")}</div>
+                <div class="nombre">${esc(config.nombre || "Taller")}</div>
                 ${config.razonSocial ? `<div>${esc(config.razonSocial)}</div>` : ""}
                 ${config.rut ? `<div>RUT ${esc(config.rut)}</div>` : ""}
                 ${config.direccion ? `<div>${esc(config.direccion)}${config.comuna ? ", " + esc(config.comuna) : ""}</div>` : ""}

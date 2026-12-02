@@ -294,6 +294,16 @@ const Nube = (function () {
         const lista = DB.leer(col, []);
         const i = lista.findIndex(r => idDe(col, r) === id);
 
+        // registro borrado en otro equipo ("Borrar datos de operación"): se quita aquí también
+        if (datos && datos._borrado) {
+            delete estado.hashes[col][id];
+            guardarEstado(estado);
+            if (i < 0) return false;
+            lista.splice(i, 1);
+            escribirLocal(col, lista);
+            return true;
+        }
+
         if (i >= 0) {
             const sinSubir = hash(canon(lista[i])) !== estado.hashes[col][id];
             if (sinSubir && !forzar) return false;
@@ -435,6 +445,34 @@ const Nube = (function () {
 
     function alCambiar(f) { escuchas.push(f); }
 
+    // Marca como borrados en la nube los registros de estas colecciones (antes de borrarlos aquí),
+    // para que no vuelvan a aparecer ni sigan en los otros equipos.
+    async function borrarEnNube(colecciones) {
+
+        if (!cliente || !usuario) return 0;
+        if (!enLinea) throw new Error("Sin internet: conéctese para borrar también en la nube.");
+
+        const estado = leerEstado();
+        const filas = [];
+
+        colecciones.filter(c => COLECCIONES.includes(c)).forEach(col => {
+            const ids = new Set(Object.keys(estado.hashes[col] || {}));
+            DB.leer(col, []).forEach(r => { const id = idDe(col, r); if (id !== null) ids.add(id); });
+            ids.forEach(id => filas.push({ coleccion: col, id, datos: { _borrado: true, fecha: new Date().toISOString() } }));
+        });
+
+        for (let i = 0; i < filas.length; i += 150) {
+            const { error } = await cliente.from("docs").upsert(filas.slice(i, i + 150), { onConflict: "user_id,coleccion,id" });
+            if (error) throw error;
+        }
+
+        const e = leerEstado();
+        colecciones.forEach(col => { if (e.hashes[col]) e.hashes[col] = {}; });
+        guardarEstado(e);
+
+        return filas.length;
+    }
+
 
     // ---------- enganche con DB: cada guardado avisa a la nube ----------
 
@@ -446,7 +484,7 @@ const Nube = (function () {
     })();
 
 
-    return { iniciar, entrar, salir, sincronizar, primeraSincronizacion, cuentaEnNube, estado, alCambiar, configurada };
+    return { iniciar, entrar, salir, sincronizar, primeraSincronizacion, cuentaEnNube, estado, alCambiar, configurada, borrarEnNube };
 
 })();
 
@@ -457,7 +495,7 @@ const Nube = (function () {
 
 const NubeUI = {
 
-    // cuadro para entrar o crear la cuenta de la tienda
+    // cuadro para entrar o crear la cuenta del taller
     conectar(opciones = {}) {
 
         const primerUso = Boolean(opciones.primerUso);
@@ -467,11 +505,11 @@ const NubeUI = {
             clase: "angosto",
             html: `
                 <p class="texto-2" style="margin:0 0 12px">${primerUso
-                    ? "Use la cuenta de la tienda que ya creó en otro equipo. Se descargarán sus productos, ventas y usuarios."
-                    : "Una sola cuenta para todos los equipos de la tienda (celular y computador). No es el usuario de ventas del sistema."}</p>
-                <div class="campo"><label for="nbCorreo">Correo de la tienda</label><input id="nbCorreo" type="email" autocomplete="username" placeholder="tienda@correo.com"></div>
+                    ? "Use la cuenta del taller que ya creó en otro equipo. Se descargarán sus productos, ventas y usuarios."
+                    : "Una sola cuenta para todos los equipos del taller (celular y computador). No es el usuario de ventas del sistema."}</p>
+                <div class="campo"><label for="nbCorreo">Correo del taller</label><input id="nbCorreo" type="email" autocomplete="username" placeholder="taller@correo.com"></div>
                 <div class="campo" style="margin-top:10px"><label for="nbClave">Contraseña de la nube</label><input id="nbClave" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>
-                ${primerUso ? "" : '<label class="check" style="margin-top:10px"><input type="checkbox" id="nbCrear"> Es la primera vez: crear la cuenta de la tienda</label>'}
+                ${primerUso ? "" : '<label class="check" style="margin-top:10px"><input type="checkbox" id="nbCrear"> Es la primera vez: crear la cuenta del taller</label>'}
                 <div id="nbError" class="mensaje-error oculto" style="margin-top:12px"></div>
             `,
             botones: [
@@ -572,7 +610,7 @@ const NubeUI = {
                             <button class="btn btn-peligro" id="nbDesconectar">Desconectar este equipo</button>
                         </div>`
                     : `
-                        <p class="texto-2" style="margin:0 0 14px">Conecte este equipo a la cuenta de la tienda para ver los mismos datos en el celular y en el computador.</p>
+                        <p class="texto-2" style="margin:0 0 14px">Conecte este equipo a la cuenta del taller para ver los mismos datos en el celular y en el computador.</p>
                         <button class="btn btn-primario" id="nbConectar">Conectar con la nube</button>`}
                     <p class="chico texto-3" style="margin:16px 0 0">No se sincronizan las fotos de productos, el carrito ni la configuración de impresora de cada equipo.</p>
                 </div>

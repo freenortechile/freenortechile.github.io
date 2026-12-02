@@ -304,7 +304,7 @@ function textoVenta(venta) {
     const config = Datos.config();
 
     return [
-        config.nombre || "Tienda",
+        config.nombre || "Taller",
         "Comprobante N° " + String(venta.numero).padStart(6, "0") + " · " + fechaHora(venta.fecha),
         "",
         ...venta.items.map(i => `${i.cantidad} x ${i.nombre}: ${dinero(i.subtotal)}`),

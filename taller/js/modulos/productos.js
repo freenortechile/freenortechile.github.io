@@ -235,21 +235,40 @@ const Productos = {
                             const productos = Datos.productos();
                             let nuevos = 0, actualizados = 0;
                             const errores = [];
+                            const codigosArchivo = new Map();
 
                             filas.slice(1).forEach((f, n) => {
 
                                 const v = k => col[k] === undefined ? "" : String(f[col[k]] ?? "").trim();
                                 const nombre = v("nombre");
                                 const precio = aEntero(v("precio"));
+                                const fila = n + 2;
 
-                                if (!nombre || precio <= 0) { errores.push(`Fila ${n + 2}: falta el nombre o el precio.`); return; }
+                                if (f.every(x => !String(x ?? "").trim())) return;   // fila vacía
+                                if (!nombre || precio <= 0) { errores.push(`Fila ${fila}: falta el nombre o el precio.`); return; }
 
-                                const datos = { nombre, precio, categoria: v("categoria"), marca: v("marca"), codigoBarras: v("codigoBarras").replace(/\s/g, ""), costo: aEntero(v("costo")), stockMinimo: aEntero(v("stockMinimo")), unidad: v("unidad") || UNIDADES[0] };
+                                const codigo = v("codigoBarras").replace(/\s/g, "");
+
+                                // Excel convierte códigos largos a 7,80123E+12: se perdería el código real
+                                if (/^\d+([.,]\d+)?e\+?\d+$/i.test(codigo)) { errores.push(`Fila ${fila} (${nombre}): el código de barras quedó como ${codigo} (Excel lo convirtió). Dé formato de Texto a esa columna y escríbalo de nuevo.`); return; }
+                                if (codigo && codigosArchivo.has(codigo)) { errores.push(`Fila ${fila} (${nombre}): el código ${codigo} ya está en la fila ${codigosArchivo.get(codigo)}.`); return; }
+
+                                const datos = { nombre, precio, categoria: v("categoria"), marca: v("marca"), codigoBarras: codigo, costo: aEntero(v("costo")), stockMinimo: aEntero(v("stockMinimo")), unidad: v("unidad") || UNIDADES[0] };
                                 camposExtra().forEach(c => { if (col[c.id] !== undefined) datos[c.id] = c.tipo === "numero" ? Number(String(v(c.id)).replace(",", ".")) || "" : v(c.id); });
-                                const existente = productos.find(p => (datos.codigoBarras && p.codigoBarras === datos.codigoBarras) || normalizar(p.nombre) === normalizar(nombre));
+
+                                const porCodigo = codigo ? productos.find(p => p.codigoBarras === codigo) : null;
+                                const porNombre = productos.find(p => normalizar(p.nombre) === normalizar(nombre));
+                                if (porCodigo && porNombre && porCodigo !== porNombre) { errores.push(`Fila ${fila} (${nombre}): el código ${codigo} ya es de «${porCodigo.nombre}».`); return; }
+                                const existente = porCodigo || porNombre;
+                                if (codigo) codigosArchivo.set(codigo, fila);
 
                                 if (existente) {
-                                    Object.assign(existente, datos);
+                                    // las celdas vacías no borran lo que ya tenía el producto
+                                    Object.entries(datos).forEach(([k, val]) => {
+                                        const vacio = val === "" || val === null || val === undefined;
+                                        const columnaVacia = col[k] !== undefined && v(k) === "";
+                                        if (k === "nombre" || k === "precio" || (!vacio && !columnaVacia)) existente[k] = val;
+                                    });
                                     actualizados++;
                                 } else {
                                     productos.push(Object.assign({ id: nuevoId(), activo: true, creado: new Date().toISOString(), stock: Math.max(0, Number(v("stock").replace(",", ".")) || 0) }, datos));
@@ -260,7 +279,7 @@ const Productos = {
                             Datos.guardarProductos(productos);
                             this.pintar();
 
-                            resultado.innerHTML = `<div class="mensaje-info"><strong>${nuevos}</strong> nuevos · <strong>${actualizados}</strong> actualizados${errores.length ? ` · <span class="rojo">${errores.length} con error</span>` : ""}</div>`;
+                            resultado.innerHTML = `<div class="mensaje-info"><strong>${nuevos}</strong> nuevos · <strong>${actualizados}</strong> actualizados${errores.length ? ` · <span class="rojo">${errores.length} con error</span>` : ""}</div>${errores.length ? `<div class="mensaje-error" style="margin-top:8px;max-height:180px;overflow:auto">${errores.slice(0, 50).map(esc).join("<br>")}</div>` : ""}`;
 
                             if (!errores.length) {
                                 cerrar();

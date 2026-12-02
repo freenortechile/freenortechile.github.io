@@ -52,7 +52,7 @@ const App = {
         return `
             <div class="acceso-lado">
                 <div class="marca">
-                    <div class="marca-logo">${icono("bolsa")}</div>
+                    <div class="marca-logo">${icono(RUBRO.icono || "bolsa")}</div>
                     ${SISTEMA.nombre}
                 </div>
                 <div>
@@ -78,9 +78,9 @@ const App = {
                 <div class="acceso-form">
                     <div class="acceso-caja">
                         <h2>TallerPro Vendedor</h2>
-                        <p class="sub">Esta aplicación es solo para vendedores. Conéctela con la cuenta de la tienda para descargar productos y usuarios.</p>
+                        <p class="sub">Esta aplicación es solo para vendedores. Conéctela con la cuenta del taller para descargar productos y usuarios.</p>
                         <div class="rejilla">
-                            <button type="button" class="btn btn-primario btn-grande" id="puNube">Conectar con la tienda</button>
+                            <button type="button" class="btn btn-primario btn-grande" id="puNube">Conectar con el taller</button>
                         </div>
                     </div>
                 </div>
@@ -97,12 +97,12 @@ const App = {
                 <div class="acceso-form">
                     <form class="acceso-caja ancha" id="formPrimerUso" novalidate>
                         <h2>Bienvenido</h2>
-                        <p class="sub">Configure su tienda en un minuto. Podrá cambiar estos datos después.</p>
+                        <p class="sub">Configure su taller en un minuto. Podrá cambiar estos datos después.</p>
 
                         <div class="rejilla rejilla-2">
-                            <div class="seccion-form col-todo">Datos de la tienda</div>
+                            <div class="seccion-form col-todo">Datos del taller</div>
                             <div class="campo col-todo">
-                                <label class="requerido" for="puNombre">Nombre de la tienda</label>
+                                <label class="requerido" for="puNombre">Nombre del taller</label>
                                 <input id="puNombre" placeholder="Taller Los Andes" autofocus>
                             </div>
                             <div class="campo">
@@ -187,7 +187,7 @@ const App = {
                 }
 
                 if (rut && !validarRut(rut)) {
-                    mostrarError("El RUT de la tienda no es válido.");
+                    mostrarError("El RUT del taller no es válido.");
                     return;
                 }
 
@@ -265,9 +265,9 @@ const App = {
                     <form class="acceso-caja" id="formIngreso" novalidate>
                         <div class="marca" style="margin-bottom:26px">
                             <div class="marca-logo" style="background:var(--azul);color:#fff;${config.logo ? "background:#fff;border:1px solid var(--borde)" : ""}">
-                                ${config.logo ? `<img src="${config.logo}" alt="">` : icono("bolsa")}
+                                ${config.logo ? `<img src="${config.logo}" alt="">` : icono(RUBRO.icono || "bolsa")}
                             </div>
-                            ${esc(config.nombre || "Tienda")}
+                            ${esc(config.nombre || "Taller")}
                         </div>
 
                         <h2>Ingresar</h2>
@@ -482,16 +482,16 @@ const App = {
         const logo = $("#menuLogo");
 
         logo.classList.toggle("con-imagen", Boolean(config.logo));
-        logo.innerHTML = config.logo ? `<img src="${config.logo}" alt="">` : icono("bolsa");
+        logo.innerHTML = config.logo ? `<img src="${config.logo}" alt="">` : icono(RUBRO.icono || "bolsa");
 
-        $("#menuNombre").textContent = config.nombre || "Tienda";
+        $("#menuNombre").textContent = config.nombre || "Taller";
 
         // En celular, el logo de la tienda va arriba a la izquierda
         const logoBarra = $("#barraLogo");
 
         logoBarra.classList.toggle("con-imagen", Boolean(config.logo));
-        logoBarra.innerHTML = config.logo ? `<img src="${config.logo}" alt="">` : icono("bolsa");
-        logoBarra.title = config.nombre || "Tienda";
+        logoBarra.innerHTML = config.logo ? `<img src="${config.logo}" alt="">` : icono(RUBRO.icono || "bolsa");
+        logoBarra.title = config.nombre || "Taller";
 
         if (usuario) {
             $("#avatarUsuario").textContent = iniciales(usuario.nombre);
@@ -558,13 +558,13 @@ const App = {
         }
 
         const principales =
-            ["inicio", "vender", "ventas", "caja"].filter(nombre => this.modulosPermitidos().includes(nombre));
+            (RUBRO.navInferior || ["inicio", "vender", "ventas", "caja"]).filter(nombre => this.modulosPermitidos().includes(nombre));
 
         nav.innerHTML =
             principales.map(nombre => `
                 <a href="#${nombre}" class="${nombre === actual ? "activo" : ""}">
                     ${icono(Modulos[nombre].icono)}
-                    <span>${esc(Modulos[nombre].menu || Modulos[nombre].titulo)}</span>
+                    <span>${esc(Modulos[nombre].corto || Modulos[nombre].menu || Modulos[nombre].titulo)}</span>
                 </a>
             `).join("") + `
                 <button type="button" id="navMas" class="${principales.includes(actual) ? "" : "activo"}">
@@ -724,14 +724,14 @@ function mostrarCodigoRecuperacion(codigo, alTerminar) {
 
             const texto =
                 `${SISTEMA.nombre} — Código de recuperación\r\n` +
-                `Tienda: ${config.nombre}\r\n` +
+                `Taller: ${config.nombre}\r\n` +
                 `Código: ${codigo}\r\n` +
                 `Generado: ${fechaHora(new Date().toISOString())}\r\n\r\n` +
                 `Úselo en la pantalla de ingreso, en "¿Olvidó su contraseña?".`;
 
             $("#btnDescargarCodigo", raiz).addEventListener(
                 "click",
-                () => descargarArchivo("codigo-recuperacion-tienda.txt", texto, "text/plain")
+                () => descargarArchivo("codigo-recuperacion-taller.txt", texto, "text/plain")
             );
 
             $("#btnImprimirCodigo", raiz).addEventListener(
@@ -772,7 +772,7 @@ function recuperarAcceso() {
     abrirModal({
         titulo: "Recuperar acceso",
         html: `
-            <p style="margin-bottom:14px">Escriba el código de recuperación que se entregó al configurar la tienda y elija una contraseña nueva para un administrador.</p>
+            <p style="margin-bottom:14px">Escriba el código de recuperación que se entregó al configurar el taller y elija una contraseña nueva para un administrador.</p>
             <div class="rejilla">
                 <div class="campo">
                     <label for="recCodigo">Código de recuperación</label>

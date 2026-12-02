@@ -2700,3 +2700,24 @@ input[type="file"] {
 /* formularios de 4 columnas (compra de oro) */
 .rejilla-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 640px) { .rejilla-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* TallerPro 1.1: en el celular cada orden se ve como tarjeta (antes la tabla quedaba cortada) */
+@media (max-width: 640px) {
+    .tabla-ot thead { display: none; }
+    .tabla-ot, .tabla-ot tbody { display: block; width: 100%; }
+    .tabla-ot tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num est" "cli cli" "veh veh" "pro sal" "acc acc"; gap: 4px 10px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
+    .tabla-ot td { display: block; background: transparent !important; padding: 0 !important; border: 0 !important; max-width: none !important; text-align: left; }
+    .tabla-ot .ot-num { grid-area: num; font-size: 15px; }
+    .tabla-ot .ot-est { grid-area: est; justify-self: end; }
+    .tabla-ot .ot-cli { grid-area: cli; }
+    .tabla-ot .ot-veh { grid-area: veh; color: var(--texto-2); }
+    .tabla-ot .ot-veh div { white-space: normal !important; }
+    .tabla-ot .ot-pro { grid-area: pro; font-size: 13px; }
+    .tabla-ot .ot-pro::before { content: "Prometida: "; font-weight: 400; color: var(--texto-3); }
+    .tabla-ot .ot-sal { grid-area: sal; justify-self: end; font-size: 13px; }
+    .tabla-ot .ot-sal::before { content: "Saldo: "; font-weight: 400; color: var(--texto-3); }
+    .tabla-ot .ot-ing, .tabla-ot .ot-tot { display: none; }
+    .tabla-ot .ot-acc { grid-area: acc; margin-top: 6px; }
+    .tabla-ot .ot-acc .btn { width: 100%; justify-content: center; }
+}

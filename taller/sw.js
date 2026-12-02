@@ -5,7 +5,7 @@
 // Al publicar cambios, subir el número de VERSION.
 // ==========================================
 
-const VERSION = "tallerpro-v1";
+const VERSION = "tallerpro-v2";
 
 const ARCHIVOS = [
     "./",
@@ -60,7 +60,7 @@ self.addEventListener("activate", evento => {
 
     evento.waitUntil(
         caches.keys()
-            .then(claves => Promise.all(claves.filter(c => c !== VERSION).map(c => caches.delete(c))))
+            .then(claves => Promise.all(claves.filter(c => c.startsWith("tallerpro-") && c !== VERSION).map(c => caches.delete(c))))
             .then(() => self.clients.claim())
     );
 });

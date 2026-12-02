@@ -103,6 +103,13 @@ function ordenesDeEjemplo(defs, productos) {
 
     ordenes.reverse();
 
+    // un cliente de antes con su próxima mantención cerca, para ver los avisos
+    if (cfg.recordatorio && cfg.objeto && cfg.objeto.clave === "patente") {
+        const c = { id: nuevoId() + "c" + clientes.length, nombre: "Ana Rojas", telefono: "9 4321 8765", rut: "", correo: "", direccion: "", notas: "", creado: new Date().toISOString() };
+        clientes.push(c);
+        activos.push({ id: nuevoId() + "a" + activos.length, clienteId: c.id, datos: { patente: "JKLP34", marca: "Kia", modelo: "Morning", anio: 2017, color: "Rojo", km: 70100 }, proxima: { fecha: sumarDias(hoyISO(), 9), km: 80000, orden: null }, creado: new Date().toISOString() });
+    }
+
     Datos.guardarClientes(clientes);
     Datos.guardarActivos(activos);
     Datos.guardarOrdenes(ordenes);

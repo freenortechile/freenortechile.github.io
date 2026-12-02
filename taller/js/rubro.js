@@ -5,6 +5,8 @@
 window.RUBRO = {
 
     clave: "taller",
+    icono: "herramienta",
+    navInferior: ["inicio", "ordenes", "vender", "caja"],
     rolVendedor: "Mecánico / Recepción",
     colecciones: ["clientes", "activos", "ordenes"],
     documentos: [],

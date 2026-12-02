@@ -7,7 +7,7 @@
 
 const SISTEMA = {
     nombre: "TallerPro",
-    version: "1.0"
+    version: "1.1"
 };
 
 const PREFIJO = "taller_";
@@ -1003,10 +1003,20 @@ function leerArchivoTexto(archivo) {
             const lector =
                 new FileReader();
 
-            lector.onload = () => resolver(String(lector.result));
+            // CSV guardado por Excel en Windows viene en ANSI (windows-1252): antes la ñ y las tildes salían rotas
+            // y se perdían las columnas con tilde (Categoría, Código…). Se prueba UTF-8 y si no calza, windows-1252.
+            lector.onload = () => {
+                const bytes = new Uint8Array(lector.result);
+                try {
+                    resolver(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+                } catch (e) {
+                    try { resolver(new TextDecoder("windows-1252").decode(bytes)); }
+                    catch (e2) { resolver(new TextDecoder("utf-8").decode(bytes)); }
+                }
+            };
             lector.onerror = () => rechazar(new Error("No se pudo leer el archivo."));
 
-            lector.readAsText(archivo, "utf-8");
+            lector.readAsArrayBuffer(archivo);
         }
     );
 }
