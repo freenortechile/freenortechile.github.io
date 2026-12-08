@@ -40,7 +40,7 @@ const Ventas = {
                 </div>
                 <div id="vtTabla"></div>
             </div>
-            ${!esAdmin ? '<p class="chico texto-3" style="margin-top:10px">Usted ve solo sus ventas y puede anular las del día.</p>' : ""}
+            ${!esAdmin ? '<p class="chico texto-3" style="margin-top:10px">Usted ve todas las ventas de la tienda (de cualquier fecha) para cambios y devoluciones. Solo puede anular sus ventas del día.</p>' : ""}
         `;
 
         const filtrar = () => {
@@ -83,8 +83,7 @@ const Ventas = {
         return Datos.ventas().filter(v => {
             const dia = fechaISO(new Date(v.fecha));
             if (dia < desde || dia > hasta) return false;
-            if (usuario.rol !== "admin" && v.usuarioId !== usuario.id) return false;
-            if (this.metodo && v.metodo !== this.metodo) return false;
+            if (this.metodo && !(this.metodo === "mixto" ? v.metodo === "mixto" : pagosDe(v).some(p => p.metodo === this.metodo))) return false;
             if (palabras.length) {
                 const pajar = normalizar(String(v.numero) + " " + (v.clienteNombre || "") + " " + v.items.map(i => i.nombre).join(" "));
                 if (!palabras.every(p => pajar.includes(p))) return false;
@@ -140,7 +139,7 @@ const Ventas = {
                                     <td class="nowrap">${fechaHora(v.fecha)}</td>
                                     <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div></td>
                                     <td>${esc(v.usuarioNombre)}</td>
-                                    <td>${esc((METODOS_PAGO[v.metodo] || {}).texto || v.metodo)}</td>
+                                    <td>${esc(textoPago(v))}</td>
                                     <td class="num negrita"><span class="tachado">${dinero(v.total)}</span></td>
                                     <td>${v.estado === "anulada" ? '<span class="badge b-peligro">Anulada</span>' : '<span class="badge b-ok">Válida</span>'}</td>
                                     <td class="acciones">
@@ -185,8 +184,8 @@ const Ventas = {
                     ${venta.descuento ? `<div class="linea-total"><span>Subtotal</span><span>${dinero(venta.subtotal)}</span></div><div class="linea-total"><span>Descuento</span><span class="rojo">-${dinero(venta.descuento)}</span></div>` : ""}
                     ${venta.descuento ? "" : `<div class="linea-total"><span>Neto</span><span>${dinero(venta.total - ivaDe(venta))}</span></div>`}<div class="linea-total"><span>IVA (19%)</span><span>${dinero(ivaDe(venta))}</span></div>
                     <div class="linea-total" style="font-size:18px;font-weight:700;color:var(--texto)"><span>Total</span><span>${dinero(venta.total)}</span></div>
-                    <div class="linea-total"><span>${esc((METODOS_PAGO[venta.metodo] || {}).texto || "")}</span><span>${dinero(venta.metodo === "efectivo" ? venta.recibido : venta.total)}</span></div>
-                    ${venta.metodo === "efectivo" ? `<div class="linea-total"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
+                    ${pagosDe(venta).map(p => `<div class="linea-total"><span>${esc((METODOS_PAGO[p.metodo] || {}).texto || "")}</span><span>${dinero(venta.metodo === "efectivo" ? venta.recibido : p.monto)}</span></div>`).join("")}
+                    ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<div class="linea-total"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
                 </div>
             `,
             botones: [
@@ -251,7 +250,7 @@ const Ventas = {
         this.filtradas().forEach(v => v.items.forEach(i => filas.push([
             v.numero, fechaCorta(v.fecha), hora(v.fecha), v.usuarioNombre, v.clienteNombre || "",
             i.nombre, i.categoria || "", String(i.cantidad).replace(".", ","), i.precio, i.subtotal,
-            v.descuento, v.iva || 0, v.total, (METODOS_PAGO[v.metodo] || {}).texto || v.metodo, v.estado === "anulada" ? "Anulada" : "Válida"
+            v.descuento, v.iva || 0, v.total, textoPago(v), v.estado === "anulada" ? "Anulada" : "Válida"
         ])));
 
         descargarArchivo(`ventas-${this.desde}-a-${this.hasta}.csv`, aCSV(filas), "text/csv");

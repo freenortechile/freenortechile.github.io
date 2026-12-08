@@ -88,7 +88,7 @@ const Posventa = {
             <div class="cabecera-vista">
                 <div>
                     <h1>Posventa</h1>
-                    <p class="sub">Cambios de talla, devoluciones y garantías. Plazo de cambio: ${DIAS_CAMBIO} días · Garantía: ${MESES_GARANTIA} meses.</p>
+                    <p class="sub">Cambios de talla, devoluciones y garantías. Cambios y devoluciones sin plazo · Garantía: ${MESES_GARANTIA} meses.</p>
                 </div>
                 <button class="btn btn-primario btn-grande" id="pvNuevo">${icono("mas")} Nuevo caso</button>
             </div>
@@ -145,7 +145,6 @@ const Posventa = {
         const usuario = Sesion.usuario();
 
         const lista = Datos.posventa().filter(c => {
-            if (!esAdmin && c.usuarioId !== usuario.id) return false;
             if (this.tipo && c.tipo !== this.tipo) return false;
             const base = normalizar([c.numero, c.ventaNumero, c.devueltos.map(d => d.nombre).join(" "), c.entregados.map(d => d.nombre).join(" ")].join(" "));
             return palabras.every(p => base.includes(p));
@@ -331,7 +330,7 @@ const Posventa = {
                 </div>
 
                 ${c.diferencia ? `<div class="campo" style="margin-top:12px"><label for="pvMetodo">${c.diferencia > 0 ? "Forma de pago de la diferencia" : "Cómo se devuelve el dinero"}</label>
-                    <select id="pvMetodo">${Object.entries(METODOS_PAGO).map(([k, m]) => `<option value="${k}" ${k === e.metodo ? "selected" : ""}>${m.texto}</option>`).join("")}</select></div>` : ""}
+                    <select id="pvMetodo">${Object.entries(METODOS_PAGO).filter(([k]) => k !== "mixto").map(([k, m]) => `<option value="${k}" ${k === e.metodo ? "selected" : ""}>${m.texto}</option>`).join("")}</select></div>` : ""}
 
                 <div id="pvError" class="mensaje-error oculto" style="margin-top:12px"></div>`;
 

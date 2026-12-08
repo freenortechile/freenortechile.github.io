@@ -745,6 +745,7 @@ const Vender = {
             iva: t.iva || 0,
             total: t.total,
             metodo: pago.metodo,
+            pagos: pago.pagos || null,
             recibido: pago.recibido,
             vuelto: pago.vuelto,
             usuarioId: usuario.id,
@@ -915,8 +916,8 @@ const Vender = {
                     <div class="circulo">${icono("check")}</div>
                     <div class="texto-2">Venta N° ${String(venta.numero).padStart(6, "0")}</div>
                     <div style="font-size:28px;font-weight:800;margin:4px 0">${dinero(venta.total)}</div>
-                    <div class="texto-2">${esc(METODOS_PAGO[venta.metodo].texto)}</div>
-                    ${venta.metodo === "efectivo" ? `<div class="vuelto" style="margin-top:16px;font-size:22px"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
+                    <div class="texto-2">${esc(textoPago(venta))}</div>
+                    ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<div class="vuelto" style="margin-top:16px;font-size:22px"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
                 </div>
             `,
             alCerrar: () => {
@@ -969,6 +970,20 @@ function pedirPago(total) {
                     </div>
                     <div class="vuelto" id="pgVuelto" style="margin-top:12px"><span>Vuelto</span><span id="pgVueltoMonto">$0</span></div>
                 </div>
+                <div id="pgDividido" class="oculto" style="margin-top:16px">
+                    <div class="rejilla" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end">
+                        <div class="campo"><label for="pgM1">Primera forma</label><select id="pgM1">${Object.entries(METODOS_PAGO).filter(([k]) => k !== "mixto").map(([k, m]) => `<option value="${k}" ${k === "efectivo" ? "selected" : ""}>${m.texto}</option>`).join("")}</select></div>
+                        <div class="campo"><label for="pgMonto1">Monto</label><input id="pgMonto1" type="text" inputmode="numeric" placeholder="0" style="height:46px;font-size:20px;font-weight:700;text-align:right"></div>
+                        <div class="campo"><label for="pgM2">Segunda forma</label><select id="pgM2">${Object.entries(METODOS_PAGO).filter(([k]) => k !== "mixto").map(([k, m]) => `<option value="${k}" ${k === "debito" ? "selected" : ""}>${m.texto}</option>`).join("")}</select></div>
+                        <div class="campo"><label>Resto</label><div id="pgMonto2" style="height:46px;font-size:20px;font-weight:700;text-align:right;padding:9px 12px;border-radius:var(--radio);background:var(--azul-claro);color:var(--azul-oscuro)">${dinero(total)}</div></div>
+                    </div>
+                    <div class="montos-rapidos" style="margin-top:8px"><button class="btn btn-chico" type="button" id="pgMitad">Mitad y mitad</button></div>
+                    <div id="pgEfDividido" class="campo" style="margin-top:10px">
+                        <label for="pgRecibidoD">Efectivo recibido (para calcular el vuelto)</label>
+                        <input id="pgRecibidoD" type="text" inputmode="numeric" placeholder="Igual a la parte en efectivo" style="height:46px;font-size:18px;text-align:right">
+                    </div>
+                    <div class="vuelto" id="pgVueltoD" style="margin-top:10px"><span>Vuelto</span><span id="pgVueltoDMonto">$0</span></div>
+                </div>
                 <div id="pgError" class="mensaje-error oculto" style="margin-top:12px"></div>
             `,
             alAbrir(raiz) {
@@ -1005,7 +1020,28 @@ function pedirPago(total) {
                     metodo = boton.dataset.metodo;
                     $$(".metodo", raiz).forEach(b => b.classList.toggle("activo", b === boton));
                     $("#pgEfectivo", raiz).classList.toggle("oculto", metodo !== "efectivo");
+                    $("#pgDividido", raiz).classList.toggle("oculto", metodo !== "mixto");
+                    $("#pgError", raiz).classList.add("oculto");
+                    if (metodo === "mixto") setTimeout(() => $("#pgMonto1", raiz).focus(), 30);
                 });
+
+                // 2 formas de pago: el segundo monto es lo que falta
+                const dividido = () => {
+                    const m1 = Math.min(total, aEntero($("#pgMonto1", raiz).value));
+                    $("#pgMonto2", raiz).textContent = dinero(total - m1);
+                    const efectivo = ($("#pgM1", raiz).value === "efectivo" ? m1 : 0) + ($("#pgM2", raiz).value === "efectivo" ? total - m1 : 0);
+                    $("#pgEfDividido", raiz).classList.toggle("oculto", efectivo <= 0);
+                    const r = $("#pgRecibidoD", raiz).value.trim() ? aEntero($("#pgRecibidoD", raiz).value) : efectivo;
+                    const v = r - efectivo, caja = $("#pgVueltoD", raiz);
+                    caja.classList.toggle("oculto", efectivo <= 0);
+                    caja.classList.toggle("falta", v < 0);
+                    caja.firstElementChild.textContent = v < 0 ? "Falta" : "Vuelto";
+                    $("#pgVueltoDMonto", raiz).textContent = dinero(Math.abs(v));
+                };
+                ["#pgMonto1", "#pgRecibidoD"].forEach(s => $(s, raiz).addEventListener("input", e => { e.target.value = e.target.value.trim() ? numero(aEntero(e.target.value)) : ""; dividido(); }));
+                ["#pgM1", "#pgM2"].forEach(s => $(s, raiz).addEventListener("change", dividido));
+                $("#pgMitad", raiz).addEventListener("click", () => { $("#pgMonto1", raiz).value = numero(Math.ceil(total / 2)); dividido(); });
+                dividido();
 
                 raiz.addEventListener("keydown", evento => {
                     if (evento.key === "Enter") {
@@ -1024,6 +1060,23 @@ function pedirPago(total) {
                     accion: (cerrar, raiz) => {
 
                         let recibido = total;
+                        const error = $("#pgError", raiz);
+                        const fallo = texto => { error.textContent = texto; error.classList.remove("oculto"); };
+
+                        if (metodo === "mixto") {
+                            const m1 = aEntero($("#pgMonto1", raiz).value), m2 = total - m1;
+                            const f1 = $("#pgM1", raiz).value, f2 = $("#pgM2", raiz).value;
+                            if (m1 <= 0 || m2 <= 0) { fallo("Escriba cuánto se paga con la primera forma (menos que el total)."); return; }
+                            if (f1 === f2) { fallo("Elija dos formas de pago distintas."); return; }
+                            const pagos = [{ metodo: f1, monto: m1 }, { metodo: f2, monto: m2 }];
+                            const efectivo = pagos.filter(p => p.metodo === "efectivo").reduce((s, p) => s + p.monto, 0);
+                            const texto = $("#pgRecibidoD", raiz).value.trim();
+                            const recibidoEf = efectivo > 0 && texto ? aEntero(texto) : efectivo;
+                            if (recibidoEf < efectivo) { fallo("El efectivo recibido es menor que la parte en efectivo."); return; }
+                            respuesta = { metodo: "mixto", pagos, recibido: recibidoEf, vuelto: recibidoEf - efectivo };
+                            cerrar();
+                            return;
+                        }
 
                         if (metodo === "efectivo") {
                             const texto = $("#pgRecibido", raiz).value.trim();

@@ -2716,3 +2716,7 @@ input[type="file"] {
     min-width: 0;
     flex: 1 1 160px;
 }
+
+/* 2 formas de pago: botón a lo ancho, en su propia fila */
+.metodo[data-metodo="mixto"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; padding: 10px 6px; }
+#pgVueltoD.oculto, #pgEfDividido.oculto { display: none; }

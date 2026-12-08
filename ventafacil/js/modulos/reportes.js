@@ -103,7 +103,7 @@ const Reportes = {
 
         ventas.forEach(v => {
 
-            porMetodo[v.metodo] = (porMetodo[v.metodo] || 0) + v.total;
+            pagosDe(v).forEach(p => { porMetodo[p.metodo] = (porMetodo[p.metodo] || 0) + p.monto; });
 
             const x = porVendedor.get(v.usuarioNombre) || { total: 0, n: 0 };
             x.total += v.total;

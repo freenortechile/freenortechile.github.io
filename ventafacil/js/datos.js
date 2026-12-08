@@ -16,8 +16,21 @@ const METODOS_PAGO = {
     efectivo:      { texto: "Efectivo",      icono: "dinero" },
     debito:        { texto: "Débito",        icono: "tarjeta" },
     credito:       { texto: "Crédito",       icono: "tarjeta" },
-    transferencia: { texto: "Transferencia", icono: "transferencia" }
+    transferencia: { texto: "Transferencia", icono: "transferencia" },
+    mixto:         { texto: "2 formas de pago", icono: "dinero" }
 };
+
+// Partes del pago de una venta. Las ventas con 2 formas de pago guardan "pagos";
+// las demás se leen como un solo pago por el total.
+function pagosDe(v) {
+    return v && Array.isArray(v.pagos) && v.pagos.length ? v.pagos : [{ metodo: v.metodo, monto: v.total }];
+}
+
+// "Efectivo $10.000 + Débito $15.000" (o solo "Débito")
+function textoPago(v) {
+    const partes = pagosDe(v);
+    return partes.map(p => ((METODOS_PAGO[p.metodo] || {}).texto || p.metodo) + (partes.length > 1 ? " " + dinero(p.monto) : "")).join(" + ");
+}
 
 const ROLES = {
     admin:    "Administrador",
@@ -222,7 +235,7 @@ function resumenCaja(caja) {
     const ventas = Datos.ventas().filter(v => v.cajaId === caja.id);
     const validas = ventas.filter(v => v.estado !== "anulada");
 
-    validas.forEach(v => { porMetodo[v.metodo] = (porMetodo[v.metodo] || 0) + v.total; });
+    validas.forEach(v => pagosDe(v).forEach(p => { porMetodo[p.metodo] = (porMetodo[p.metodo] || 0) + p.monto; }));
 
     const totalVentas = validas.reduce((s, v) => s + v.total, 0);
     const movimientos = caja.movimientos || [];

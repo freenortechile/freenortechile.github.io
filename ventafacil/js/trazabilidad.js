@@ -58,7 +58,7 @@ const Trazabilidad = {
                     tipo: "Venta",
                     clase: "b-azul",
                     delta: -Number(i.cantidad),
-                    detalle: `N° ${numero} · ${dinero(i.subtotal)} · ${(METODOS_PAGO[v.metodo] || {}).texto || v.metodo}`,
+                    detalle: `N° ${numero} · ${dinero(i.subtotal)} · ${textoPago(v)}`,
                     usuario: v.usuarioNombre || ""
                 });
 

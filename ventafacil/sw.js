@@ -6,7 +6,7 @@
 // Solo borra sus propias versiones viejas (no las de otros sistemas del mismo sitio).
 // ==========================================
 
-const VERSION = "vftienda-v3";
+const VERSION = "vftienda-v4";
 
 const ARCHIVOS = [
     "./",

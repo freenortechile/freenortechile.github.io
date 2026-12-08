@@ -5,7 +5,7 @@
 // Al publicar cambios, subir el número de VERSION.
 // ==========================================
 
-const VERSION = "sportpos-vendedor-v11";
+const VERSION = "sportpos-vendedor-v13";
 
 const ARCHIVOS = [
     "./",

@@ -390,6 +390,83 @@ const Codigos = {
 
 
     // ==========================================
+    // INGRESO RÁPIDO desde la venta: nombre, precio y cuántos hay.
+    // Crea el producto con el código escaneado y lo agrega a la venta.
+    // ==========================================
+
+    ingresoRapido(codigo, alElegir) {
+
+        const categorias = Datos.categorias ? Datos.categorias() : [];
+
+        abrirModal({
+            titulo: "Ingreso rápido",
+            clase: "angosto",
+            html: `
+                <p class="texto-2" style="margin:0 0 12px">Código <strong>${esc(codigo)}</strong>. Los demás datos (marca, foto, stock mínimo) se completan después en Productos.</p>
+                <div class="campo"><label for="irNombre">Nombre del producto</label><input id="irNombre" autocomplete="off" placeholder="Ej: Galletas de chocolate 120 g"></div>
+                <div class="rejilla" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+                    <div class="campo"><label for="irPrecio">Precio de venta</label><input id="irPrecio" type="text" inputmode="numeric" placeholder="0" style="font-size:18px;font-weight:700;text-align:right"></div>
+                    <div class="campo"><label for="irCosto">Costo (opcional)</label><input id="irCosto" type="text" inputmode="numeric" placeholder="0" style="text-align:right"></div>
+                </div>
+                <div class="rejilla" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+                    <div class="campo"><label for="irStock">Cuántos tiene</label><input id="irStock" type="text" inputmode="numeric" value="1" style="text-align:right"></div>
+                    <div class="campo"><label for="irCat">Categoría</label><input id="irCat" list="irCats" value="Varios" autocomplete="off"><datalist id="irCats">${categorias.map(x => `<option value="${esc(x)}">`).join("")}</datalist></div>
+                </div>
+                <div id="irError" class="mensaje-error oculto" style="margin-top:8px"></div>
+            `,
+            alAbrir: raiz => {
+                ["#irPrecio", "#irCosto"].forEach(s => $(s, raiz).addEventListener("input", e => { e.target.value = e.target.value.trim() ? numero(aEntero(e.target.value)) : ""; }));
+                raiz.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#irGuardar").click(); } });
+                setTimeout(() => $("#irNombre", raiz).focus(), 50);
+            },
+            botones: [
+                { texto: "Cancelar" },
+                {
+                    texto: "Crear y agregar a la venta",
+                    clase: "btn-primario",
+                    id: "irGuardar",
+                    accion: (cerrar, raiz) => {
+
+                        const error = $("#irError", raiz);
+                        const fallo = x => { error.textContent = x; error.classList.remove("oculto"); };
+
+                        const nombre = $("#irNombre", raiz).value.trim();
+                        const precio = aEntero($("#irPrecio", raiz).value);
+                        const costo = aEntero($("#irCosto", raiz).value);
+                        const stock = Math.max(1, Number(String($("#irStock", raiz).value).replace(",", ".")) || 1);
+
+                        if (!nombre) { fallo("Escriba el nombre del producto."); return; }
+                        if (precio <= 0) { fallo("Escriba el precio de venta."); return; }
+
+                        const productos = Datos.productos();
+
+                        if (this.buscar(codigo, null, productos)) { fallo("Ese código ya pertenece a otro producto."); return; }
+
+                        const nuevo = {
+                            id: nuevoId(), activo: true, creado: new Date().toISOString(),
+                            nombre, categoria: $("#irCat", raiz).value.trim() || "Varios", marca: "",
+                            precio, costo, unidad: "unidad", controlaStock: true, stockMinimo: 0,
+                            stock, codigoBarras: codigo, codigosAlternativos: [], ingresoRapido: true
+                        };
+
+                        productos.push(nuevo);
+
+                        if (!Datos.guardarProductos(productos)) return;
+
+                        Datos.registrarMovimiento({ tipo: "ingreso", productoId: nuevo.id, producto: nuevo.nombre, unidades: stock, detalle: "Ingreso rápido desde la venta" });
+
+                        cerrar();
+                        avisar("Producto creado: " + nombre + ".");
+
+                        if (alElegir) alElegir(nuevo.id);
+                    }
+                }
+            ]
+        });
+    },
+
+
+    // ==========================================
     // CÓDIGO DESCONOCIDO (al escanear en el mostrador)
     // alElegir(productoId): se llama al asignarle el código a un producto
     // ==========================================
@@ -406,9 +483,14 @@ const Codigos = {
             }
             abrirModal({
                 titulo: "Código no registrado",
-                html: `<p>El código <strong>${esc(c)}</strong> no está en el sistema. Puede crear el producto para agregarlo a la venta.</p>`,
+                html: `<p>El código <strong>${esc(c)}</strong> no está en el sistema. Ingréselo rápido con nombre y precio para terminar la venta.</p>`,
                 botones: [
                     { texto: "Cancelar" },
+                    {
+                        texto: "Ingreso rápido",
+                        clase: "btn-exito",
+                        accion: cerrar => { cerrar(); this.ingresoRapido(c, alElegir); }
+                    },
                     {
                         texto: "Crear producto nuevo",
                         clase: "btn-primario",
@@ -491,6 +573,11 @@ const Codigos = {
             },
             botones: [
                 { texto: "Cancelar" },
+                ...(desdeVenta ? [{
+                    texto: "Ingreso rápido",
+                    clase: "btn-exito",
+                    accion: cerrar => { cerrar(); this.ingresoRapido(c, alElegir); }
+                }] : []),
                 {
                     texto: "Crear producto nuevo",
                     clase: "btn-primario",

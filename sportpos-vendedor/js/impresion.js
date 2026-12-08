@@ -71,8 +71,8 @@ const Impresion = {
                 ${venta.descuento ? `<tr><td>Subtotal</td><td class="d">${dinero(venta.subtotal)}</td></tr><tr><td>Descuento</td><td class="d">-${dinero(venta.descuento)}</td></tr>` : ""}
                 <tr><td>Neto</td><td class="d">${dinero(venta.total - ivaDe(venta))}</td></tr><tr><td>IVA (19%)</td><td class="d">${dinero(ivaDe(venta))}</td></tr>
                 <tr class="total"><td>TOTAL</td><td class="d">${dinero(venta.total)}</td></tr>
-                <tr><td>${esc((METODOS_PAGO[venta.metodo] || {}).texto || venta.metodo)}</td><td class="d">${dinero(venta.metodo === "efectivo" ? venta.recibido : venta.total)}</td></tr>
-                ${venta.metodo === "efectivo" ? `<tr><td>Vuelto</td><td class="d">${dinero(venta.vuelto)}</td></tr>` : ""}
+                ${pagosDe(venta).map(p => `<tr><td>${esc((METODOS_PAGO[p.metodo] || {}).texto || p.metodo)}</td><td class="d">${dinero(venta.metodo === "efectivo" ? venta.recibido : p.monto)}</td></tr>`).join("")}
+                ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<tr><td>Vuelto</td><td class="d">${dinero(venta.vuelto)}</td></tr>` : ""}
             </table>
             <div class="peq">IVA incluido en el total</div>
             <hr>

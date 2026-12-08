@@ -312,7 +312,7 @@ function textoVenta(venta) {
         venta.descuento ? "Descuento: -" + dinero(venta.descuento) : "",
         venta.iva ? "IVA (19%): " + dinero(venta.iva) : "",
         "TOTAL: " + dinero(venta.total),
-        "Pago: " + ((METODOS_PAGO[venta.metodo] || {}).texto || venta.metodo),
+        "Pago: " + textoPago(venta),
         venta.estado === "anulada" ? "*** VENTA ANULADA ***" : "",
         "",
         config.mensajeBoleta || "Gracias por su compra"

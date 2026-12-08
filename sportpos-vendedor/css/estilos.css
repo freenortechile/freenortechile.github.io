@@ -2695,3 +2695,7 @@ input[type="file"] {
 }
 
 :root[data-tema="rosa"] .tabla tbody tr:hover td { background: #fff0f7; }
+
+/* 2 formas de pago: botón a lo ancho, en su propia fila */
+.metodo[data-metodo="mixto"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; padding: 10px 6px; }
+#pgVueltoD.oculto, #pgEfDividido.oculto { display: none; }
