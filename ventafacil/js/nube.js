@@ -609,6 +609,8 @@ const Nube = (function () {
         const e = leerFotos();
         const productos = DB.leer("productos", []);
         const ids = new Set((Array.isArray(productos) ? productos : []).map(p => idDe("productos", p)).filter(Boolean));
+        // documentos adjuntos de ventas y compras (PDF o foto) viajan igual que las fotos
+        if (typeof Documentos !== "undefined") Documentos.clavesConDocumento().forEach(k => ids.add(k));
         const lista = [];
 
         Fotos.cache.forEach((dato, clave) => {

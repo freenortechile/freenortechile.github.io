@@ -124,7 +124,7 @@ const Compras = {
                                 <td class="negrita">${String(c.numero || 0).padStart(6, "0")}</td>
                                 <td class="nowrap">${fechaCorta(c.fechaDocumento || c.fecha)}</td>
                                 <td class="celda-titulo">${esc(c.proveedor)}</td>
-                                <td>${esc(this.textoTipo(c.tipoDocumento))}${c.numeroDocumento ? " " + esc(c.numeroDocumento) : ""}</td>
+                                <td>${esc(this.textoTipo(c.tipoDocumento))}${c.numeroDocumento ? " " + esc(c.numeroDocumento) : ""}<div style="margin-top:3px">${Documentos.boton("compra", c)}</div></td>
                                 <td><span class="chico">${plural(c.items.length, "producto", "productos")}</span></td>
                                 <td class="num negrita">${dinero(c.total)}</td>
                                 <td class="nowrap">${this.insigniaPago(c)}</td>
@@ -574,7 +574,11 @@ const Compras = {
                 </div>
                 ${compra.notas ? `<p class="chico texto-2" style="margin-top:14px"><strong>Notas:</strong> ${esc(compra.notas)}</p>` : ""}
             `,
-            botones: [{ texto: "Cerrar", clase: "btn-primario" }]
+            botones: [
+                compra.documento
+                    ? { texto: "Ver documento", icono: "ojo", accion: cerrar => { cerrar(); Documentos.ver("compra", compra.id, () => this.pintar()); } }
+                    : { texto: "Adjuntar factura", icono: "subir", accion: cerrar => { cerrar(); Documentos.adjuntar("compra", compra.id, () => this.pintar()); } },
+                { texto: "Cerrar", clase: "btn-primario" }]
         });
     },
 

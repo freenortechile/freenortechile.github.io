@@ -6,7 +6,7 @@
 // Solo borra sus propias versiones viejas (no las de otros sistemas del mismo sitio).
 // ==========================================
 
-const VERSION = "vftienda-v7";
+const VERSION = "vftienda-v8";
 
 const ARCHIVOS = [
     "./",
@@ -22,6 +22,9 @@ const ARCHIVOS = [
     "js/datos.js",
     "js/codigos-barras.js",
     "js/fotos.js",
+    "js/documentos.js",
+    "js/vendor/pdfjs/pdf.min.js",
+    "js/vendor/pdfjs/pdf.worker.min.js",
     "js/movil.js",
     "js/lib/zxing-browser.min.js",
     "js/impresion.js",

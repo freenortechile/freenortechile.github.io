@@ -150,7 +150,7 @@ const Ventas = {
                                     <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div></td>
                                     <td>${esc(v.usuarioNombre)}</td>
                                     <td>${esc(textoPago(v))}</td>
-                                    <td class="nowrap">${v.docSII ? `<span class="badge b-ok">${esc(this.textoDoc(v.docSII))}</span>` : v.estado === "anulada" ? '<span class="texto-3">—</span>' : `<button class="btn btn-chico" data-accion="doc" data-id="${v.id}">+ Anotar</button>`}</td>
+                                    <td class="nowrap">${v.docSII ? `<span class="badge b-ok">${esc(this.textoDoc(v.docSII))}</span>` : v.estado === "anulada" ? '<span class="texto-3">—</span>' : `<button class="btn btn-chico" data-accion="doc" data-id="${v.id}">+ Anotar</button>`}${v.documento ? " " + Documentos.boton("venta", v) : ""}</td>
                                     <td class="num negrita"><span class="tachado">${dinero(v.total)}</span>${v.porMayor ? '<div><span class="badge b-azul">Por mayor</span></div>' : ""}</td>
                                     <td>${v.estado === "anulada" ? '<span class="badge b-peligro">Anulada</span>' : '<span class="badge b-ok">Válida</span>'}</td>
                                     <td class="acciones">
@@ -202,6 +202,8 @@ const Ventas = {
             botones: [
                 ...(this.puedeAnular(venta) ? [{ texto: "Anular venta", clase: "btn-peligro", accion: cerrar => { cerrar(); this.anular(venta); } }] : []),
                 ...(venta.estado !== "anulada" ? [{ texto: venta.docSII ? "Editar documento SII" : "Anotar documento SII", accion: cerrar => { cerrar(); this.registrarDocumento(venta); } }] : []),
+                ...(venta.documento ? [{ texto: "Ver documento", icono: "ojo", accion: cerrar => { cerrar(); Documentos.ver("venta", venta.id, () => this.pintar()); } }]
+                    : venta.estado !== "anulada" ? [{ texto: "Adjuntar documento", icono: "subir", accion: cerrar => { cerrar(); Documentos.adjuntar("venta", venta.id, () => this.pintar()); } }] : []),
                 { texto: "Imprimir", icono: "impresora", accion: () => Impresion.comprobante(venta) },
                 { texto: "Cerrar", clase: "btn-primario" }
             ]
@@ -231,6 +233,7 @@ const Ventas = {
                     <div class="campo"><label for="dsTipo">Tipo</label><select id="dsTipo">${Object.entries(this.TIPOS_DOC).map(([k, t]) => `<option value="${k}" ${k === d.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></div>
                     <div class="campo"><label class="requerido" for="dsFolio">Folio</label><input id="dsFolio" inputmode="numeric" value="${esc(d.folio || "")}" placeholder="Ej: 1520"></div>
                     <div class="campo col-todo"><label for="dsFecha">Fecha de emisión</label><input id="dsFecha" type="date" value="${d.fecha || hoyISO()}"></div>
+                    <div class="campo col-todo"><label for="dsArchivo">PDF o foto del documento (opcional)</label><input id="dsArchivo" type="file" accept="application/pdf,image/*"><span class="ayuda">${venta.documento ? "Ya tiene un documento adjunto: si elige otro, lo reemplaza." : "Así se puede ver la factura desde cualquier equipo."}</span></div>
                 </div>
                 <div id="dsError" class="mensaje-error oculto" style="margin-top:10px"></div>
             `,
@@ -246,6 +249,8 @@ const Ventas = {
                         if (!folio) { error("Escriba el folio del documento."); return; }
                         const repetida = Datos.ventas().find(x => x.id !== venta.id && x.docSII && x.docSII.tipo === tipo && String(x.docSII.folio) === folio);
                         if (repetida) { error(`Ese folio ya está anotado en la venta N° ${String(repetida.numero).padStart(6, "0")}.`); return; }
+                        const archivo = $("#dsArchivo", raiz).files[0];
+                        if (archivo) Documentos.guardarArchivo("venta", venta.id, archivo).then(() => { avisar("Documento adjuntado."); try { this.pintar(); } catch (e) { /* pantalla cerrada */ } }).catch(err => avisar(err.message || String(err), "error"));
                         this.guardarDocumento(venta, { tipo, folio, fecha: $("#dsFecha", raiz).value || hoyISO(), registro: new Date().toISOString(), usuario: Sesion.nombre() }, cerrar);
                     }
                 }
