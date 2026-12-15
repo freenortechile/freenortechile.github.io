@@ -54,8 +54,26 @@ const Datos = {
     usuarios: () => DB.leer("usuarios", []),
     guardarUsuarios: valor => DB.guardar("usuarios", valor),
 
-    productos: () => DB.leer("productos", []),
-    guardarProductos: valor => DB.guardar("productos", valor),
+    productos: () => DB.leer("productos", []).filter(p => p && !p.eliminado),
+    // Los productos borrados quedan guardados con la marca "eliminado" para que el borrado
+    // viaje por la nube a los otros equipos; el resto del sistema no los ve.
+    guardarProductos(valor) {
+        const ids = new Set(valor.map(p => p.id));
+        const borrados = DB.leer("productos", []).filter(p => p && p.eliminado && !ids.has(p.id));
+        return DB.guardar("productos", valor.concat(borrados));
+    },
+
+    borrarProductos(ids) {
+        const quitar = new Set(ids);
+        const ahora = new Date().toISOString();
+        const quien = Sesion.nombre() || "";
+        const lista = DB.leer("productos", []).map(p => quitar.has(p.id)
+            ? { id: p.id, nombre: p.nombre, eliminado: true, activo: false, stock: 0, eliminadoEn: ahora, eliminadoPor: quien }
+            : p);
+        const ok = DB.guardar("productos", lista);
+        if (ok) ids.forEach(id => { try { Fotos.borrar("p:" + id); } catch (e) {} });
+        return ok;
+    },
 
     clientes: () => DB.leer("clientes", []),
     guardarClientes: valor => DB.guardar("clientes", valor),

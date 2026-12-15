@@ -34,6 +34,7 @@ const Productos = {
                         <button class="btn" id="prImportar">${icono("subir")} Importar</button>
                         <button class="btn" id="prExportar">${icono("descargar")} Exportar</button>
                         <button class="btn" id="prEtiquetas">${icono("codigo")} Etiquetas</button>
+                        <button class="btn btn-peligro oculto" id="prBorrarSel">${icono("basura")} <span>Borrar</span></button>
                         <button class="btn btn-primario" id="prNuevo">${icono("mas")} Nuevo producto</button>` : ""}
                 </div>
                 <div class="barra-herramientas" style="padding-top:0"><div class="chips" id="prCategorias"></div></div>
@@ -62,7 +63,19 @@ const Productos = {
             $("#prImportar").addEventListener("click", () => this.importar());
             $("#prExportar").addEventListener("click", () => this.exportar());
             $("#prEtiquetas").addEventListener("click", () => Codigos.pedirEtiquetas(this.filtrados(), "Etiquetas de la lista actual"));
+            $("#prBorrarSel").addEventListener("click", () => this.borrarSeleccion());
         }
+
+        // Selección para borrar varios productos a la vez
+        this.seleccion = this.seleccion || new Set();
+        $("#prTabla").addEventListener("change", e => {
+            const t = e.target;
+            if (t.matches("[data-sel]")) { if (t.checked) this.seleccion.add(t.dataset.sel); else this.seleccion.delete(t.dataset.sel); this.pintarSeleccion(); }
+            if (t.id === "prSelTodos") {
+                $$("[data-sel]", $("#prTabla")).forEach(c => { c.checked = t.checked; if (t.checked) this.seleccion.add(c.dataset.sel); else this.seleccion.delete(c.dataset.sel); });
+                this.pintarSeleccion();
+            }
+        });
 
         $("#prTabla").addEventListener("click", e => {
             const b = e.target.closest("[data-accion]");
@@ -122,13 +135,14 @@ const Productos = {
         $("#prTabla").innerHTML = `
             <div class="tabla-contenedor">
                 <table class="tabla">
-                    <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Precio</th>${esAdmin ? '<th class="num">Margen</th>' : ""}<th>Stock</th><th></th></tr></thead>
+                    <thead><tr>${esAdmin ? `<th style="width:28px"><input type="checkbox" id="prSelTodos" title="Seleccionar todos los de la lista" aria-label="Seleccionar todos" ${mostrar.length && mostrar.every(p => this.seleccion && this.seleccion.has(p.id)) ? "checked" : ""}></th>` : ""}<th>Producto</th><th>Categoría</th><th class="num">Precio</th>${esAdmin ? '<th class="num">Margen</th>' : ""}<th>Stock</th><th></th></tr></thead>
                     <tbody>${mostrar.map(p => {
                         const foto = Fotos.producto(p.id);
                         const sin = controlaStock(p) && Number(p.stock) <= 0;
                         const margen = p.costo && p.precio ? Math.round((p.precio - p.costo) / p.precio * 100) : null;
                         return `
                             <tr class="${p.activo === false ? "anulada" : ""}">
+                                ${esAdmin ? `<td><input type="checkbox" data-sel="${p.id}" aria-label="Seleccionar ${esc(p.nombre)}" ${this.seleccion && this.seleccion.has(p.id) ? "checked" : ""}></td>` : ""}
                                 <td>
                                     <div class="celda-producto">
                                         <span class="miniatura">${foto ? `<img src="${foto}" alt="" loading="lazy">` : icono("inventario")}</span>
@@ -148,6 +162,25 @@ const Productos = {
             </div>
             <div class="pie-tabla"><span>${lista.length > mostrar.length ? `Mostrando ${mostrar.length} de ${lista.length}` : plural(lista.length, "producto", "productos")}</span></div>
         `;
+        this.pintarSeleccion();
+    },
+
+
+    pintarSeleccion() {
+        const b = $("#prBorrarSel");
+        if (!b) return;
+        const vivos = new Set(Datos.productos().map(p => p.id));
+        this.seleccion = new Set([...(this.seleccion || [])].filter(id => vivos.has(id)));
+        const n = this.seleccion.size;
+        b.classList.toggle("oculto", n === 0);
+        $("span", b).textContent = "Borrar " + plural(n, "producto", "productos");
+    },
+
+
+    async borrarSeleccion() {
+        const ids = [...(this.seleccion || [])];
+        if (!ids.length) return;
+        if (await confirmarBorrado(ids)) { this.seleccion.clear(); this.pintar(); }
     },
 
 
@@ -546,6 +579,28 @@ function aPrecio(texto) {
 
 
 // opciones.codigo: código ya escaneado (viene del aviso de «código no registrado»)
+// Borrar productos (uno o varios). Se borran en este equipo y, con la nube, en todos los equipos.
+// Las ventas pasadas conservan el nombre y el precio del producto.
+async function confirmarBorrado(ids) {
+    if (!Sesion.esAdmin()) return false;
+    const productos = Datos.productos().filter(p => ids.includes(p.id));
+    if (!productos.length) return false;
+    const conStock = productos.filter(p => controlaStock(p) && Number(p.stock) > 0).length;
+    const nombres = productos.slice(0, 5).map(p => "• " + esc(p.nombre)).join("<br>") + (productos.length > 5 ? `<br>… y ${numero(productos.length - 5)} más` : "");
+    const ok = await confirmar({
+        titulo: productos.length === 1 ? "Borrar producto" : "Borrar " + plural(productos.length, "producto", "productos"),
+        mensaje: `${nombres}<br><br>Se borrará${productos.length === 1 ? "" : "n"} de la lista de productos y del buscador${typeof Nube !== "undefined" && Nube.estado().conectado ? " en <strong>todos los equipos</strong> conectados a la nube" : ""}. `
+            + `Las ventas ya hechas no cambian.${conStock ? `<br><br><strong>Ojo:</strong> ${plural(conStock, "producto tiene", "productos tienen")} stock; ese stock se descuenta del inventario.` : ""}<br><br>Esta acción no se puede deshacer. Si solo quiere ocultarlo, use <strong>Desactivar</strong>.`,
+        textoSi: "Borrar",
+        peligro: true
+    });
+    if (!ok) return false;
+    if (!Datos.borrarProductos(productos.map(p => p.id))) return false;
+    avisar(productos.length === 1 ? "Producto borrado." : plural(productos.length, "producto borrado", "productos borrados") + ".");
+    return true;
+}
+
+
 function formularioProducto(id, alGuardar, opciones = {}) {
 
     const producto = id ? Datos.producto(id) : null;
@@ -622,6 +677,7 @@ function formularioProducto(id, alGuardar, opciones = {}) {
                     if (alGuardar) alGuardar();
                 }
             }] : []),
+            ...(producto ? [{ texto: "Borrar", icono: "basura", clase: "btn-peligro", accion: async cerrar => { if (await confirmarBorrado([id])) { cerrar(); if (alGuardar) alGuardar(); } } }] : []),
             ...(producto ? [{ texto: "Etiqueta", icono: "codigo", accion: () => Codigos.pedirEtiquetas([Datos.producto(id)], "Etiqueta de " + producto.nombre) }] : []),
             { texto: "Cancelar" },
             {
