@@ -85,6 +85,13 @@ const Reportes = {
         const costo = ventas.reduce((s, v) => s + v.items.reduce((c, i) => c + (i.costo || 0), 0), 0);
         const ivaTotal = ventas.reduce((s, v) => s + (v.iva || 0), 0);
 
+        // Por mayor vs detalle (por línea vendida)
+        let totMayor = 0, totDetalle = 0, nMayor = 0;
+        ventas.forEach(v => {
+            if (v.porMayor) nMayor++;
+            v.items.forEach(i => { if (i.tipoPrecio === "mayor") totMayor += i.subtotal; else totDetalle += i.subtotal; });
+        });
+
         // Por día (o por mes si el período es largo)
         const porMes = diasHasta(hasta) - diasHasta(desde) > 62;
         const llave = d => porMes ? d.slice(0, 7) : d;
@@ -142,6 +149,8 @@ const Reportes = {
                     <div><div class="etiqueta">N° de ventas</div><div class="valor">${numero(ventas.length)}</div><div class="detalle">Promedio ${dinero(ventas.length ? total / ventas.length : 0)}</div></div></div>
                 <div class="kpi"><div class="kpi-icono morado">${icono("dinero")}</div>
                     <div><div class="etiqueta">Ganancia estimada</div><div class="valor">${dinero(total - ivaTotal - costo)}</div><div class="detalle">${total - ivaTotal ? Math.round((total - ivaTotal - costo) / (total - ivaTotal) * 100) + "% de margen" : "—"}</div></div></div>
+                ${totMayor ? `<div class="kpi"><div class="kpi-icono">${icono("inventario")}</div>
+                    <div><div class="etiqueta">Ventas por mayor</div><div class="valor">${dinero(totMayor)}</div><div class="detalle">${numero(nMayor)} venta${nMayor === 1 ? "" : "s"} · detalle ${dinero(totDetalle)}</div></div></div>` : ""}
                 <div class="kpi"><div class="kpi-icono rojo">${icono("prohibido")}</div>
                     <div><div class="etiqueta">Anuladas</div><div class="valor">${numero(todas.length - ventas.length)}</div></div></div>
             </div>

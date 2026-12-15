@@ -64,7 +64,7 @@ const Impresion = {
             <table>
                 ${venta.items.map(i => `
                     <tr><td colspan="2">${esc(i.nombre)}</td></tr>
-                    <tr><td class="peq">&nbsp;${i.cantidad} x ${dinero(i.precio)}</td><td class="d">${dinero(i.subtotal)}</td></tr>`).join("")}
+                    <tr><td class="peq">&nbsp;${i.cantidad} x ${dinero(i.precio)}${i.tipoPrecio === "mayor" ? " (x mayor)" : ""}</td><td class="d">${dinero(i.subtotal)}</td></tr>`).join("")}
             </table>
             <hr>
             <table>

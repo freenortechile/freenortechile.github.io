@@ -26,6 +26,11 @@ const Compras = {
                     <div class="buscar">${icono("buscar")}<input id="coBuscar" placeholder="Buscar proveedor, documento o producto" value="${esc(this.texto)}"></div>
                     <input type="date" id="coDesde" value="${this.desde}" aria-label="Desde">
                     <input type="date" id="coHasta" value="${this.hasta}" aria-label="Hasta">
+                    <select id="coPago" aria-label="Estado de pago">
+                        <option value="">Pagadas y por pagar</option>
+                        <option value="porpagar" ${this.pago === "porpagar" ? "selected" : ""}>Solo por pagar</option>
+                        <option value="pagada" ${this.pago === "pagada" ? "selected" : ""}>Solo pagadas</option>
+                    </select>
                     ${Sesion.esAdmin() ? `<button class="btn" id="coExportar">${icono("descargar")} Exportar</button>` : ""}
                     <button class="btn btn-primario" id="coNueva">${icono("mas")} Nueva compra</button>
                 </div>
@@ -38,12 +43,14 @@ const Compras = {
             this.texto = $("#coBuscar").value;
             this.desde = $("#coDesde").value || this.desde;
             this.hasta = $("#coHasta").value || this.desde;
+            this.pago = $("#coPago").value;
             this.pintar();
         };
 
         $("#coBuscar").addEventListener("input", filtrar);
         $("#coDesde").addEventListener("change", filtrar);
         $("#coHasta").addEventListener("change", filtrar);
+        $("#coPago").addEventListener("change", filtrar);
         $("#coNueva").addEventListener("click", () => this.formulario());
 
         if (Sesion.esAdmin()) $("#coExportar").addEventListener("click", () => this.exportar());
@@ -53,6 +60,7 @@ const Compras = {
             if (!boton) return;
             const compra = Datos.compras().find(c => c.id === boton.dataset.id);
             if (compra && boton.dataset.accion === "ver") this.verDetalle(compra);
+            if (compra && boton.dataset.accion === "pagar") this.marcarPagada(compra);
         });
 
         this.pintar();
@@ -67,7 +75,11 @@ const Compras = {
 
         return Datos.compras().filter(c => {
             const dia = c.fechaDocumento || fechaISO(new Date(c.fecha));
-            if (dia < desde || dia > hasta) return false;
+            const porPagar = this.estadoPago(c).clave !== "pagada";
+            // Las facturas por pagar se muestran siempre (aunque sean de otro mes) cuando se filtra "Solo por pagar"
+            if (this.pago === "porpagar") { if (!porPagar) return false; }
+            else if (dia < desde || dia > hasta) return false;
+            if (this.pago === "pagada" && porPagar) return false;
             if (palabras.length) {
                 const pajar = normalizar([c.numero, c.proveedor, c.tipoDocumento, c.numeroDocumento, c.items.map(i => i.nombre).join(" ")].join(" "));
                 if (!palabras.every(p => pajar.includes(p))) return false;
@@ -83,7 +95,13 @@ const Compras = {
         const total = lista.reduce((s, c) => s + c.total, 0);
         const productos = lista.reduce((s, c) => s + c.items.reduce((n, i) => n + i.cantidad, 0), 0);
 
+        const pendientes = Datos.compras().filter(c => c.estado !== "anulada" && this.estadoPago(c).clave !== "pagada");
+        const porPagar = pendientes.reduce((s, c) => s + c.total, 0);
+        const vencidas = pendientes.filter(c => this.estadoPago(c).clave === "vencida");
+        const proximas = pendientes.filter(c => this.estadoPago(c).clave === "pronto");
+
         $("#coKpis").innerHTML = `
+            <div class="kpi"><div class="kpi-icono ${vencidas.length ? "rojo" : "morado"}">${icono("dinero")}</div><div><div class="etiqueta">Por pagar a proveedores</div><div class="valor">${dinero(porPagar)}</div><div class="detalle">${plural(pendientes.length, "factura", "facturas")}${vencidas.length ? ` · <span class="rojo">${vencidas.length} vencida${vencidas.length > 1 ? "s" : ""}</span>` : ""}${proximas.length ? ` · ${proximas.length} vence${proximas.length > 1 ? "n" : ""} en 7 días` : ""}</div></div></div>
             <div class="kpi"><div class="kpi-icono">${icono("camion")}</div><div><div class="etiqueta">Total comprado</div><div class="valor">${dinero(total)}</div><div class="detalle">En el período seleccionado</div></div></div>
             <div class="kpi"><div class="kpi-icono verde">${icono("boleta")}</div><div><div class="etiqueta">Compras registradas</div><div class="valor">${numero(lista.length)}</div></div></div>
             <div class="kpi"><div class="kpi-icono">${icono("inventario")}</div><div><div class="etiqueta">Unidades recibidas</div><div class="valor">${numero(productos)}</div></div></div>
@@ -99,7 +117,7 @@ const Compras = {
         $("#coTabla").innerHTML = `
             <div class="tabla-contenedor">
                 <table class="tabla">
-                    <thead><tr><th>N°</th><th>Fecha</th><th>Proveedor</th><th>Documento</th><th>Productos</th><th class="num">Total</th><th>Registró</th><th></th></tr></thead>
+                    <thead><tr><th>N°</th><th>Fecha</th><th>Proveedor</th><th>Documento</th><th>Productos</th><th class="num">Total</th><th>Pago</th><th>Registró</th><th></th></tr></thead>
                     <tbody>
                         ${mostrar.map(c => `
                             <tr>
@@ -109,14 +127,68 @@ const Compras = {
                                 <td>${esc(this.textoTipo(c.tipoDocumento))}${c.numeroDocumento ? " " + esc(c.numeroDocumento) : ""}</td>
                                 <td><span class="chico">${plural(c.items.length, "producto", "productos")}</span></td>
                                 <td class="num negrita">${dinero(c.total)}</td>
+                                <td class="nowrap">${this.insigniaPago(c)}</td>
                                 <td class="chico">${esc(c.usuarioNombre || "")}</td>
-                                <td class="acciones"><button class="btn btn-chico" data-accion="ver" data-id="${c.id}">${icono("ojo")} Ver</button></td>
+                                <td class="acciones"><button class="btn btn-chico" data-accion="ver" data-id="${c.id}">${icono("ojo")} Ver</button>${this.estadoPago(c).clave !== "pagada" && Sesion.esAdmin() ? `<button class="btn btn-chico" data-accion="pagar" data-id="${c.id}">Marcar pagada</button>` : ""}</td>
                             </tr>`).join("")}
                     </tbody>
                 </table>
             </div>
             <div class="pie-tabla"><span>${lista.length > mostrar.length ? `Mostrando ${mostrar.length} de ${lista.length}.` : plural(lista.length, "compra", "compras")}</span><span>Total: <strong>${dinero(total)}</strong></span></div>
         `;
+    },
+
+
+    // ---------- Cuentas por pagar ----------
+    // Compras antiguas (sin datos de pago) se consideran pagadas.
+    estadoPago(c) {
+        if (!c.estadoPago || c.estadoPago === "pagada") return { clave: "pagada", texto: c.fechaPago ? "Pagada " + fechaCorta(c.fechaPago) : "Pagada" };
+        if (!c.vencimiento) return { clave: "porpagar", texto: "Por pagar" };
+        const dias = diasHasta(c.vencimiento) - diasHasta(hoyISO());
+        if (dias < 0) return { clave: "vencida", texto: `Vencida hace ${-dias} día${dias === -1 ? "" : "s"}` };
+        if (dias <= 7) return { clave: "pronto", texto: dias === 0 ? "Vence hoy" : `Vence en ${dias} día${dias === 1 ? "" : "s"}` };
+        return { clave: "porpagar", texto: "Vence " + fechaCorta(c.vencimiento) };
+    },
+
+    insigniaPago(c) {
+        const e = this.estadoPago(c);
+        const clase = { pagada: "b-ok", vencida: "b-peligro", pronto: "b-aviso", porpagar: "" }[e.clave];
+        return `<span class="badge ${clase}">${esc(e.texto)}</span>`;
+    },
+
+    marcarPagada(compra) {
+        abrirModal({
+            titulo: "Pago a " + compra.proveedor,
+            clase: "angosto",
+            html: `
+                <p class="chico texto-2" style="margin-top:0">${esc(this.textoTipo(compra.tipoDocumento))} ${esc(compra.numeroDocumento || "")} por <strong>${dinero(compra.total)}</strong>.</p>
+                <div class="rejilla rejilla-2">
+                    <div class="campo"><label for="cpFecha">Fecha de pago</label><input id="cpFecha" type="date" value="${hoyISO()}"></div>
+                    <div class="campo"><label for="cpMedio">Medio de pago</label><select id="cpMedio"><option>Transferencia</option><option>Efectivo</option><option>Cheque</option><option>Tarjeta</option></select></div>
+                    <div class="campo col-todo"><label for="cpRef">N° de comprobante</label><input id="cpRef" placeholder="Opcional"></div>
+                </div>
+            `,
+            botones: [
+                { texto: "Cancelar" },
+                {
+                    texto: "Marcar pagada", clase: "btn-primario", icono: "check",
+                    accion: (cerrar, raiz) => {
+                        const lista = Datos.compras();
+                        const c = lista.find(x => x.id === compra.id);
+                        if (!c) return;
+                        c.estadoPago = "pagada";
+                        c.fechaPago = $("#cpFecha", raiz).value || hoyISO();
+                        c.medioPago = $("#cpMedio", raiz).value;
+                        c.comprobantePago = $("#cpRef", raiz).value.trim();
+                        c.actualizado = new Date().toISOString();
+                        if (!Datos.guardarCompras(lista)) return;
+                        cerrar();
+                        avisar("Factura marcada como pagada.");
+                        this.pintar();
+                    }
+                }
+            ]
+        });
     },
 
 
@@ -208,6 +280,9 @@ const Compras = {
             total,
             aplicaIva: Boolean(datos.aplicaIva),
             notas: String(datos.notas || "").trim(),
+            estadoPago: datos.pagada ? "pagada" : "porpagar",
+            vencimiento: datos.pagada ? "" : String(datos.vencimiento || "").trim(),
+            ...(datos.pagada ? { fechaPago: fechaDocumento } : {}),
             estado: "valida",
             usuarioId: usuario ? usuario.id : null,
             usuarioNombre: usuario ? usuario.nombre : "",
@@ -284,6 +359,8 @@ const Compras = {
                     <div class="campo"><label for="cofTipo">Tipo de documento</label><select id="cofTipo"><option value="factura">Factura</option><option value="boleta">Boleta</option><option value="guia">Guía de despacho</option><option value="otro">Otro</option></select></div>
                     <div class="campo"><label for="cofDocumento">N° de documento</label><input id="cofDocumento" placeholder="Opcional"></div>
                     <div class="campo"><label class="requerido" for="cofFecha">Fecha del documento</label><input id="cofFecha" type="date" value="${hoyISO()}"></div>
+                    <div class="campo"><label for="cofVence">Vencimiento del pago</label><input id="cofVence" type="date" value="${sumarDias(hoyISO(), 30)}"><span class="ayuda">Fecha en que hay que pagarle al proveedor</span></div>
+                    <label class="check" style="align-self:end"><input type="checkbox" id="cofPagada"> Ya está pagada (contado)</label>
                 </div>
                 <div class="tarjeta" style="margin-top:16px">
                     <div class="tarjeta-cabeza"><h3>Productos recibidos</h3><span class="chico texto-2">Costo unitario neto</span></div>
@@ -433,6 +510,8 @@ const Compras = {
                             descuento: $("#cofDescuento", raiz).value,
                             aplicaIva: $("#cofIva", raiz).checked,
                             notas: $("#cofNotas", raiz).value,
+                            vencimiento: $("#cofVence", raiz).value,
+                            pagada: $("#cofPagada", raiz).checked,
                             items: lineas.map(i => ({ productoId: i.productoId, cantidad: i.cantidad, costoUnitario: i.costoUnitario }))
                         });
 
@@ -477,6 +556,8 @@ const Compras = {
                     <div><div class="etiqueta">Fecha</div><div class="dato">${fechaCorta(compra.fechaDocumento || compra.fecha)}</div></div>
                     <div><div class="etiqueta">Documento</div><div class="dato">${esc(this.textoTipo(compra.tipoDocumento))} ${esc(compra.numeroDocumento || "")}</div></div>
                     <div><div class="etiqueta">Registró</div><div class="dato">${esc(compra.usuarioNombre || "")}</div></div>
+                    <div><div class="etiqueta">Pago</div><div class="dato">${this.insigniaPago(compra)}${compra.medioPago ? " · " + esc(compra.medioPago) : ""}${compra.comprobantePago ? " N° " + esc(compra.comprobantePago) : ""}</div></div>
+                    ${compra.vencimiento && compra.estadoPago !== "pagada" ? `<div><div class="etiqueta">Vence</div><div class="dato">${fechaCorta(compra.vencimiento)}</div></div>` : ""}
                 </div>
                 <div class="tarjeta" style="margin-top:14px">
                     <table class="tabla">
@@ -500,12 +581,12 @@ const Compras = {
 
     exportar() {
 
-        const filas = [["N°", "Fecha", "Proveedor", "Tipo", "Documento", "Producto", "Cantidad", "Costo unitario", "Subtotal", "Descuento", "IVA", "Total", "Registró"]];
+        const filas = [["N°", "Fecha", "Proveedor", "Tipo", "Documento", "Producto", "Cantidad", "Costo unitario", "Subtotal", "Descuento", "IVA", "Total", "Estado de pago", "Vencimiento", "Fecha de pago", "Registró"]];
 
         this.filtradas().forEach(c => c.items.forEach(i => filas.push([
             c.numero, c.fechaDocumento, c.proveedor, this.textoTipo(c.tipoDocumento), c.numeroDocumento || "",
             i.nombre, String(i.cantidad).replace(".", ","), i.costoUnitario, i.subtotal,
-            c.descuento, c.iva, c.total, c.usuarioNombre || ""
+            c.descuento, c.iva, c.total, this.estadoPago(c).texto, c.vencimiento || "", c.fechaPago || "", c.usuarioNombre || ""
         ])));
 
         descargarArchivo(`compras-${this.desde}-a-${this.hasta}.csv`, aCSV(filas), "text/csv");

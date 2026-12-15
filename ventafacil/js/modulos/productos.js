@@ -87,7 +87,7 @@ const Productos = {
                 if (this.estado === "bajo" && !(activo && stockBajo(p))) return false;
                 if (this.estado === "sin" && !(activo && controlaStock(p) && Number(p.stock) <= 0)) return false;
                 if (this.categoria && p.categoria !== this.categoria) return false;
-                if (palabras.length && !palabras.every(x => normalizar([p.nombre, p.marca, Codigos.de(p).join(" "), p.categoria].join(" ")).includes(x))) return false;
+                if (palabras.length && !palabras.every(x => normalizar([p.nombre, p.marca, Codigos.de(p).join(" "), p.categoria, p.ubicacion || ""].join(" ")).includes(x))) return false;
                 return true;
             })
             .sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -132,11 +132,11 @@ const Productos = {
                                 <td>
                                     <div class="celda-producto">
                                         <span class="miniatura">${foto ? `<img src="${foto}" alt="" loading="lazy">` : icono("inventario")}</span>
-                                        <div style="min-width:0"><div class="celda-titulo">${esc(p.nombre)}</div><div class="celda-sub">${esc([p.marca, Codigos.de(p)[0]].filter(Boolean).join(" · "))}${Codigos.de(p).length > 1 ? ` <span class="badge" title="${esc(Codigos.de(p).join(", "))}">+${Codigos.de(p).length - 1} código${Codigos.de(p).length > 2 ? "s" : ""}</span>` : ""}</div></div>
+                                        <div style="min-width:0"><div class="celda-titulo">${esc(p.nombre)}</div><div class="celda-sub">${p.ubicacion ? `<span class="badge" title="Ubicación">${esc(p.ubicacion)}</span> ` : ""}${esc([p.marca, Codigos.de(p)[0]].filter(Boolean).join(" · "))}${Codigos.de(p).length > 1 ? ` <span class="badge" title="${esc(Codigos.de(p).join(", "))}">+${Codigos.de(p).length - 1} código${Codigos.de(p).length > 2 ? "s" : ""}</span>` : ""}</div></div>
                                     </div>
                                 </td>
                                 <td>${insigniaCategoria(p) || '<span class="texto-3">—</span>'}</td>
-                                <td class="num negrita">${dinero(p.precio)}</td>
+                                <td class="num negrita">${dinero(p.precio)}${aEntero(p.precioMayor) > 0 ? `<div class="celda-sub" style="font-weight:500">Mayor ${dinero(p.precioMayor)}</div>` : ""}</td>
                                 ${esAdmin ? `<td class="num ${margen !== null && margen < 15 ? "rojo" : ""}">${margen !== null ? margen + "%" : "—"}</td>` : ""}
                                 <td class="nowrap"><span class="negrita ${sin ? "rojo" : stockBajo(p) ? "amarillo" : !controlaStock(p) ? "texto-3" : ""}">${esc(textoStock(p))}</span></td>
                                 <td class="acciones">${esAdmin ? `
@@ -159,9 +159,12 @@ const Productos = {
         ["codigosAlternativos", "Códigos alternativos"],
         ["precio", "Precio"],
         ["costo", "Costo"],
+        ["precioMayor", "Precio mayor"],
+        ["mayorDesde", "Mayor desde"],
         ["stock", "Stock"],
         ["stockMinimo", "Stock mínimo"],
-        ["unidad", "Unidad"]
+        ["unidad", "Unidad"],
+        ["ubicacion", "Ubicación"]
     ],
 
 
@@ -467,8 +470,11 @@ const Productos = {
                                 if (v("categoria")) datos.categoria = v("categoria");
                                 if (v("marca")) datos.marca = v("marca");
                                 if (v("costo") !== "") datos.costo = aPrecio(v("costo"));
+                                if (v("precioMayor") !== "") datos.precioMayor = aPrecio(v("precioMayor"));
+                                if (v("mayorDesde") !== "") datos.mayorDesde = Math.max(0, Number(v("mayorDesde").replace(",", ".")) || 0);
                                 if (v("stockMinimo") !== "") datos.stockMinimo = aEntero(v("stockMinimo"));
                                 if (v("unidad")) datos.unidad = v("unidad");
+                                if (v("ubicacion")) datos.ubicacion = v("ubicacion").toUpperCase();
 
                                 const producto = existente || Object.assign({
                                     id: nuevoId(), activo: true, creado: new Date().toISOString(), categoria: "", marca: "", costo: 0, stockMinimo: 0, unidad: "unidad", codigoBarras: "", codigosAlternativos: [],
@@ -563,9 +569,12 @@ function formularioProducto(id, alGuardar, opciones = {}) {
                 </div>
                 <div class="campo"><label class="requerido" for="fpPrecio">Precio de venta</label><input id="fpPrecio" type="text" inputmode="numeric" value="${p.precio ? numero(p.precio) : ""}"></div>
                 <div class="campo"><label for="fpCosto">Costo</label><input id="fpCosto" type="text" inputmode="numeric" value="${p.costo ? numero(p.costo) : ""}"><span class="ayuda" id="fpMargen"></span></div>
+                <div class="campo"><label for="fpMayor">Precio por mayor</label><input id="fpMayor" type="text" inputmode="numeric" value="${aEntero(p.precioMayor) ? numero(p.precioMayor) : ""}" placeholder="Opcional"><span class="ayuda" id="fpMayorAyuda">Déjelo vacío si no vende por mayor</span></div>
+                <div class="campo"><label for="fpMayorDesde">Por mayor desde</label><input id="fpMayorDesde" type="text" inputmode="decimal" value="${Number(p.mayorDesde) > 0 ? p.mayorDesde : ""}" placeholder="Ej: 6"><span class="ayuda">Cantidad desde la que se aplica sola. Vacío: solo al marcar "Venta por mayor"</span></div>
                 <div class="campo"><label for="fpUnidad">Se vende por</label><select id="fpUnidad">${UNIDADES.map(u => `<option ${u === p.unidad ? "selected" : ""}>${u}</option>`).join("")}</select></div>
                 <label class="check col-todo"><input type="checkbox" id="fpControla" ${controlaStock(p) ? "checked" : ""}> Controlar stock (desmarque para servicios o recargas)</label>
                 ${!producto ? `<div class="campo"><label for="fpStock">Stock inicial</label><input id="fpStock" type="text" inputmode="decimal" value="0"></div>` : ""}
+                <div class="campo"><label for="fpUbicacion">Ubicación</label><input id="fpUbicacion" value="${esc(p.ubicacion || "")}" placeholder="Ej: E02-N3" autocomplete="off" style="text-transform:uppercase"><span class="ayuda">Estante y nivel donde se guarda (ej. E02-N3, BODEGA-A1)</span></div>
                 <div class="campo"><label for="fpMinimo">Stock mínimo</label><input id="fpMinimo" type="number" min="0" value="${aEntero(p.stockMinimo)}"><span class="ayuda">Avisa cuando quede menos</span></div>
                 <div id="fpError" class="mensaje-error col-todo oculto"></div>
             </div>
@@ -586,9 +595,13 @@ function formularioProducto(id, alGuardar, opciones = {}) {
                 const precio = aEntero($("#fpPrecio", raiz).value);
                 const costo = aEntero($("#fpCosto", raiz).value);
                 $("#fpMargen", raiz).textContent = precio && costo ? `Ganancia ${dinero(precio - costo)} (${Math.round((precio - costo) / precio * 100)}%)` : "";
+                const mayor = aEntero($("#fpMayor", raiz).value);
+                $("#fpMayorAyuda", raiz).textContent = !mayor ? "Déjelo vacío si no vende por mayor"
+                    : precio && mayor >= precio ? "Ojo: es igual o mayor que el precio normal"
+                    : costo ? `Ganancia por mayor ${dinero(mayor - costo)} (${Math.round((mayor - costo) / mayor * 100)}%)` : `${Math.round((1 - mayor / (precio || mayor)) * 100)}% menos que el precio normal`;
             };
 
-            ["#fpPrecio", "#fpCosto"].forEach(s => $(s, raiz).addEventListener("input", e => {
+            ["#fpPrecio", "#fpCosto", "#fpMayor"].forEach(s => $(s, raiz).addEventListener("input", e => {
                 e.target.value = e.target.value.trim() ? numero(aEntero(e.target.value)) : "";
                 margen();
             }));
@@ -625,7 +638,10 @@ function formularioProducto(id, alGuardar, opciones = {}) {
                         marca: $("#fpMarca", raiz).value.trim(),
                         precio: aEntero($("#fpPrecio", raiz).value),
                         costo: aEntero($("#fpCosto", raiz).value),
+                        precioMayor: aEntero($("#fpMayor", raiz).value),
+                        mayorDesde: Math.max(0, Number(String($("#fpMayorDesde", raiz).value).replace(",", ".")) || 0),
                         unidad: $("#fpUnidad", raiz).value,
+                        ubicacion: $("#fpUbicacion", raiz).value.trim().toUpperCase(),
                         controlaStock: $("#fpControla", raiz).checked,
                         stockMinimo: Math.max(0, aEntero($("#fpMinimo", raiz).value))
                     };

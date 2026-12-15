@@ -67,10 +67,22 @@ const Vender = {
 
                 const producto = productos.get(item.productoId);
                 if (!producto) return null;
-                const precio = aEntero(producto.precio);
-                return { indice, item, producto, precio, subtotal: Math.round(precio * item.cantidad) };
+                const mayor = Vender.aplicaMayor(producto, item.cantidad, carrito);
+                const precio = mayor ? aEntero(producto.precioMayor) : aEntero(producto.precio);
+                return { indice, item, producto, precio, mayor, subtotal: Math.round(precio * item.cantidad) };
             })
             .filter(Boolean);
+    },
+
+
+    // Precio por mayor: se usa si la venta está marcada "por mayor"
+    // o si la cantidad llega al mínimo que se configuró en el producto.
+    aplicaMayor(producto, cantidad, carrito) {
+        const pm = aEntero(producto.precioMayor);
+        if (!(pm > 0)) return false;
+        if (carrito && carrito.mayor) return true;
+        const desde = Number(producto.mayorDesde) || 0;
+        return desde > 0 && Number(cantidad) >= desde;
     },
 
 
@@ -181,7 +193,7 @@ const Vender = {
         }
 
         const encontrados = lista.filter(p => {
-            const pajar = normalizar([p.nombre, p.marca, Codigos.de(p).join(" "), p.categoria].join(" "));
+            const pajar = normalizar([p.nombre, p.marca, Codigos.de(p).join(" "), p.categoria, p.ubicacion || ""].join(" "));
             return palabras.every(x => pajar.includes(x));
         }).sort((a, b) => a.nombre.localeCompare(b.nombre));
 
@@ -478,7 +490,7 @@ const Vender = {
                     </button>
                     <div style="min-width:0">
                         <div class="nombre">${esc(p.nombre)}</div>
-                        <div class="detalle">${esc([p.marca, Codigos.de(p)[0]].filter(Boolean).join(" · "))}</div>
+                        <div class="detalle">${esc([p.marca, Codigos.de(p)[0], p.ubicacion ? "Ubicación " + p.ubicacion : ""].filter(Boolean).join(" · "))}</div>
                         <div class="insignias">
                             ${insigniaCategoria(p)}
                             <button class="badge" type="button" data-ficha="${p.id}" style="cursor:pointer">Ficha</button>
@@ -486,6 +498,7 @@ const Vender = {
                     </div>
                     <div class="resultado-lado">
                         <div class="precio">${dinero(p.precio)}</div>
+                        ${aEntero(p.precioMayor) > 0 ? `<div class="chico texto-2" title="Precio por mayor">Mayor ${dinero(p.precioMayor)}${Number(p.mayorDesde) > 0 ? " desde " + formatoNumero.format(Number(p.mayorDesde)) : ""}</div>` : ""}
                         <div class="stock ${color}">${!controla ? "Sin control de stock" : libre <= 0 ? "Sin stock" : "Stock: " + formatoNumero.format(Math.round(libre * 100) / 100)}</div>
                         <div class="botones-agregar">
                             <button class="btn btn-primario" type="button" data-agregar="${p.id}" ${controla && libre <= 0 ? "disabled" : ""}>+ Agregar</button>
@@ -523,7 +536,7 @@ const Vender = {
                     <div class="fila-1">
                         <div style="min-width:0">
                             <div class="nombre">${esc(l.producto.nombre)}</div>
-                            <div class="chico texto-2">${dinero(l.precio)} ${l.producto.unidad && l.producto.unidad !== "unidad" ? "el " + esc(l.producto.unidad) : "c/u"}</div>
+                            <div class="chico texto-2">${dinero(l.precio)} ${l.producto.unidad && l.producto.unidad !== "unidad" ? "el " + esc(l.producto.unidad) : "c/u"}${l.mayor ? ' <span class="badge b-azul">Por mayor</span>' : ""}</div>
                         </div>
                         <button class="quitar" type="button" data-quitar="${l.indice}" aria-label="Quitar">${icono("cerrar")}</button>
                     </div>
@@ -546,6 +559,10 @@ const Vender = {
                     <button class="btn btn-fantasma btn-icono solo-movil" type="button" id="vCerrarCarrito" aria-label="Cerrar venta">${icono("cerrar")}</button>
                 </div>
             </div>
+            ${Datos.productos().some(p => aEntero(p.precioMayor) > 0) ? `
+            <label class="check" style="padding:8px 14px;border-bottom:1px solid var(--borde)">
+                <input type="checkbox" id="vMayor" ${carrito.mayor ? "checked" : ""}> <span><strong>Venta por mayor</strong> <span class="chico texto-2">(usa el precio por mayor)</span></span>
+            </label>` : ""}
             <div class="carrito-items">${items}</div>
             <div class="carrito-totales">
                 <div class="linea-total"><span>Subtotal</span><span>${dinero(t.subtotal)}</span></div>
@@ -624,6 +641,14 @@ const Vender = {
 
             if (t.dataset.cant !== undefined) {
                 this.cambiarCantidad(Number(t.dataset.cant), Number(String(t.value).replace(",", ".")) || 0);
+                redibujar();
+                return;
+            }
+
+            if (t.id === "vMayor") {
+                const carrito = this.carrito();
+                carrito.mayor = t.checked;
+                this.guardarCarrito(carrito);
                 redibujar();
                 return;
             }
@@ -737,9 +762,12 @@ const Vender = {
                 categoria: l.producto.categoria || "",
                 cantidad: l.item.cantidad,
                 precio: l.precio,
+                tipoPrecio: l.mayor ? "mayor" : "detalle",
+                ...(l.mayor ? { precioDetalle: aEntero(l.producto.precio) } : {}),
                 subtotal: l.subtotal,
                 costo: Math.round((Number(l.producto.costo) || 0) * l.item.cantidad)
             })),
+            porMayor: t.lineas.some(l => l.mayor),
             subtotal: t.subtotal,
             descuento: t.descuento,
             iva: t.iva || 0,

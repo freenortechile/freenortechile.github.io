@@ -32,6 +32,11 @@ const Ventas = {
                     </div>
                     <input type="date" id="vtDesde" value="${this.desde}" aria-label="Desde">
                     <input type="date" id="vtHasta" value="${this.hasta}" aria-label="Hasta">
+                    <select id="vtDoc" aria-label="Documento SII">
+                        <option value="">Con y sin documento SII</option>
+                        <option value="sin" ${this.doc === "sin" ? "selected" : ""}>Sin documento SII</option>
+                        <option value="con" ${this.doc === "con" ? "selected" : ""}>Con documento SII</option>
+                    </select>
                     <select id="vtMetodo" aria-label="Forma de pago">
                         <option value="">Todas las formas de pago</option>
                         ${Object.entries(METODOS_PAGO).map(([k, m]) => `<option value="${k}" ${k === this.metodo ? "selected" : ""}>${m.texto}</option>`).join("")}
@@ -48,6 +53,7 @@ const Ventas = {
             this.desde = $("#vtDesde").value || hoyISO();
             this.hasta = $("#vtHasta").value || this.desde;
             this.metodo = $("#vtMetodo").value;
+            this.doc = $("#vtDoc").value;
             this.pintar();
         };
 
@@ -55,6 +61,7 @@ const Ventas = {
         $("#vtDesde").addEventListener("change", filtrar);
         $("#vtHasta").addEventListener("change", filtrar);
         $("#vtMetodo").addEventListener("change", filtrar);
+        $("#vtDoc").addEventListener("change", filtrar);
 
         if (esAdmin) $("#vtExportar").addEventListener("click", () => this.exportar());
 
@@ -66,6 +73,7 @@ const Ventas = {
             if (boton.dataset.accion === "ver") this.verDetalle(venta);
             if (boton.dataset.accion === "imprimir") Impresion.comprobante(venta);
             if (boton.dataset.accion === "anular") this.anular(venta);
+            if (boton.dataset.accion === "doc") this.registrarDocumento(venta);
         });
 
         this.pintar();
@@ -84,8 +92,10 @@ const Ventas = {
             if (dia < desde || dia > hasta) return false;
             if (usuario.rol !== "admin" && v.usuarioId !== usuario.id) return false;
             if (this.metodo && !(this.metodo === "mixto" ? v.metodo === "mixto" : pagosDe(v).some(p => p.metodo === this.metodo))) return false;
+            if (this.doc === "sin" && (v.docSII || v.estado === "anulada")) return false;
+            if (this.doc === "con" && !v.docSII) return false;
             if (palabras.length) {
-                const pajar = normalizar(String(v.numero) + " " + (v.clienteNombre || "") + " " + v.items.map(i => i.nombre).join(" "));
+                const pajar = normalizar(String(v.numero) + " " + (v.clienteNombre || "") + " " + (v.docSII ? this.textoDoc(v.docSII) : "") + " " + v.items.map(i => i.nombre).join(" "));
                 if (!palabras.every(p => pajar.includes(p))) return false;
             }
             return true;
@@ -129,7 +139,7 @@ const Ventas = {
         $("#vtTabla").innerHTML = `
             <div class="tabla-contenedor">
                 <table class="tabla">
-                    <thead><tr><th>N°</th><th>Fecha</th><th>Productos</th><th>Vendedor</th><th>Pago</th><th class="num">Total</th><th>Estado</th><th></th></tr></thead>
+                    <thead><tr><th>N°</th><th>Fecha</th><th>Productos</th><th>Vendedor</th><th>Pago</th><th>Documento SII</th><th class="num">Total</th><th>Estado</th><th></th></tr></thead>
                     <tbody>
                         ${mostrar.map(v => {
                             const resumen = v.items.map(i => i.nombre + (i.cantidad > 1 ? " x" + i.cantidad : "")).join(", ");
@@ -140,7 +150,8 @@ const Ventas = {
                                     <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div></td>
                                     <td>${esc(v.usuarioNombre)}</td>
                                     <td>${esc(textoPago(v))}</td>
-                                    <td class="num negrita"><span class="tachado">${dinero(v.total)}</span></td>
+                                    <td class="nowrap">${v.docSII ? `<span class="badge b-ok">${esc(this.textoDoc(v.docSII))}</span>` : v.estado === "anulada" ? '<span class="texto-3">—</span>' : `<button class="btn btn-chico" data-accion="doc" data-id="${v.id}">+ Anotar</button>`}</td>
+                                    <td class="num negrita"><span class="tachado">${dinero(v.total)}</span>${v.porMayor ? '<div><span class="badge b-azul">Por mayor</span></div>' : ""}</td>
                                     <td>${v.estado === "anulada" ? '<span class="badge b-peligro">Anulada</span>' : '<span class="badge b-ok">Válida</span>'}</td>
                                     <td class="acciones">
                                         <button class="btn btn-chico" data-accion="ver" data-id="${v.id}">${icono("ojo")} Ver</button>
@@ -169,13 +180,14 @@ const Ventas = {
                 <div class="ficha-datos">
                     <div><div class="etiqueta">Fecha</div><div class="dato">${fechaHora(venta.fecha)}</div></div>
                     <div><div class="etiqueta">Vendedor</div><div class="dato">${esc(venta.usuarioNombre)}</div></div>
+                    <div><div class="etiqueta">Documento SII</div><div class="dato">${venta.docSII ? esc(this.textoDoc(venta.docSII)) + (venta.docSII.fecha ? " · " + fechaCorta(venta.docSII.fecha) : "") : '<span class="amarillo">Sin documento</span>'}</div></div>
                 </div>
                 ${venta.estado === "anulada" ? `<div class="mensaje-error" style="margin-bottom:14px">Anulada el ${fechaHora(venta.anulacion.fecha)} por ${esc(venta.anulacion.usuario)}. Motivo: ${esc(venta.anulacion.motivo)}</div>` : ""}
                 <div class="tarjeta">
                     <table class="tabla">
                         <thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">Precio</th><th class="num">Subtotal</th></tr></thead>
                         <tbody>
-                            ${venta.items.map(i => `<tr><td class="celda-titulo">${esc(i.nombre)}</td><td class="num">${i.cantidad}</td><td class="num">${dinero(i.precio)}</td><td class="num negrita">${dinero(i.subtotal)}</td></tr>`).join("")}
+                            ${venta.items.map(i => `<tr><td class="celda-titulo">${esc(i.nombre)}</td><td class="num">${i.cantidad}</td><td class="num">${dinero(i.precio)}${i.tipoPrecio === "mayor" ? '<div class="chico texto-2">por mayor</div>' : ""}</td><td class="num negrita">${dinero(i.subtotal)}</td></tr>`).join("")}
                         </tbody>
                     </table>
                 </div>
@@ -189,10 +201,68 @@ const Ventas = {
             `,
             botones: [
                 ...(this.puedeAnular(venta) ? [{ texto: "Anular venta", clase: "btn-peligro", accion: cerrar => { cerrar(); this.anular(venta); } }] : []),
+                ...(venta.estado !== "anulada" ? [{ texto: venta.docSII ? "Editar documento SII" : "Anotar documento SII", accion: cerrar => { cerrar(); this.registrarDocumento(venta); } }] : []),
                 { texto: "Imprimir", icono: "impresora", accion: () => Impresion.comprobante(venta) },
                 { texto: "Cerrar", clase: "btn-primario" }
             ]
         });
+    },
+
+
+    TIPOS_DOC: { boleta: "Boleta", factura: "Factura", guia: "Guía de despacho", nota: "Nota de crédito" },
+
+    textoDoc(d) {
+        const corto = { boleta: "BOL", factura: "FAC", guia: "GD", nota: "NC" }[d.tipo] || "DOC";
+        return corto + " " + d.folio;
+    },
+
+
+    // Folio del documento emitido en el SII para esta venta (boleta, factura, guía)
+    registrarDocumento(venta) {
+
+        const d = venta.docSII || { tipo: venta.tipoComprobante === "factura" ? "factura" : "boleta", folio: "", fecha: fechaISO(new Date(venta.fecha)) };
+
+        abrirModal({
+            titulo: "Documento SII · Venta N° " + String(venta.numero).padStart(6, "0"),
+            clase: "angosto",
+            html: `
+                <p class="chico texto-2" style="margin-top:0">Anote el documento que emitió en el SII por esta venta de <strong>${dinero(venta.total)}</strong>${venta.clienteNombre ? " a " + esc(venta.clienteNombre) : ""}.</p>
+                <div class="rejilla rejilla-2">
+                    <div class="campo"><label for="dsTipo">Tipo</label><select id="dsTipo">${Object.entries(this.TIPOS_DOC).map(([k, t]) => `<option value="${k}" ${k === d.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+                    <div class="campo"><label class="requerido" for="dsFolio">Folio</label><input id="dsFolio" inputmode="numeric" value="${esc(d.folio || "")}" placeholder="Ej: 1520"></div>
+                    <div class="campo col-todo"><label for="dsFecha">Fecha de emisión</label><input id="dsFecha" type="date" value="${d.fecha || hoyISO()}"></div>
+                </div>
+                <div id="dsError" class="mensaje-error oculto" style="margin-top:10px"></div>
+            `,
+            botones: [
+                ...(venta.docSII ? [{ texto: "Quitar", clase: "btn-peligro", accion: cerrar => this.guardarDocumento(venta, null, cerrar) }] : []),
+                { texto: "Cancelar" },
+                {
+                    texto: "Guardar", clase: "btn-primario", icono: "check",
+                    accion: (cerrar, raiz) => {
+                        const tipo = $("#dsTipo", raiz).value;
+                        const folio = String($("#dsFolio", raiz).value).replace(/\D/g, "");
+                        const error = t => { const e = $("#dsError", raiz); e.textContent = t; e.classList.remove("oculto"); };
+                        if (!folio) { error("Escriba el folio del documento."); return; }
+                        const repetida = Datos.ventas().find(x => x.id !== venta.id && x.docSII && x.docSII.tipo === tipo && String(x.docSII.folio) === folio);
+                        if (repetida) { error(`Ese folio ya está anotado en la venta N° ${String(repetida.numero).padStart(6, "0")}.`); return; }
+                        this.guardarDocumento(venta, { tipo, folio, fecha: $("#dsFecha", raiz).value || hoyISO(), registro: new Date().toISOString(), usuario: Sesion.nombre() }, cerrar);
+                    }
+                }
+            ]
+        });
+    },
+
+
+    guardarDocumento(venta, doc, cerrar) {
+        const ventas = Datos.ventas();
+        const registro = ventas.find(v => v.id === venta.id);
+        if (!registro) return;
+        if (doc) registro.docSII = doc; else delete registro.docSII;
+        if (!Datos.guardarVentas(ventas)) return;
+        if (cerrar) cerrar();
+        avisar(doc ? "Documento anotado: " + this.textoDoc(doc) : "Documento quitado.");
+        this.pintar();
     },
 
 
@@ -238,11 +308,11 @@ const Ventas = {
 
     exportar() {
 
-        const filas = [["N°", "Fecha", "Hora", "Vendedor", "Cliente", "Producto", "Categoría", "Cantidad", "Precio", "Subtotal", "Descuento venta", "IVA venta", "Total venta", "Pago", "Estado"]];
+        const filas = [["N°", "Fecha", "Hora", "Vendedor", "Cliente", "Producto", "Categoría", "Cantidad", "Precio", "Tipo de precio", "Subtotal", "Documento SII", "Descuento venta", "IVA venta", "Total venta", "Pago", "Estado"]];
 
         this.filtradas().forEach(v => v.items.forEach(i => filas.push([
             v.numero, fechaCorta(v.fecha), hora(v.fecha), v.usuarioNombre, v.clienteNombre || "",
-            i.nombre, i.categoria || "", String(i.cantidad).replace(".", ","), i.precio, i.subtotal,
+            i.nombre, i.categoria || "", String(i.cantidad).replace(".", ","), i.precio, i.tipoPrecio === "mayor" ? "Por mayor" : "Detalle", i.subtotal, v.docSII ? this.textoDoc(v.docSII) : "",
             v.descuento, v.iva || 0, v.total, textoPago(v), v.estado === "anulada" ? "Anulada" : "Válida"
         ])));
 
