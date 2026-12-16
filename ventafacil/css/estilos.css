@@ -2720,3 +2720,14 @@ input[type="file"] {
 /* 2 formas de pago: botón a lo ancho, en su propia fila */
 .metodo[data-metodo="mixto"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; padding: 10px 6px; }
 #pgVueltoD.oculto, #pgEfDividido.oculto { display: none; }
+
+/* Ubicación del producto (estante / repisa) */
+.b-ubic { background: var(--blanco); color: var(--texto); border: 1.5px solid var(--borde-fuerte); font-size: 13px; font-weight: 700; letter-spacing: .02em; padding: 3px 10px 3px 7px; }
+.b-ubic svg { width: 14px; height: 14px; flex: none; color: var(--texto-2); }
+button.b-ubic { cursor: pointer; font-family: inherit; }
+button.b-ubic:hover { border-color: var(--texto-2); }
+.ubic-movil { display: none; margin: 3px 0 2px; }
+@media (max-width: 640px) {
+    .col-ubic { display: none; }
+    .ubic-movil { display: block; }
+}

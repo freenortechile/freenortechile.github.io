@@ -7,7 +7,7 @@
 
 const SISTEMA = {
     nombre: "VentaFácil",
-    version: "2.3"
+    version: "2.4"
 };
 
 const PREFIJO = "vftienda_";   // distinto de la demo (demos/articulos usa "venta_")

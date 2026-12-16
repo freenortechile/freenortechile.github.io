@@ -30,6 +30,7 @@ const Productos = {
                         <option value="sin" ${this.estado === "sin" ? "selected" : ""}>Sin stock</option>
                         <option value="inactivos" ${this.estado === "inactivos" ? "selected" : ""}>Desactivados</option>
                     </select>
+                    <select id="prUbicacion" aria-label="Ubicación" style="width:auto"></select>
                     ${esAdmin ? `
                         <button class="btn" id="prImportar">${icono("subir")} Importar</button>
                         <button class="btn" id="prExportar">${icono("descargar")} Exportar</button>
@@ -44,6 +45,7 @@ const Productos = {
 
         $("#prBuscar").addEventListener("input", e => { this.texto = e.target.value; this.pintar(); });
         $("#prEstado").addEventListener("change", e => { this.estado = e.target.value; this.pintar(); });
+        $("#prUbicacion").addEventListener("change", e => { this.ubicacion = e.target.value; this.pintar(); });
 
         $("#prEscanear").addEventListener("click", async () => {
             const codigo = await escanearCodigo();
@@ -82,6 +84,7 @@ const Productos = {
             if (!b) return;
             if (b.dataset.accion === "editar") formularioProducto(b.dataset.id, () => this.pintar());
             if (b.dataset.accion === "ajustar") ajustarStock(b.dataset.id, () => this.pintar());
+            if (b.dataset.accion === "ubicar") this.ubicar(b.dataset.id);
         });
 
         this.pintar();
@@ -100,6 +103,8 @@ const Productos = {
                 if (this.estado === "bajo" && !(activo && stockBajo(p))) return false;
                 if (this.estado === "sin" && !(activo && controlaStock(p) && Number(p.stock) <= 0)) return false;
                 if (this.categoria && p.categoria !== this.categoria) return false;
+                if (this.ubicacion === "__sin" && p.ubicacion) return false;
+                if (this.ubicacion && this.ubicacion !== "__sin" && String(p.ubicacion || "").toUpperCase() !== this.ubicacion) return false;
                 if (palabras.length && !palabras.every(x => normalizar([p.nombre, p.marca, Codigos.de(p).join(" "), p.categoria, p.ubicacion || ""].join(" ")).includes(x))) return false;
                 return true;
             })
@@ -114,6 +119,16 @@ const Productos = {
 
         $("#prCategorias").innerHTML = [["", "Todas"], ...usadas.map(c => [c, c])]
             .map(([k, t]) => `<button class="chip ${this.categoria === k ? "activo" : ""}" data-cat="${esc(k)}">${esc(t)} <span class="n">${productos.filter(p => p.activo !== false && (!k || p.categoria === k)).length}</span></button>`).join("");
+
+        // filtro de ubicación (solo aparecen las que se usan)
+        const vivos = productos.filter(p => p.activo !== false);
+        const ubis = new Map();
+        vivos.forEach(p => { const u = String(p.ubicacion || "").trim().toUpperCase(); if (u) ubis.set(u, (ubis.get(u) || 0) + 1); });
+        if (this.ubicacion && this.ubicacion !== "__sin" && !ubis.has(this.ubicacion)) this.ubicacion = "";
+        const selU = $("#prUbicacion");
+        if (selU) selU.innerHTML = `<option value="">Todas las ubicaciones</option>`
+            + [...ubis.keys()].sort((a, b) => a.localeCompare(b, "es", { numeric: true })).map(u => `<option value="${esc(u)}" ${this.ubicacion === u ? "selected" : ""}>Ubicación ${esc(u)} (${ubis.get(u)})</option>`).join("")
+            + `<option value="__sin" ${this.ubicacion === "__sin" ? "selected" : ""}>Sin ubicación (${vivos.length - [...ubis.values()].reduce((a, b) => a + b, 0)})</option>`;
 
         const lista = this.filtrados();
 
@@ -135,7 +150,7 @@ const Productos = {
         $("#prTabla").innerHTML = `
             <div class="tabla-contenedor">
                 <table class="tabla">
-                    <thead><tr>${esAdmin ? `<th style="width:28px"><input type="checkbox" id="prSelTodos" title="Seleccionar todos los de la lista" aria-label="Seleccionar todos" ${mostrar.length && mostrar.every(p => this.seleccion && this.seleccion.has(p.id)) ? "checked" : ""}></th>` : ""}<th>Producto</th><th>Categoría</th><th class="num">Precio</th>${esAdmin ? '<th class="num">Margen</th>' : ""}<th>Stock</th><th></th></tr></thead>
+                    <thead><tr>${esAdmin ? `<th style="width:28px"><input type="checkbox" id="prSelTodos" title="Seleccionar todos los de la lista" aria-label="Seleccionar todos" ${mostrar.length && mostrar.every(p => this.seleccion && this.seleccion.has(p.id)) ? "checked" : ""}></th>` : ""}<th>Producto</th><th class="col-ubic">Ubicación</th><th>Categoría</th><th class="num">Precio</th>${esAdmin ? '<th class="num">Margen</th>' : ""}<th>Stock</th><th></th></tr></thead>
                     <tbody>${mostrar.map(p => {
                         const foto = Fotos.producto(p.id);
                         const sin = controlaStock(p) && Number(p.stock) <= 0;
@@ -146,9 +161,10 @@ const Productos = {
                                 <td>
                                     <div class="celda-producto">
                                         <span class="miniatura">${foto ? `<img src="${foto}" alt="" loading="lazy">` : icono("inventario")}</span>
-                                        <div style="min-width:0"><div class="celda-titulo">${esc(p.nombre)}</div><div class="celda-sub">${p.ubicacion ? `<span class="badge" title="Ubicación">${esc(p.ubicacion)}</span> ` : ""}${esc([p.marca, Codigos.de(p)[0]].filter(Boolean).join(" · "))}${Codigos.de(p).length > 1 ? ` <span class="badge" title="${esc(Codigos.de(p).join(", "))}">+${Codigos.de(p).length - 1} código${Codigos.de(p).length > 2 ? "s" : ""}</span>` : ""}</div></div>
+                                        <div style="min-width:0"><div class="celda-titulo">${esc(p.nombre)}</div>${p.ubicacion ? `<div class="ubic-movil"><span class="badge b-ubic" ${esAdmin ? `data-accion="ubicar" data-id="${p.id}"` : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(p.ubicacion)}</span></div>` : (esAdmin ? `<div class="ubic-movil"><button type="button" class="btn btn-chico" data-accion="ubicar" data-id="${p.id}">+ Ubicar</button></div>` : "")}<div class="celda-sub">${esc([p.marca, Codigos.de(p)[0]].filter(Boolean).join(" · "))}${Codigos.de(p).length > 1 ? ` <span class="badge" title="${esc(Codigos.de(p).join(", "))}">+${Codigos.de(p).length - 1} código${Codigos.de(p).length > 2 ? "s" : ""}</span>` : ""}</div></div>
                                     </div>
                                 </td>
+                                <td class="nowrap col-ubic">${p.ubicacion ? (esAdmin ? `<button type="button" class="badge b-ubic" data-accion="ubicar" data-id="${p.id}" title="Cambiar ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(p.ubicacion)}</button>` : `<span class="badge b-ubic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(p.ubicacion)}</span>`) : (esAdmin ? `<button class="btn btn-chico" data-accion="ubicar" data-id="${p.id}" title="Anotar ubicación">+ Ubicar</button>` : '<span class="texto-3">—</span>')}</td>
                                 <td>${insigniaCategoria(p) || '<span class="texto-3">—</span>'}</td>
                                 <td class="num negrita">${dinero(p.precio)}${aEntero(p.precioMayor) > 0 ? `<div class="celda-sub" style="font-weight:500">Mayor ${dinero(p.precioMayor)}</div>` : ""}</td>
                                 ${esAdmin ? `<td class="num ${margen !== null && margen < 15 ? "rojo" : ""}">${margen !== null ? margen + "%" : "—"}</td>` : ""}
@@ -163,6 +179,38 @@ const Productos = {
             <div class="pie-tabla"><span>${lista.length > mostrar.length ? `Mostrando ${mostrar.length} de ${lista.length}` : plural(lista.length, "producto", "productos")}</span></div>
         `;
         this.pintarSeleccion();
+    },
+
+
+    // Anotar o cambiar la ubicación sin abrir toda la ficha
+    ubicar(id) {
+        const lista = Datos.productos();
+        const p = lista.find(x => x.id === id);
+        if (!p) return;
+        const usadas = [...new Set(lista.filter(x => x.activo !== false && x.ubicacion).map(x => String(x.ubicacion).toUpperCase()))].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+        abrirModal({
+            titulo: "Ubicación del producto",
+            clase: "angosto",
+            html: `<p style="margin-top:0"><strong>${esc(p.nombre)}</strong></p>
+                <div class="campo"><label for="ubValor">Ubicación</label><input id="ubValor" list="ubLista" value="${esc(p.ubicacion || "")}" placeholder="Ej: L-1, E02-N3, BODEGA" autocomplete="off" style="text-transform:uppercase">
+                <datalist id="ubLista">${usadas.map(u => `<option value="${esc(u)}">`).join("")}</datalist>
+                <span class="ayuda">Estante, repisa o pasillo donde está. Déjelo vacío para quitarla.</span></div>`,
+            alAbrir: raiz => { const i = $("#ubValor", raiz); i.focus(); i.select(); },
+            botones: [
+                { texto: "Cancelar" },
+                { texto: "Guardar", clase: "btn-primario", icono: "check", accion: (cerrar, raiz) => {
+                    const v = $("#ubValor", raiz).value.trim().toUpperCase();
+                    const todos = Datos.productos();
+                    const x = todos.find(y => y.id === id);
+                    if (!x) return;
+                    if (v) x.ubicacion = v; else delete x.ubicacion;
+                    if (!Datos.guardarProductos(todos)) return;
+                    cerrar();
+                    avisar(v ? "Ubicación guardada: " + v : "Ubicación quitada.");
+                    this.pintar();
+                } }
+            ]
+        });
     },
 
 
