@@ -234,7 +234,7 @@ const Posventa = {
         const pintarVentas = raiz => {
             const palabras = normalizar(e.busca).split(/\s+/).filter(Boolean);
             const lista = Datos.ventas()
-                .filter(v => v.estado !== "anulada")
+                .filter(v => v.estado !== "anulada" && !saldoDe(v))   // una reserva con pago incompleto se completa en Reservas
                 .filter(v => !palabras.length || palabras.every(p => normalizar(String(v.numero).padStart(6, "0") + " " + v.numero + " " + v.items.map(i => i.nombre).join(" ")).includes(p)))
                 .slice(0, 15);
             $("#pvVentas", raiz).innerHTML = lista.length ? `<div class="lista-busqueda">${lista.map(v => `

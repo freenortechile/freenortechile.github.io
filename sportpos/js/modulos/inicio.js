@@ -72,7 +72,7 @@ const Inicio = {
                     <ul class="lista-simple">${(reservasHoy.length ? reservasHoy : reservas).slice(0, 6).map(v => `
                         <li>
                             <div style="min-width:0">
-                                <div class="negrita">${esc(v.reserva.cliente)} <span class="texto-3 chico">· ${esc(textoRetiro(v.reserva))}</span></div>
+                                <div class="negrita">${esc(v.reserva.cliente)} <span class="texto-3 chico">· ${esc(textoRetiro(v.reserva))}</span>${saldoDe(v) ? ` <span class="chico rojo">· falta ${dinero(saldoDe(v))}</span>` : ""}</div>
                                 <div class="chico texto-2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px">${esc(v.items.map(i => i.nombre).join(", "))}</div>
                             </div>
                             <span class="badge ${plazoReserva(v.reserva) === "atrasada" ? "b-peligro" : plazoReserva(v.reserva) === "hoy" ? "b-aviso" : "b-azul"}">${plazoReserva(v.reserva) === "atrasada" ? "Atrasada" : plazoReserva(v.reserva) === "hoy" ? "Hoy " + esc(v.reserva.hora) : "Próxima"}</span>

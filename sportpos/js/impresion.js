@@ -72,10 +72,13 @@ const Impresion = {
                 <tr><td>Neto</td><td class="d">${dinero(venta.total - ivaDe(venta))}</td></tr><tr><td>IVA (19%)</td><td class="d">${dinero(ivaDe(venta))}</td></tr>
                 <tr class="total"><td>TOTAL</td><td class="d">${dinero(venta.total)}</td></tr>
                 ${pagosDe(venta).map(p => `<tr><td>${esc((METODOS_PAGO[p.metodo] || {}).texto || p.metodo)}</td><td class="d">${dinero(venta.metodo === "efectivo" ? venta.recibido : p.monto)}</td></tr>`).join("")}
-                ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<tr><td>Vuelto</td><td class="d">${dinero(venta.vuelto)}</td></tr>` : ""}
+                ${!Array.isArray(venta.abonos) && (venta.metodo === "efectivo" || venta.vuelto > 0) ? `<tr><td>Vuelto</td><td class="d">${dinero(venta.vuelto)}</td></tr>` : ""}
             </table>
             <div class="peq">IVA incluido en el total</div>
             ${venta.reserva && venta.reserva.estado !== "anulada" ? `<hr><div class="centro titulo">RESERVA${venta.reserva.estado === "entregada" ? " (ENTREGADA)" : ""}</div><div class="centro titulo">Retira: ${esc(textoRetiro(venta.reserva))}</div><div class="centro peq">${esc(venta.reserva.cliente)}${venta.reserva.telefono ? " · " + esc(venta.reserva.telefono) : ""}</div>` : ""}
+            ${Array.isArray(venta.abonos) ? `<hr><div class="titulo">Abonos</div><table>${venta.abonos.map((x, i) => `<tr><td class="peq">${i + 1}. ${fechaCorta(x.fecha)} · ${esc(textoPartes(partesAbono(x)))}</td><td class="d">${dinero(x.monto)}</td></tr>`).join("")}
+                <tr><td>Pagado</td><td class="d">${dinero(pagadoDe(venta))}</td></tr>
+                <tr class="total"><td>${saldoDe(venta) ? "SALDO" : "PAGO COMPLETO"}</td><td class="d">${saldoDe(venta) ? dinero(saldoDe(venta)) : ""}</td></tr></table>` : ""}
             ${venta.observacion ? `<hr><div class="peq"><strong>Obs.:</strong> ${esc(venta.observacion)}</div>` : ""}
             <hr>
             <div class="centro">${esc(config.mensajeBoleta || "Gracias por su compra")}</div>

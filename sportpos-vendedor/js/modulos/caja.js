@@ -145,7 +145,7 @@ const Caja = {
             <div class="kpis">
                 <div class="kpi">
                     <div class="kpi-icono verde">${icono("tendencia")}</div>
-                    <div><div class="etiqueta">Ventas del turno</div><div class="valor">${dinero(r.totalCobrado)}</div><div class="detalle">${plural(r.cantidadVentas, "venta", "ventas")}${r.cantidadAnuladas ? " · " + r.cantidadAnuladas + " anuladas" : ""}${r.cantidadAbonos ? " · " + plural(r.cantidadAbonos, "cambio/devolución", "cambios/devoluciones") : ""}</div></div>
+                    <div><div class="etiqueta">Ventas del turno</div><div class="valor">${dinero(r.totalCobrado)}</div><div class="detalle">${plural(r.cantidadVentas, "venta", "ventas")}${r.cantidadAnuladas ? " · " + r.cantidadAnuladas + " anuladas" : ""}${r.cantidadAbonos ? " · " + plural(r.cantidadAbonos, "cambio/devolución", "cambios/devoluciones") : ""}${r.cantidadAbonosReserva ? " · " + plural(r.cantidadAbonosReserva, "abono", "abonos") + " de reservas (" + dinero(r.totalAbonosReserva) + ")" : ""}</div></div>
                 </div>
                 <div class="kpi">
                     <div class="kpi-icono">${icono("dinero")}</div>

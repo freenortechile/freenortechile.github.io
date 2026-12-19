@@ -41,11 +41,43 @@ const METODOS_PAGO = {
 // Partes del pago de una venta. Las ventas con 2 formas de pago guardan "pagos";
 // las demás se leen como un solo pago por el total.
 function pagosDe(v) {
+    if (v && Array.isArray(v.abonos)) {
+        // reserva pagada en partes: lo abonado hasta ahora, sumado por forma de pago
+        const suma = {};
+        v.abonos.forEach(a => partesAbono(a).forEach(p => { suma[p.metodo] = (suma[p.metodo] || 0) + p.monto; }));
+        return Object.entries(suma).map(([metodo, monto]) => ({ metodo, monto }));
+    }
     return v && Array.isArray(v.pagos) && v.pagos.length ? v.pagos : [{ metodo: v.metodo, monto: v.total }];
+}
+
+// ==========================================
+// ABONOS (reserva pagada en partes)
+// venta.abonos = [{ id, fecha, monto, metodo, pagos, recibido, vuelto, cajaId, usuarioId, usuarioNombre }]
+// Sin "abonos", la venta se pagó completa al vender.
+// ==========================================
+
+function partesAbono(a) {
+    return Array.isArray(a.pagos) && a.pagos.length ? a.pagos : [{ metodo: a.metodo, monto: a.monto }];
+}
+
+function pagadoDe(v) {
+    return Array.isArray(v.abonos) ? v.abonos.reduce((s, a) => s + (Number(a.monto) || 0), 0) : v.total;
+}
+
+function saldoDe(v) {
+    return Math.max(0, Math.round(v.total - pagadoDe(v)));
+}
+
+// "Efectivo $10.000 + Débito $15.000" (o "Abono $10.000 · Efectivo")
+function textoPartes(partes) {
+    return partes.map(p => ((METODOS_PAGO[p.metodo] || {}).texto || p.metodo) + (partes.length > 1 ? " " + dinero(p.monto) : "")).join(" + ");
 }
 
 // "Efectivo $10.000 + Débito $15.000" (o solo "Débito")
 function textoPago(v) {
+    if (v && Array.isArray(v.abonos)) {
+        return pagosDe(v).map(p => ((METODOS_PAGO[p.metodo] || {}).texto || p.metodo) + " " + dinero(p.monto)).join(" + ") + (saldoDe(v) ? " · falta " + dinero(saldoDe(v)) : "");
+    }
     const partes = pagosDe(v);
     return partes.map(p => ((METODOS_PAGO[p.metodo] || {}).texto || p.metodo) + (partes.length > 1 ? " " + dinero(p.monto) : "")).join(" + ");
 }
@@ -101,6 +133,8 @@ function notasVentaHTML(v) {
             ${r ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Reserva</strong>${estado}</div>
                 <div>Retira: <strong>${esc(textoRetiro(r))}</strong></div>
                 <div>Cliente: ${esc(r.cliente)}${r.telefono ? " · " + esc(r.telefono) : ""}</div>
+                ${Array.isArray(v.abonos) ? `<div style="margin-top:4px">${saldoDe(v) ? `<span class="badge b-peligro">Pago incompleto</span> Pagado ${dinero(pagadoDe(v))} de ${dinero(v.total)} · <strong>falta ${dinero(saldoDe(v))}</strong>` : '<span class="badge b-ok">Pago completo</span>'}</div>
+                    <div class="chico texto-2" style="margin-top:2px">${v.abonos.map((a, i) => `Abono ${i + 1}: ${dinero(a.monto)} · ${esc(textoPartes(partesAbono(a)))} · ${fechaHora(a.fecha)}`).join("<br>")}</div>` : ""}
                 ${r.estado === "entregada" && r.entregadaEn ? `<div class="chico texto-2">Entregada el ${fechaHora(r.entregadaEn)} por ${esc(r.entregadaPor || "")}</div>` : ""}` : ""}
             ${v.observacion ? `<div style="${r ? "margin-top:6px" : ""}"><strong>Observaciones:</strong> ${esc(v.observacion)}</div>` : ""}
         </div>`;
@@ -112,6 +146,10 @@ function notasVentaTexto(v) {
     if (v.reserva && v.reserva.estado !== "anulada") {
         lineas.push("RESERVA - Retira: " + textoRetiro(v.reserva));
         lineas.push("Cliente: " + v.reserva.cliente + (v.reserva.telefono ? " · " + v.reserva.telefono : ""));
+        if (Array.isArray(v.abonos)) {
+            v.abonos.forEach((a, i) => lineas.push("Abono " + (i + 1) + ": " + dinero(a.monto) + " (" + textoPartes(partesAbono(a)) + ") " + fechaCorta(a.fecha)));
+            lineas.push(saldoDe(v) ? "PAGO INCOMPLETO - Falta: " + dinero(saldoDe(v)) : "PAGO COMPLETO");
+        }
         if (v.reserva.estado === "entregada") lineas.push("Entregada el " + fechaHora(v.reserva.entregadaEn));
     }
     if (v.observacion) lineas.push("Obs.: " + v.observacion);
@@ -336,12 +374,23 @@ function resumenCaja(caja) {
 
     const porMetodo = { efectivo: 0, debito: 0, credito: 0, transferencia: 0 };
 
-    const ventas = Datos.ventas().filter(v => v.cajaId === caja.id);
+    const todas = Datos.ventas();
+    const ventas = todas.filter(v => v.cajaId === caja.id);
     const validas = ventas.filter(v => v.estado !== "anulada");
 
-    validas.forEach(v => pagosDe(v).forEach(p => { porMetodo[p.metodo] = (porMetodo[p.metodo] || 0) + p.monto; }));
+    // ventas pagadas completas al vender
+    validas.filter(v => !Array.isArray(v.abonos)).forEach(v => pagosDe(v).forEach(p => { porMetodo[p.metodo] = (porMetodo[p.metodo] || 0) + p.monto; }));
 
-    const totalVentas = validas.reduce((s, v) => s + v.total, 0);
+    let totalVentas = validas.filter(v => !Array.isArray(v.abonos)).reduce((s, v) => s + v.total, 0);
+
+    // abonos de reservas: cada abono cuenta en la caja donde se recibió
+    let totalAbonosReserva = 0, cantidadAbonosReserva = 0;
+    todas.filter(v => Array.isArray(v.abonos) && v.estado !== "anulada").forEach(v => v.abonos.filter(a => a.cajaId === caja.id).forEach(a => {
+        partesAbono(a).forEach(p => { porMetodo[p.metodo] = (porMetodo[p.metodo] || 0) + p.monto; });
+        totalAbonosReserva += Number(a.monto) || 0;
+        cantidadAbonosReserva++;
+    }));
+    totalVentas += totalAbonosReserva;
 
     // Posventa: el dinero que se cobra o se devuelve en cambios, devoluciones y garantías
     let cobrosPosventa = 0;
@@ -362,6 +411,8 @@ function resumenCaja(caja) {
         cantidadVentas: validas.length,
         cantidadAnuladas: ventas.length - validas.length,
         totalVentas,
+        totalAbonosReserva,
+        cantidadAbonosReserva,
         cantidadAbonos: cantidadPosventa,
         totalAbonos: cobrosPosventa,
         totalDevoluciones: devolucionesPosventa,

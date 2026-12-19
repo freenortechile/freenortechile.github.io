@@ -51,6 +51,7 @@ const Reservas = {
             const venta = Datos.ventas().find(v => v.id === boton.dataset.id);
             if (!venta) return;
             if (boton.dataset.accion === "entregar") this.entregar(venta, () => this.pintar());
+            if (boton.dataset.accion === "abonar") this.abonar(venta, () => this.pintar());
             if (boton.dataset.accion === "ver") Ventas.verDetalle(venta);
             if (boton.dataset.accion === "imprimir") Impresion.boleta(venta);
             if (boton.dataset.accion === "anular") this.anular(venta, () => this.pintar());
@@ -72,6 +73,8 @@ const Reservas = {
         const hoy = pendientes.filter(v => plazoReserva(v.reserva) === "hoy").length;
         const atrasadas = pendientes.filter(v => plazoReserva(v.reserva) === "atrasada").length;
         const unidades = Object.values(unidadesReservadas()).reduce((s, n) => s + n, 0);
+        const incompletas = pendientes.filter(v => saldoDe(v) > 0);
+        const porCobrar = incompletas.reduce((s, v) => s + saldoDe(v), 0);
 
         $("#rsKpis").innerHTML = `
             <div class="kpi"><div class="kpi-icono">${icono("calendario")}</div>
@@ -80,6 +83,8 @@ const Reservas = {
                 <div><div class="etiqueta">Retiran hoy</div><div class="valor">${hoy}</div></div></div>
             <div class="kpi"><div class="kpi-icono ${atrasadas ? "rojo" : "verde"}">${icono("alerta")}</div>
                 <div><div class="etiqueta">Atrasadas</div><div class="valor">${atrasadas}</div><div class="detalle">El día de retiro ya pasó</div></div></div>
+            <div class="kpi"><div class="kpi-icono ${incompletas.length ? "rojo" : "verde"}">${icono("dinero")}</div>
+                <div><div class="etiqueta">Por cobrar (abonos)</div><div class="valor">${dinero(porCobrar)}</div><div class="detalle">${plural(incompletas.length, "reserva con pago incompleto", "reservas con pago incompleto")}</div></div></div>
         `;
 
         const palabras = normalizar(this.texto).split(/\s+/).filter(Boolean);
@@ -117,13 +122,14 @@ const Reservas = {
                                     <td style="min-width:140px"><div class="negrita">${esc(r.cliente)}</div>${r.telefono ? `<div class="chico texto-2 nowrap">${esc(r.telefono)}</div>` : ""}</td>
                                     <td style="min-width:200px;max-width:320px">${v.items.map(i => `<div>${esc(i.nombre)}${i.cantidad > 1 ? " x" + i.cantidad : ""}</div>`).join("")}
                                         ${v.observacion ? `<div class="chico texto-2" style="margin-top:3px">Obs.: ${esc(v.observacion)}</div>` : ""}</td>
-                                    <td class="num nowrap"><div class="negrita">${dinero(v.total)}</div><div class="chico texto-2">${esc(textoPago(v))}</div><div class="chico texto-3">N° ${String(v.numero).padStart(6, "0")} · ${fechaCorta(v.fecha)} · ${esc(v.usuarioNombre)}</div></td>
-                                    <td class="acciones nowrap">
-                                        ${est === "pendiente" ? `<button class="btn btn-chico btn-exito" data-accion="entregar" data-id="${v.id}">${icono("check")} Entregado</button>` : ""}
+                                    <td class="num nowrap"><div class="negrita">${dinero(v.total)}</div>${Array.isArray(v.abonos) ? (saldoDe(v) && est !== "anulada" ? `<div style="margin:3px 0"><span class="badge b-peligro">Pago incompleto</span></div><div class="chico">Pagado ${dinero(pagadoDe(v))} · <strong class="rojo">falta ${dinero(saldoDe(v))}</strong></div>` : `<div style="margin:3px 0"><span class="badge b-ok">Pago completo</span></div><div class="chico texto-2">${plural(v.abonos.length, "abono", "abonos")}</div>`) : `<div style="margin:3px 0"><span class="badge b-ok">Pago completo</span></div><div class="chico texto-2">${esc(textoPago(v))}</div>`}<div class="chico texto-3">N° ${String(v.numero).padStart(6, "0")} · ${fechaCorta(v.fecha)} · ${esc(v.usuarioNombre)}</div></td>
+                                    <td class="acciones" style="white-space:normal;min-width:150px"><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+                                        ${est === "pendiente" && saldoDe(v) > 0 ? `<button class="btn btn-chico btn-primario" data-accion="abonar" data-id="${v.id}">${icono("dinero")} Abonar</button>` : ""}
+                                        ${est === "pendiente" && !saldoDe(v) ? `<button class="btn btn-chico btn-exito" data-accion="entregar" data-id="${v.id}">${icono("check")} Entregado</button>` : ""}
                                         <button class="btn btn-chico btn-icono" data-accion="ver" data-id="${v.id}" title="Ver venta" aria-label="Ver venta">${icono("ojo")}</button>
                                         <button class="btn btn-chico btn-icono" data-accion="imprimir" data-id="${v.id}" title="Imprimir" aria-label="Imprimir">${icono("impresora")}</button>
                                         ${est === "pendiente" ? `<button class="btn btn-chico btn-peligro" data-accion="anular" data-id="${v.id}">Anular</button>` : ""}
-                                    </td>
+                                    </div></td>
                                 </tr>`;
                         }).join("")}
                     </tbody>
@@ -139,9 +145,15 @@ const Reservas = {
 
         const r = venta.reserva;
 
+        if (saldoDe(venta) > 0) {
+            avisar("Falta pagar " + dinero(saldoDe(venta)) + ". Registre el abono antes de entregar.", "aviso");
+            this.abonar(venta, alTerminar);
+            return;
+        }
+
         const ok = await confirmar({
             titulo: "Entregar reserva",
-            mensaje: `¿<strong>${esc(r.cliente)}</strong> retiró ${esc(venta.items.map(i => (i.cantidad > 1 ? i.cantidad + " x " : "") + i.nombre).join(", "))}?<br><span class="chico texto-2">Venta N° ${String(venta.numero).padStart(6, "0")} · pagada ${dinero(venta.total)}</span>`,
+            mensaje: `¿<strong>${esc(r.cliente)}</strong> retiró ${esc(venta.items.map(i => (i.cantidad > 1 ? i.cantidad + " x " : "") + i.nombre).join(", "))}?<br><span class="chico texto-2">Venta N° ${String(venta.numero).padStart(6, "0")} · pago completo ${dinero(venta.total)}</span>`,
             textoSi: "Sí, entregado"
         });
 
@@ -165,6 +177,64 @@ const Reservas = {
     },
 
 
+    // Agregar un pago (2°, 3°...) a una reserva con pago incompleto
+    async abonar(venta, alTerminar) {
+
+        if (!esReservaPendiente(venta) || !saldoDe(venta)) return;
+
+        if (!Datos.cajaActual()) {
+            avisar("Abra la caja para recibir el abono.", "aviso");
+            abrirCajaModal(() => this.abonar(venta, alTerminar));
+            return;
+        }
+
+        const pago = await pedirPago(saldoDe(venta), { abonar: true });
+
+        if (!pago) return;
+
+        const ventas = Datos.ventas();
+        const registro = ventas.find(v => v.id === venta.id);
+
+        if (!esReservaPendiente(registro)) return;
+
+        // una reserva pagada completa al vender pasa a llevar abonos con ese primer pago
+        if (!Array.isArray(registro.abonos)) return;
+
+        const saldoAntes = saldoDe(registro);
+        if (pago.monto > saldoAntes) { avisar("El abono es mayor que el saldo.", "error"); return; }
+
+        const abono = nuevoAbono(pago, Datos.cajaActual(), Sesion.usuario());
+        registro.abonos.push(abono);
+
+        if (!Datos.guardarVentas(ventas)) return;
+
+        const queda = saldoDe(registro);
+
+        App.actualizarBarra && App.actualizarBarra();
+        if (alTerminar) alTerminar();
+
+        abrirModal({
+            titulo: queda ? "Abono registrado" : "Pago completo",
+            clase: "angosto",
+            html: `
+                <div class="venta-lista-exito">
+                    <div class="circulo">${icono("check")}</div>
+                    <div class="texto-2">Reserva N° ${String(registro.numero).padStart(6, "0")} · ${esc(registro.reserva.cliente)}</div>
+                    <div style="font-size:28px;font-weight:800;margin:4px 0">${dinero(abono.monto)}</div>
+                    <div class="texto-2">Abono ${registro.abonos.length} · ${esc(textoPartes(partesAbono(abono)))}</div>
+                    ${abono.vuelto > 0 ? `<div class="vuelto" style="margin-top:12px;font-size:20px"><span>Vuelto</span><span>${dinero(abono.vuelto)}</span></div>` : ""}
+                    <div style="margin-top:14px">${queda ? `<span class="badge b-peligro">Pago incompleto</span> Falta <strong>${dinero(queda)}</strong>` : '<span class="badge b-ok">Pago completo</span> Ya se puede entregar.'}</div>
+                </div>
+            `,
+            botones: [
+                { texto: "Imprimir", icono: "impresora", accion: () => Impresion.boleta(registro) },
+                ...(queda ? [] : [{ texto: "Entregar ahora", clase: "btn-exito", icono: "check", accion: cerrar => { cerrar(); this.entregar(registro, alTerminar); } }]),
+                { texto: "Listo", clase: "btn-primario" }
+            ]
+        });
+    },
+
+
     // El cliente no vino o se arrepintió: se anula la venta, el producto vuelve al stock y se devuelve el dinero
     async anular(venta, alTerminar) {
 
@@ -176,22 +246,30 @@ const Reservas = {
         }
 
         const caja = Datos.cajaActual();
-        const mismaCaja = caja && caja.id === venta.cajaId;
 
-        // si la venta fue en una caja ya cerrada, el efectivo se devuelve desde la caja abierta
-        if (!mismaCaja && !caja) {
+        // cada pago recibido: en qué caja entró y de qué forma
+        const cobros = Array.isArray(venta.abonos)
+            ? venta.abonos.map(a => ({ cajaId: a.cajaId, partes: partesAbono(a) }))
+            : [{ cajaId: venta.cajaId, partes: pagosDe(venta) }];
+
+        // el efectivo que entró en una caja ya cerrada se devuelve desde la caja abierta (como retiro);
+        // el de la caja abierta se descuenta solo al anular
+        const efectivoOtraCaja = cobros.filter(c => !caja || c.cajaId !== caja.id)
+            .reduce((s, c) => s + c.partes.filter(p => p.metodo === "efectivo").reduce((x, p) => x + p.monto, 0), 0);
+        const efectivoTotal = cobros.reduce((s, c) => s + c.partes.filter(p => p.metodo === "efectivo").reduce((x, p) => x + p.monto, 0), 0);
+        const otros = {};
+        cobros.forEach(c => c.partes.filter(p => p.metodo !== "efectivo").forEach(p => { otros[p.metodo] = (otros[p.metodo] || 0) + p.monto; }));
+
+        if (efectivoOtraCaja > 0 && !caja) {
             avisar("Abra la caja para devolver el dinero de la reserva.", "aviso");
             abrirCajaModal(() => this.anular(venta, alTerminar));
             return;
         }
 
-        const efectivo = pagosDe(venta).filter(p => p.metodo === "efectivo").reduce((s, p) => s + p.monto, 0);
-        const otros = pagosDe(venta).filter(p => p.metodo !== "efectivo");
-
         const devolver = [
-            efectivo ? `<strong>${dinero(efectivo)}</strong> en efectivo${mismaCaja ? "" : " (se registra como retiro de la caja)"}` : "",
-            ...otros.map(p => `<strong>${dinero(p.monto)}</strong> por ${esc((METODOS_PAGO[p.metodo] || {}).texto || p.metodo)} (devuélvalo por el mismo medio)`)
-        ].filter(Boolean).join("<br>");
+            efectivoTotal ? `<strong>${dinero(efectivoTotal)}</strong> en efectivo${efectivoOtraCaja ? " (se registra como retiro de la caja)" : ""}` : "",
+            ...Object.entries(otros).map(([m, monto]) => `<strong>${dinero(monto)}</strong> por ${esc((METODOS_PAGO[m] || {}).texto || m)} (devuélvalo por el mismo medio)`)
+        ].filter(Boolean).join("<br>") || "Nada (no hay pagos registrados).";
 
         const motivo = await pedirTexto({
             titulo: "Anular reserva N° " + String(venta.numero).padStart(6, "0"),
@@ -223,13 +301,13 @@ const Reservas = {
 
         Datos.guardarProductos(productos);
 
-        if (!mismaCaja && efectivo > 0) {
+        if (efectivoOtraCaja > 0) {
             const abierta = Datos.cajaActual();
             abierta.movimientos = abierta.movimientos || [];
             abierta.movimientos.push({
                 id: nuevoId(),
                 tipo: "retiro",
-                monto: efectivo,
+                monto: efectivoOtraCaja,
                 motivo: "Devolución reserva N° " + String(registro.numero).padStart(6, "0") + " (" + registro.reserva.cliente + ")",
                 fecha: ahora,
                 usuario: Sesion.nombre()

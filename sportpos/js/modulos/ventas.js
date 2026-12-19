@@ -139,13 +139,13 @@ const Ventas = {
                                     <td class="nowrap">${fechaHora(v.fecha)}</td>
                                     <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div>${v.reserva ? `<div class="chico" style="margin-top:3px">${v.estado === "anulada" || v.reserva.estado === "anulada" ? '<span class="badge b-peligro">Reserva anulada</span>' : v.reserva.estado === "entregada" ? '<span class="badge b-ok">Reserva entregada</span>' : `<span class="badge ${plazoReserva(v.reserva) === "atrasada" ? "b-peligro" : "b-aviso"}">Reserva · retira ${esc(textoRetiro(v.reserva))}</span>`}</div>` : ""}${v.observacion ? `<div class="chico texto-2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px" title="${esc(v.observacion)}">Obs.: ${esc(v.observacion)}</div>` : ""}</td>
                                     <td>${esc(v.usuarioNombre)}</td>
-                                    <td>${esc(textoPago(v))}</td>
+                                    <td>${esc(textoPago(v))}${Array.isArray(v.abonos) && saldoDe(v) && v.estado !== "anulada" ? '<div style="margin-top:3px"><span class="badge b-peligro">Pago incompleto</span></div>' : ""}</td>
                                     <td class="num negrita"><span class="tachado">${dinero(v.total)}</span></td>
                                     <td>${v.estado === "anulada" ? '<span class="badge b-peligro">Anulada</span>' : '<span class="badge b-ok">Válida</span>'}</td>
                                     <td class="acciones">
                                         <button class="btn btn-chico" data-accion="ver" data-id="${v.id}">${icono("ojo")} Ver</button>
                                         <button class="btn btn-chico btn-icono" data-accion="imprimir" data-id="${v.id}" title="Imprimir" aria-label="Imprimir">${icono("impresora")}</button>
-                                        ${v.estado !== "anulada" ? `<button class="btn btn-chico" data-accion="posventa" data-id="${v.id}" title="Cambio, devolución o garantía">${icono("cambio")} Cambio</button>` : ""}
+                                        ${v.estado !== "anulada" && !saldoDe(v) ? `<button class="btn btn-chico" data-accion="posventa" data-id="${v.id}" title="Cambio, devolución o garantía">${icono("cambio")} Cambio</button>` : ""}
                                         ${this.puedeAnular(v) ? `<button class="btn btn-chico btn-peligro" data-accion="anular" data-id="${v.id}">Anular</button>` : ""}
                                     </td>
                                 </tr>`;
@@ -186,11 +186,12 @@ const Ventas = {
                     ${venta.descuento ? "" : `<div class="linea-total"><span>Neto</span><span>${dinero(venta.total - ivaDe(venta))}</span></div>`}<div class="linea-total"><span>IVA (19%)</span><span>${dinero(ivaDe(venta))}</span></div>
                     <div class="linea-total" style="font-size:18px;font-weight:700;color:var(--texto)"><span>Total</span><span>${dinero(venta.total)}</span></div>
                     ${pagosDe(venta).map(p => `<div class="linea-total"><span>${esc((METODOS_PAGO[p.metodo] || {}).texto || "")}</span><span>${dinero(venta.metodo === "efectivo" ? venta.recibido : p.monto)}</span></div>`).join("")}
-                    ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<div class="linea-total"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
+                    ${!Array.isArray(venta.abonos) && (venta.metodo === "efectivo" || venta.vuelto > 0) ? `<div class="linea-total"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
                 </div>
             `,
             botones: [
-                ...(esReservaPendiente(venta) ? [{ texto: "Entregado", clase: "btn-exito", icono: "check", accion: cerrar => { cerrar(); Reservas.entregar(venta, () => this.pintar()); } }] : []),
+                ...(esReservaPendiente(venta) && saldoDe(venta) > 0 ? [{ texto: "Abonar", clase: "btn-primario", icono: "dinero", accion: cerrar => { cerrar(); Reservas.abonar(venta, () => this.pintar()); } }] : []),
+                ...(esReservaPendiente(venta) && !saldoDe(venta) ? [{ texto: "Entregado", clase: "btn-exito", icono: "check", accion: cerrar => { cerrar(); Reservas.entregar(venta, () => this.pintar()); } }] : []),
                 ...(this.puedeAnular(venta) ? [{ texto: "Anular venta", clase: "btn-peligro", accion: cerrar => { cerrar(); this.anular(venta); } }] : []),
                 { texto: "Compartir", icono: "compartir", accion: () => compartirVenta(venta) },
                 { texto: "Imprimir", icono: "impresora", accion: () => Impresion.boleta(venta) },
