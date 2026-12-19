@@ -6,7 +6,7 @@
 "use strict";
 
 const ORDEN_MENU = [
-    { grupo: "Venta",      modulos: ["inicio", "vender", "ventas", "posventa", "caja"] },
+    { grupo: "Venta",      modulos: ["inicio", "vender", "ventas", "reservas", "posventa", "caja"] },
     { grupo: "Productos",  modulos: ["productos", "inventario"] },
     { grupo: "Gestión",    modulos: ["reportes", "configuracion"] }
 ];

@@ -313,6 +313,7 @@ function textoVenta(venta) {
         venta.iva ? "IVA (19%): " + dinero(venta.iva) : "",
         "TOTAL: " + dinero(venta.total),
         "Pago: " + textoPago(venta),
+        ...(notasVentaTexto(venta).length ? ["", ...notasVentaTexto(venta)] : []),
         venta.estado === "anulada" ? "*** VENTA ANULADA ***" : "",
         "",
         config.mensajeBoleta || "Gracias por su compra"

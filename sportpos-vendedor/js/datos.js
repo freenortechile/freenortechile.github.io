@@ -50,6 +50,74 @@ function textoPago(v) {
     return partes.map(p => ((METODOS_PAGO[p.metodo] || {}).texto || p.metodo) + (partes.length > 1 ? " " + dinero(p.monto) : "")).join(" + ");
 }
 
+// ==========================================
+// RESERVAS: venta ya pagada que el cliente retira otro día.
+// El stock se descuenta al vender; la reserva guarda cuándo retira.
+// venta.reserva = { cliente, telefono, fecha "AAAA-MM-DD", hora "HH:MM", estado "pendiente"|"entregada"|"anulada" }
+// ==========================================
+
+function esReservaPendiente(v) {
+    return Boolean(v && v.reserva && v.estado !== "anulada" && v.reserva.estado === "pendiente");
+}
+
+function reservasPendientes() {
+    return Datos.ventas().filter(esReservaPendiente)
+        .sort((a, b) => (a.reserva.fecha + " " + a.reserva.hora).localeCompare(b.reserva.fecha + " " + b.reserva.hora));
+}
+
+// unidades apartadas por producto { productoId: cantidad }
+function unidadesReservadas() {
+    const mapa = {};
+    reservasPendientes().forEach(v => v.items.forEach(i => { mapa[i.productoId] = (mapa[i.productoId] || 0) + (Number(i.cantidad) || 0); }));
+    return mapa;
+}
+
+const DIAS_SEMANA = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+// "sáb 20-12-2026 a las 17:00"
+function textoRetiro(r) {
+    if (!r || !r.fecha) return "";
+    return DIAS_SEMANA[fechaDesdeISO(r.fecha).getDay()] + " " + fechaCorta(r.fecha) + (r.hora ? " a las " + r.hora : "");
+}
+
+// "hoy" | "atrasada" | "proxima"
+function plazoReserva(r) {
+    const hoy = hoyISO();
+    if (r.fecha < hoy) return "atrasada";
+    if (r.fecha === hoy) return "hoy";
+    return "proxima";
+}
+
+// Recuadro con la reserva y las observaciones de una venta (pantallas)
+function notasVentaHTML(v) {
+    if (!v || (!v.reserva && !v.observacion)) return "";
+    const r = v.reserva;
+    const estado = r ? (v.estado === "anulada" || r.estado === "anulada" ? '<span class="badge b-peligro">Reserva anulada</span>'
+        : r.estado === "entregada" ? '<span class="badge b-ok">Entregada</span>'
+        : plazoReserva(r) === "atrasada" ? '<span class="badge b-peligro">Atrasada</span>'
+        : plazoReserva(r) === "hoy" ? '<span class="badge b-aviso">Retira hoy</span>' : '<span class="badge b-azul">Por retirar</span>') : "";
+    return `
+        <div class="notas-venta" style="text-align:left;margin:12px 0 0;padding:10px 12px;border-radius:var(--radio);background:var(--amarillo-fondo);border:1px solid #f5dca6;font-size:14px;line-height:1.45">
+            ${r ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Reserva</strong>${estado}</div>
+                <div>Retira: <strong>${esc(textoRetiro(r))}</strong></div>
+                <div>Cliente: ${esc(r.cliente)}${r.telefono ? " · " + esc(r.telefono) : ""}</div>
+                ${r.estado === "entregada" && r.entregadaEn ? `<div class="chico texto-2">Entregada el ${fechaHora(r.entregadaEn)} por ${esc(r.entregadaPor || "")}</div>` : ""}` : ""}
+            ${v.observacion ? `<div style="${r ? "margin-top:6px" : ""}"><strong>Observaciones:</strong> ${esc(v.observacion)}</div>` : ""}
+        </div>`;
+}
+
+// Texto plano (boleta, compartir)
+function notasVentaTexto(v) {
+    const lineas = [];
+    if (v.reserva && v.reserva.estado !== "anulada") {
+        lineas.push("RESERVA - Retira: " + textoRetiro(v.reserva));
+        lineas.push("Cliente: " + v.reserva.cliente + (v.reserva.telefono ? " · " + v.reserva.telefono : ""));
+        if (v.reserva.estado === "entregada") lineas.push("Entregada el " + fechaHora(v.reserva.entregadaEn));
+    }
+    if (v.observacion) lineas.push("Obs.: " + v.observacion);
+    return lineas;
+}
+
 const ROLES = {
     admin:    "Administrador",
     vendedor: "Vendedor"

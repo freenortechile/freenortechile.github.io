@@ -21,6 +21,10 @@ const Inicio = {
         const ivaHoy = ventasHoy.reduce((s, v) => s + ivaDe(v), 0) + pv.iva;
         const bajos = Datos.productos().filter(p => p.activo !== false && stockBajo(p)).sort((a, b) => Number(a.stock) - Number(b.stock));
 
+        const reservas = reservasPendientes();
+        const reservasHoy = reservas.filter(v => plazoReserva(v.reserva) !== "proxima");
+        const atrasadas = reservas.filter(v => plazoReserva(v.reserva) === "atrasada").length;
+
         const horaActual = new Date().getHours();
         const saludo = horaActual < 12 ? "Buenos días" : horaActual < 20 ? "Buenas tardes" : "Buenas noches";
 
@@ -60,6 +64,20 @@ const Inicio = {
                 <div class="kpi"><div class="kpi-icono ${bajos.length ? "rojo" : "verde"}">${icono("alerta")}</div>
                     <div><div class="etiqueta">Por agotarse</div><div class="valor">${bajos.length}</div><div class="detalle">Bajo el stock mínimo</div></div></div>
             </div>
+
+            ${reservas.length ? `
+                <div class="tarjeta" style="margin-bottom:16px;${atrasadas ? "border-color:#f5c2c2" : reservasHoy.length ? "border-color:#f5dca6" : ""}">
+                    <div class="tarjeta-cabeza"><h3>${icono("calendario")} Reservas por retirar</h3><a class="chico" href="#reservas">Ver todas (${reservas.length})</a></div>
+                    <p class="chico texto-2" style="margin:0 0 8px">${reservasHoy.length ? `Hoy deben retirarse ${plural(reservasHoy.length - atrasadas, "reserva", "reservas")}${atrasadas ? ` · <strong class="rojo">${plural(atrasadas, "atrasada", "atrasadas")}</strong>` : ""}.` : "Ninguna se retira hoy."}</p>
+                    <ul class="lista-simple">${(reservasHoy.length ? reservasHoy : reservas).slice(0, 6).map(v => `
+                        <li>
+                            <div style="min-width:0">
+                                <div class="negrita">${esc(v.reserva.cliente)} <span class="texto-3 chico">· ${esc(textoRetiro(v.reserva))}</span></div>
+                                <div class="chico texto-2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px">${esc(v.items.map(i => i.nombre).join(", "))}</div>
+                            </div>
+                            <span class="badge ${plazoReserva(v.reserva) === "atrasada" ? "b-peligro" : plazoReserva(v.reserva) === "hoy" ? "b-aviso" : "b-azul"}">${plazoReserva(v.reserva) === "atrasada" ? "Atrasada" : plazoReserva(v.reserva) === "hoy" ? "Hoy " + esc(v.reserva.hora) : "Próxima"}</span>
+                        </li>`).join("")}</ul>
+                </div>` : ""}
 
             <div class="dos-iguales">
                 <div class="tarjeta">

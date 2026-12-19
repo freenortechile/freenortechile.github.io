@@ -85,7 +85,7 @@ const Ventas = {
             if (dia < desde || dia > hasta) return false;
             if (this.metodo && !(this.metodo === "mixto" ? v.metodo === "mixto" : pagosDe(v).some(p => p.metodo === this.metodo))) return false;
             if (palabras.length) {
-                const pajar = normalizar(String(v.numero) + " " + (v.clienteNombre || "") + " " + v.items.map(i => i.nombre).join(" "));
+                const pajar = normalizar(String(v.numero) + " " + (v.clienteNombre || "") + " " + (v.observacion || "") + " " + v.items.map(i => i.nombre).join(" "));
                 if (!palabras.every(p => pajar.includes(p))) return false;
             }
             return true;
@@ -137,7 +137,7 @@ const Ventas = {
                                 <tr class="${v.estado === "anulada" ? "anulada" : ""}">
                                     <td class="negrita">${String(v.numero).padStart(6, "0")}</td>
                                     <td class="nowrap">${fechaHora(v.fecha)}</td>
-                                    <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div></td>
+                                    <td style="max-width:300px"><div class="tachado" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(resumen)}">${esc(resumen)}</div>${v.reserva ? `<div class="chico" style="margin-top:3px">${v.estado === "anulada" || v.reserva.estado === "anulada" ? '<span class="badge b-peligro">Reserva anulada</span>' : v.reserva.estado === "entregada" ? '<span class="badge b-ok">Reserva entregada</span>' : `<span class="badge ${plazoReserva(v.reserva) === "atrasada" ? "b-peligro" : "b-aviso"}">Reserva · retira ${esc(textoRetiro(v.reserva))}</span>`}</div>` : ""}${v.observacion ? `<div class="chico texto-2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px" title="${esc(v.observacion)}">Obs.: ${esc(v.observacion)}</div>` : ""}</td>
                                     <td>${esc(v.usuarioNombre)}</td>
                                     <td>${esc(textoPago(v))}</td>
                                     <td class="num negrita"><span class="tachado">${dinero(v.total)}</span></td>
@@ -171,6 +171,7 @@ const Ventas = {
                     <div><div class="etiqueta">Fecha</div><div class="dato">${fechaHora(venta.fecha)}</div></div>
                     <div><div class="etiqueta">Vendedor</div><div class="dato">${esc(venta.usuarioNombre)}</div></div>
                 </div>
+                ${notasVentaHTML(venta) ? `<div style="margin:-4px 0 14px">${notasVentaHTML(venta)}</div>` : ""}
                 ${venta.estado === "anulada" ? `<div class="mensaje-error" style="margin-bottom:14px">Anulada el ${fechaHora(venta.anulacion.fecha)} por ${esc(venta.anulacion.usuario)}. Motivo: ${esc(venta.anulacion.motivo)}</div>` : ""}
                 <div class="tarjeta">
                     <table class="tabla">
@@ -189,6 +190,7 @@ const Ventas = {
                 </div>
             `,
             botones: [
+                ...(esReservaPendiente(venta) ? [{ texto: "Entregado", clase: "btn-exito", icono: "check", accion: cerrar => { cerrar(); Reservas.entregar(venta, () => this.pintar()); } }] : []),
                 ...(this.puedeAnular(venta) ? [{ texto: "Anular venta", clase: "btn-peligro", accion: cerrar => { cerrar(); this.anular(venta); } }] : []),
                 { texto: "Compartir", icono: "compartir", accion: () => compartirVenta(venta) },
                 { texto: "Imprimir", icono: "impresora", accion: () => Impresion.boleta(venta) },
@@ -232,6 +234,7 @@ const Ventas = {
 
         registro.estado = "anulada";
         registro.anulacion = { motivo, fecha: new Date().toISOString(), usuario: Sesion.nombre() };
+        if (registro.reserva) registro.reserva.estado = "anulada";
 
         if (!Datos.guardarVentas(ventas)) return;
 
@@ -245,12 +248,13 @@ const Ventas = {
 
     exportar() {
 
-        const filas = [["N°", "Fecha", "Hora", "Vendedor", "Cliente", "Producto", "Categoría", "Cantidad", "Precio", "Subtotal", "Descuento venta", "IVA venta", "Total venta", "Pago", "Estado"]];
+        const filas = [["N°", "Fecha", "Hora", "Vendedor", "Cliente", "Producto", "Categoría", "Cantidad", "Precio", "Subtotal", "Descuento venta", "IVA venta", "Total venta", "Pago", "Estado", "Observaciones", "Retiro reserva", "Estado reserva"]];
 
         this.filtradas().forEach(v => v.items.forEach(i => filas.push([
             v.numero, fechaCorta(v.fecha), hora(v.fecha), v.usuarioNombre, v.clienteNombre || "",
             i.nombre, i.categoria || "", String(i.cantidad).replace(".", ","), i.precio, i.subtotal,
-            v.descuento, v.iva || 0, v.total, textoPago(v), v.estado === "anulada" ? "Anulada" : "Válida"
+            v.descuento, v.iva || 0, v.total, textoPago(v), v.estado === "anulada" ? "Anulada" : "Válida",
+            v.observacion || "", v.reserva ? textoRetiro(v.reserva) : "", v.reserva ? ({ pendiente: "Por retirar", entregada: "Entregada", anulada: "Anulada" })[v.estado === "anulada" ? "anulada" : v.reserva.estado] : ""
         ])));
 
         descargarArchivo(`ventas-${this.desde}-a-${this.hasta}.csv`, aCSV(filas), "text/csv");

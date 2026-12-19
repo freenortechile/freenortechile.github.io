@@ -154,6 +154,7 @@ const Productos = {
         }
 
         const mostrar = lista.slice(0, 300);
+        const reservados = unidadesReservadas();
 
         $("#prTabla").innerHTML = `
             <div class="tabla-contenedor">
@@ -176,7 +177,7 @@ const Productos = {
                                 <td>${insigniaCategoria(p) || '<span class="texto-3">—</span>'}</td>
                                 <td class="num negrita">${dinero(p.precio)}</td>
                                 ${esAdmin ? `<td class="num ${margen !== null && margen < 15 ? "rojo" : ""}">${margen !== null ? margen + "%" : "—"}</td>` : ""}
-                                <td class="nowrap"><span class="negrita ${sin ? "rojo" : stockBajo(p) ? "amarillo" : !controlaStock(p) ? "texto-3" : ""}">${esc(textoStock(p))}</span></td>
+                                <td class="nowrap"><span class="negrita ${sin ? "rojo" : stockBajo(p) ? "amarillo" : !controlaStock(p) ? "texto-3" : ""}">${esc(textoStock(p))}</span>${reservados[p.id] ? `<div style="margin-top:3px"><a href="#reservas" class="badge b-aviso" title="Ya vendidas, esperando que el cliente las retire">${numero(reservados[p.id])} reservad${reservados[p.id] === 1 ? "a" : "as"}</a></div>` : ""}</td>
                                 <td class="acciones">${esAdmin ? `
                                     ${controlaStock(p) ? `<button class="btn btn-chico" data-accion="ajustar" data-id="${p.id}">Stock</button>` : ""}
                                     <button class="btn btn-chico btn-icono" data-accion="editar" data-id="${p.id}" title="Editar" aria-label="Editar">${icono("editar")}</button>

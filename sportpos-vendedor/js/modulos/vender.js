@@ -635,7 +635,7 @@ const Vender = {
             }
         }
 
-        const pago = await pedirPago(t.total);
+        const pago = await pedirPago(t.total, { extras: true });
 
         if (!pago) return;
 
@@ -691,6 +691,14 @@ const Vender = {
             estado: "valida"
         };
 
+        if (pago.observacion) venta.observacion = pago.observacion;
+
+        if (pago.reserva) {
+            venta.reserva = pago.reserva;
+            venta.clienteNombre = pago.reserva.cliente;
+            if (pago.reserva.telefono) venta.clienteTelefono = pago.reserva.telefono;
+        }
+
         const ventas = Datos.ventas();
         ventas.unshift(venta);
 
@@ -717,6 +725,7 @@ const Vender = {
                     <div class="texto-2">Venta N° ${String(venta.numero).padStart(6, "0")}</div>
                     <div style="font-size:28px;font-weight:800;margin:4px 0">${dinero(venta.total)}</div>
                     <div class="texto-2">${esc(textoPago(venta))}</div>
+                    ${notasVentaHTML(venta)}
                     ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<div class="vuelto" style="margin-top:16px;font-size:22px"><span>Vuelto</span><span>${dinero(venta.vuelto)}</span></div>` : ""}
                 </div>
             `,
@@ -738,7 +747,8 @@ const Vender = {
 // COBRO (se usa también en otras pantallas)
 // ==========================================
 
-function pedirPago(total) {
+// opciones.extras: muestra observaciones y reserva (solo al vender)
+function pedirPago(total, opciones = {}) {
 
     return new Promise(resolver => {
 
@@ -785,6 +795,23 @@ function pedirPago(total) {
                     </div>
                     <div class="vuelto" id="pgVueltoD" style="margin-top:10px"><span>Vuelto</span><span id="pgVueltoDMonto">$0</span></div>
                 </div>
+                ${opciones.extras ? `
+                <div class="cobro-extra" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--borde)">
+                    <div class="campo">
+                        <label for="pgObs">Observaciones <span class="texto-3">(opcional)</span></label>
+                        <textarea id="pgObs" rows="2" maxlength="300" placeholder="Ej: cambiar cordones, envolver para regalo"></textarea>
+                    </div>
+                    <label class="check" style="margin-top:10px"><input type="checkbox" id="pgEsReserva"> <span><strong>Es una reserva:</strong> el cliente ya pagó y retira otro día</span></label>
+                    <div id="pgReserva" class="oculto" style="margin-top:10px">
+                        <div class="rejilla" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+                            <div class="campo"><label for="pgCliente">Nombre del cliente</label><input id="pgCliente" maxlength="80" autocomplete="off" placeholder="Quién retira"></div>
+                            <div class="campo"><label for="pgTelefono">Teléfono <span class="texto-3">(opcional)</span></label><input id="pgTelefono" type="tel" inputmode="tel" maxlength="20" placeholder="+56 9 ..."></div>
+                            <div class="campo"><label for="pgFechaRet">Día de retiro</label><input id="pgFechaRet" type="date" min="${hoyISO()}" value="${sumarDias(hoyISO(), 1)}"></div>
+                            <div class="campo"><label for="pgHoraRet">Hora de retiro</label><input id="pgHoraRet" type="time" value="12:00"></div>
+                        </div>
+                        <p class="chico texto-2" style="margin:8px 0 0">El producto se descuenta del stock ahora y queda en <strong>Reservas</strong> hasta que se entregue.</p>
+                    </div>
+                </div>` : ""}
                 <div id="pgError" class="mensaje-error oculto" style="margin-top:12px"></div>
             `,
             alAbrir(raiz) {
@@ -844,8 +871,16 @@ function pedirPago(total) {
                 $("#pgMitad", raiz).addEventListener("click", () => { $("#pgMonto1", raiz).value = numero(Math.ceil(total / 2)); dividido(); });
                 dividido();
 
+                if (opciones.extras) {
+                    $("#pgEsReserva", raiz).addEventListener("change", e => {
+                        $("#pgReserva", raiz).classList.toggle("oculto", !e.target.checked);
+                        $("#pgError", raiz).classList.add("oculto");
+                        if (e.target.checked) setTimeout(() => $("#pgCliente", raiz).focus(), 30);
+                    });
+                }
+
                 raiz.addEventListener("keydown", evento => {
-                    if (evento.key === "Enter") {
+                    if (evento.key === "Enter" && evento.target.tagName !== "TEXTAREA") {
                         evento.preventDefault();
                         $("#pgConfirmar", raiz).click();
                     }
@@ -864,6 +899,23 @@ function pedirPago(total) {
                         const error = $("#pgError", raiz);
                         const fallo = texto => { error.textContent = texto; error.classList.remove("oculto"); };
 
+                        // observaciones y reserva
+                        let extras = {};
+                        if (opciones.extras) {
+                            const observacion = $("#pgObs", raiz).value.trim();
+                            if (observacion) extras.observacion = observacion;
+                            if ($("#pgEsReserva", raiz).checked) {
+                                const cliente = $("#pgCliente", raiz).value.trim();
+                                const fecha = $("#pgFechaRet", raiz).value;
+                                const horaRet = $("#pgHoraRet", raiz).value;
+                                if (!cliente) { fallo("Escriba el nombre del cliente que retira."); $("#pgCliente", raiz).focus(); return; }
+                                if (!fecha) { fallo("Elija el día de retiro."); return; }
+                                if (fecha < hoyISO()) { fallo("El día de retiro no puede ser anterior a hoy."); return; }
+                                if (!horaRet) { fallo("Elija la hora de retiro."); return; }
+                                extras.reserva = { cliente, telefono: $("#pgTelefono", raiz).value.trim(), fecha, hora: horaRet, estado: "pendiente" };
+                            }
+                        }
+
                         if (metodo === "mixto") {
                             const m1 = aEntero($("#pgMonto1", raiz).value), m2 = total - m1;
                             const f1 = $("#pgM1", raiz).value, f2 = $("#pgM2", raiz).value;
@@ -874,7 +926,7 @@ function pedirPago(total) {
                             const texto = $("#pgRecibidoD", raiz).value.trim();
                             const recibidoEf = efectivo > 0 && texto ? aEntero(texto) : efectivo;
                             if (recibidoEf < efectivo) { fallo("El efectivo recibido es menor que la parte en efectivo."); return; }
-                            respuesta = { metodo: "mixto", pagos, recibido: recibidoEf, vuelto: recibidoEf - efectivo };
+                            respuesta = { metodo: "mixto", pagos, recibido: recibidoEf, vuelto: recibidoEf - efectivo, ...extras };
                             cerrar();
                             return;
                         }
@@ -890,7 +942,7 @@ function pedirPago(total) {
                             }
                         }
 
-                        respuesta = { metodo, recibido, vuelto: metodo === "efectivo" ? recibido - total : 0 };
+                        respuesta = { metodo, recibido, vuelto: metodo === "efectivo" ? recibido - total : 0, ...extras };
                         cerrar();
                     }
                 }

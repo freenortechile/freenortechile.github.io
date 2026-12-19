@@ -75,6 +75,8 @@ const Impresion = {
                 ${venta.metodo === "efectivo" || venta.vuelto > 0 ? `<tr><td>Vuelto</td><td class="d">${dinero(venta.vuelto)}</td></tr>` : ""}
             </table>
             <div class="peq">IVA incluido en el total</div>
+            ${venta.reserva && venta.reserva.estado !== "anulada" ? `<hr><div class="centro titulo">RESERVA${venta.reserva.estado === "entregada" ? " (ENTREGADA)" : ""}</div><div class="centro titulo">Retira: ${esc(textoRetiro(venta.reserva))}</div><div class="centro peq">${esc(venta.reserva.cliente)}${venta.reserva.telefono ? " · " + esc(venta.reserva.telefono) : ""}</div>` : ""}
+            ${venta.observacion ? `<hr><div class="peq"><strong>Obs.:</strong> ${esc(venta.observacion)}</div>` : ""}
             <hr>
             <div class="centro">${esc(config.mensajeBoleta || "Gracias por su compra")}</div>
             <div class="centro peq" style="margin-top:4px">Documento interno, no válido como boleta</div>

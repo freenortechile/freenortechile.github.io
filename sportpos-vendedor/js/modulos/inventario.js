@@ -15,11 +15,13 @@ const Inventario = {
     render(vista) {
 
         const bajos = Datos.productos().filter(p => p.activo !== false && stockBajo(p)).length;
+        const reservadas = Object.values(unidadesReservadas()).reduce((s, n) => s + n, 0);
 
         vista.innerHTML = `
             <div class="pestanas" id="invPestanas">
                 <button class="pestana" data-pestana="ingreso">${icono("camion")} <span class="texto-largo">Ingreso de mercadería</span><span class="texto-corto">Ingreso</span></button>
                 <button class="pestana" data-pestana="bajo">${icono("alerta")} <span>Stock bajo</span> ${bajos ? `<span class="badge b-aviso">${bajos}</span>` : ""}</button>
+                <button class="pestana" data-pestana="reservas">${icono("calendario")} <span>Reservas</span> ${reservadas ? `<span class="badge b-aviso">${numero(reservadas)}</span>` : ""}</button>
                 <button class="pestana" data-pestana="movimientos">${icono("libro")} <span>Movimientos</span></button>
             </div>
             <div id="invContenido"></div>
@@ -46,6 +48,7 @@ const Inventario = {
 
         if (this.pestana === "bajo") this.pintarStockBajo();
         else if (this.pestana === "movimientos") this.pintarMovimientos();
+        else if (this.pestana === "reservas") this.pintarReservas();
         else this.pintarIngreso();
     },
 
@@ -288,6 +291,44 @@ const Inventario = {
             `<table><thead><tr>${filas[0].map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
              <tbody>${filas.slice(1).map(f => `<tr>${f.map((c, i) => `<td class="${i >= 4 ? "num" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         ));
+    },
+
+
+    // Unidades ya vendidas que esperan retiro: están en la tienda pero no se pueden vender
+    pintarReservas() {
+
+        const filas = [];
+        reservasPendientes().forEach(v => v.items.forEach(i => {
+            const p = Datos.producto(i.productoId);
+            filas.push({ v, i, p });
+        }));
+
+        const total = filas.reduce((s, f) => s + (Number(f.i.cantidad) || 0), 0);
+
+        $("#invContenido").innerHTML = `
+            <div class="tarjeta">
+                <div class="tarjeta-cabeza">
+                    <div><h3>Productos reservados</h3><p class="chico texto-2">Ya se vendieron y se descontaron del stock. Guárdelos aparte hasta que el cliente los retire.</p></div>
+                    <a class="btn" href="#reservas">${icono("calendario")} Ir a Reservas</a>
+                </div>
+                ${filas.length ? `
+                    <div class="tabla-contenedor">
+                        <table class="tabla">
+                            <thead><tr><th>Producto</th><th>Talla</th><th class="num">Reservadas</th><th class="num">Stock disponible</th><th>Cliente</th><th>Retira</th></tr></thead>
+                            <tbody>${filas.map(f => `
+                                <tr>
+                                    <td class="celda-titulo">${esc(f.i.nombre)}</td>
+                                    <td>${f.p && f.p.talla ? `<span class="badge b-azul">${esc(f.p.talla)}</span>` : "—"}</td>
+                                    <td class="num negrita">${numero(f.i.cantidad)}</td>
+                                    <td class="num">${f.p ? esc(textoStock(f.p)) : "—"}</td>
+                                    <td>${esc(f.v.reserva.cliente)}<div class="chico texto-2">Venta N° ${String(f.v.numero).padStart(6, "0")}</div></td>
+                                    <td class="nowrap">${esc(textoRetiro(f.v.reserva))}${plazoReserva(f.v.reserva) === "atrasada" ? ' <span class="badge b-peligro">Atrasada</span>' : plazoReserva(f.v.reserva) === "hoy" ? ' <span class="badge b-aviso">Hoy</span>' : ""}</td>
+                                </tr>`).join("")}</tbody>
+                        </table>
+                    </div>
+                    <div class="pie-tabla"><span>${plural(total, "unidad reservada", "unidades reservadas")}</span></div>` : vacioHTML("calendario", "No hay productos reservados")}
+            </div>
+        `;
     },
 
 
