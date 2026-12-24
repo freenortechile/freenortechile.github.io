@@ -268,7 +268,7 @@
           <div><span><i data-lucide="smartphone" class="i-s" style="display:inline;vertical-align:-2px"></i> Celular Android y iPhone</span>${mv ? `<b>${window.PRECIO_MOVIL}</b>` : '<span class="na">a pedido</span>'}</div>
         </div>
         <div class="acts${ml ? ' two' : ''}">
-          ${ml ? `<a class="btn btn--ml" href="${s.ml}" target="_blank" rel="noopener">Ver en Mercado Libre · ${s.price}</a>` : ''}
+          ${ml ? `<a class="btn btn--ml" href="${s.ml}" target="_blank" rel="noopener"><img src="assets/img/logo/mercado-libre.webp" alt="" width="52" height="20" style="height:20px;width:auto"> Ver en Mercado Libre</a>` : ''}
           <a class="btn btn--cu" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Freenorte, quiero cotizar el sistema ' + s.name + ' para mi negocio.')}" target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar ${esc(s.name)}</a>
         </div>
         ${(window.RUBRO_PAGES || {})[s.id] ? `<a class="link" style="display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:14px" href="${window.RUBRO_PAGES[s.id]}">Ver todo sobre ${esc(s.name)} <i data-lucide="arrow-right" class="i-s"></i></a>` : ''}

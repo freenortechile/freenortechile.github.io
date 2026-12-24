@@ -74,4 +74,4 @@ window.SYS_VIDEOS = {
     };
 
 // Páginas propias por rubro (para Google)
-window.RUBRO_PAGES = { ferrepos: 'ferreteria-iquique/', botipos: 'botilleria-alto-hospicio/', ventafacil: 'minimarket-iquique/' };
+window.RUBRO_PAGES = {"ferrepos": "ferreteria-iquique/", "botipos": "botilleria-alto-hospicio/", "ventafacil": "minimarket-iquique/", "sportnorte": "zapatillas-ropa-iquique/", "perfumeria": "perfumeria-iquique/", "joyapos": "joyeria-compra-oro-iquique/", "tecnopos": "servicio-tecnico-celulares-iquique/", "verdunorte": "verduleria-alto-hospicio/", "farmanorte": "farmacia-iquique/", "visionpos": "optica-iquique/", "dentalnorte": "clinica-dental-iquique/", "tallerpro": "taller-mecanico-alto-hospicio/", "bellezapro": "peluqueria-barberia-iquique/", "gymnorte": "gimnasio-iquique/", "bodegapro": "bodega-distribuidora-iquique/", "faenapro": "control-faena-mineria-tarapaca/", "restauranpos": "restaurante-iquique/"};

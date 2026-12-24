@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sistema para restaurantes y locales de comida en Iquique | RestauranPOS</title>
+  <meta name="description" content="RestauranPOS: sistema para restaurantes y locales de comida en Iquique y Alto Hospicio. Comandas por mesa, cocina y caja en un solo sistema. Funciona sin internet. Desde $60.000.">
+  <link rel="canonical" href="https://freenortechile.github.io/restaurante-iquique/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sistema para restaurantes y locales de comida en Iquique | RestauranPOS">
+  <meta property="og:description" content="RestauranPOS: sistema para restaurantes y locales de comida en Iquique y Alto Hospicio. Comandas por mesa, cocina y caja en un solo sistema. Funciona sin internet. Desde $60.000.">
+  <meta property="og:image" content="https://freenortechile.github.io/assets/videos/restauranpos.jpg">
+  <meta property="og:url" content="https://freenortechile.github.io/restaurante-iquique/">
+  <meta property="og:locale" content="es_CL">
+  <meta name="theme-color" content="#0A0F1F">
+  <link rel="icon" href="../assets/img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/norte.css?v=3">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RestauranPOS", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "description": "RestauranPOS: sistema para restaurantes y locales de comida en Iquique y Alto Hospicio. Comandas por mesa, cocina y caja en un solo sistema. Funciona sin internet. Desde $60.000.", "provider": {"@type": "LocalBusiness", "name": "Freenorte", "telephone": "+56949424720", "url": "https://freenortechile.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "Alto Hospicio", "addressRegion": "Tarapacá", "addressCountry": "CL"}, "areaServed": ["Iquique", "Alto Hospicio", "Pozo Almonte", "Arica"], "sameAs": ["https://www.instagram.com/contacto.freenorte/", "https://www.tiktok.com/@freenorte.chile", "https://www.facebook.com/profile.php?id=61594966167310"]}, "offers": [{"@type": "Offer", "price": "60000", "priceCurrency": "CLP", "name": "En tu computador"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo tomar pedidos por mesa?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. RestauranPOS trabaja con comandas por mesa."}}, {"@type": "Question", "name": "¿La cocina ve los pedidos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Comandas, cocina y caja están en un solo sistema."}}, {"@type": "Question", "name": "¿Sirve para comida rápida o delivery?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos con tu caso y te decimos cómo se adapta a tu forma de atender."}}, {"@type": "Question", "name": "¿Funciona en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "RestauranPOS hoy se instala en computador. Si lo necesitas en celular, escríbenos."}}, {"@type": "Question", "name": "¿Emite boleta electrónica del SII?", "acceptedAnswer": {"@type": "Answer", "text": "No. RestauranPOS emite comprobantes internos (impresos o por WhatsApp) que no reemplazan la boleta electrónica del SII."}}, {"@type": "Question", "name": "¿Funciona si se corta el internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Sigues trabajando aunque se caiga la red en tu local."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Freenorte", "item": "https://freenortechile.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Sistema para restaurantes y locales de comida", "item": "https://freenortechile.github.io/restaurante-iquique/"}]}]</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="Freenorte, ir al inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.6" fill="#FFE6A8"/></svg><span>FREE<b>NORTE</b></span></a>
+    <nav class="nav__links" aria-label="Principal"><a href="../#rubros">Todos los rubros</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+    <div class="nav__r">
+      <a class="btn btn--cu btn--sm nav__cta" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener">Cotizar</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><i data-lucide="menu" class="i"></i></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden><div class="wrap">
+    <a class="lnk" href="#funciones">Funciones <i data-lucide="arrow-down-right" class="i"></i></a>
+    <a class="lnk" href="#precios">Precios <i data-lucide="arrow-down-right" class="i"></i></a>
+    <a class="lnk" href="#preguntas">Preguntas <i data-lucide="arrow-down-right" class="i"></i></a>
+    <a class="lnk" href="../#rubros">Todos los rubros <i data-lucide="arrow-up-right" class="i"></i></a>
+    <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar por WhatsApp</a>
+  </div></div>
+</header>
+
+<main>
+  <section class="rb-hero">
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <div class="wrap rb-hero__g">
+      <div>
+        <nav class="crumbs" aria-label="Ruta"><a href="../">Freenorte</a><span>/</span><span>Sistema para restaurantes y locales de comida</span></nav>
+        <h1>Sistema para <em>restaurantes</em> y locales de comida en Iquique</h1>
+        <p class="rb-hero__lede">RestauranPOS une el salón, la cocina y la caja: tomas la comanda por mesa, cocina la recibe y la cuenta se cobra sin errores.</p>
+        <div class="rb-hero__ctas">
+          <a class="btn btn--cu" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar RestauranPOS por WhatsApp</a>
+          <a class="btn btn--ghost-dk" href="#precios">Ver precios</a>
+        </div>
+        <div class="rb-chips"><span><i data-lucide="utensils"></i> Comandas por mesa</span><span><i data-lucide="chef-hat"></i> Cocina</span><span><i data-lucide="receipt"></i> Caja</span><span><i data-lucide="wifi-off"></i> Sin internet</span></div>
+        <div class="avail"><span class="avail__l">DISPONIBLE EN</span><div class="socimg"><a href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/logo/instagram.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener" aria-label="TikTok"><img src="../assets/img/logo/tiktok.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/logo/facebook.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://wa.me/56949424720" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/logo/whatsapp.png" alt="" width="24" height="24" loading="lazy"></a></div></div>
+      </div>
+      <figure class="rb-vid rb-vid--wide" style="margin:0"><img class="bg" src="../assets/videos/restauranpos.jpg" alt=""><video muted loop playsinline autoplay preload="metadata" poster="../assets/videos/restauranpos.jpg" aria-label="Video de RestauranPOS"><source src="../assets/videos/restauranpos.mp4" type="video/mp4"></video><figcaption><i data-lucide="play-circle"></i> RestauranPOS en acción</figcaption></figure>
+    </div>
+    <div class="dunes" aria-hidden="true"><svg viewBox="0 0 1440 180" preserveAspectRatio="none"><path d="M0 120 C 180 60, 300 40, 470 70 S 760 130, 900 80 S 1180 20, 1440 70 L1440 180 L0 180Z" fill="#141C3A"/><path d="M0 140 C 220 100, 420 110, 620 128 S 980 150, 1160 118 S 1360 100, 1440 112 L1440 180 L0 180Z" fill="#2B2A45"/><path d="M0 160 C 260 138, 520 150, 760 156 S 1180 142, 1440 150 L1440 180 L0 180Z" fill="#F3ECE0"/></svg></div>
+  </section>
+
+  <section class="trust"><div class="wrap"><div class="trust__g">
+    <div class="trust__i"><i data-lucide="map-pin"></i><span><b>Instalación presencial</b>Iquique, Alto Hospicio, Pozo Almonte y Arica</span></div>
+    <div class="trust__i"><i data-lucide="zap"></i><span><b>Funcionando en un día</b>Con capacitación incluida</span></div>
+    <div class="trust__i"><i data-lucide="wifi-off"></i><span><b>Funciona sin internet</b>Sigues trabajando si se cae la red</span></div>
+    <div class="trust__i"><i data-lucide="badge-check"></i><span><b>Pago único</b>Sin mensualidad obligatoria</span></div>
+  </div></div></section>
+
+  <section class="sec" style="padding-top:64px">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Antes y después</span><h2 class="h2">Así cambia tu restaurante</h2></div>
+      <div class="rb-pain">
+        <div class="pain pain--before rv"><h3><i data-lucide="notebook-pen"></i> Con cuaderno</h3><ul><li><i data-lucide="x-circle"></i><span>Las comandas en papel se pierden o no se entienden.</span></li><li><i data-lucide="x-circle"></i><span>La cocina prepara un plato que no se pidió.</span></li><li><i data-lucide="x-circle"></i><span>La cuenta de cada mesa se suma a mano.</span></li><li><i data-lucide="x-circle"></i><span>No sabes qué platos se venden más.</span></li></ul></div>
+        <div class="pain pain--after rv" style="--d:1"><h3><i data-lucide="sparkles"></i> Con RestauranPOS</h3><ul><li><i data-lucide="check-circle-2"></i><span>Comandas por mesa en el sistema.</span></li><li><i data-lucide="check-circle-2"></i><span>La cocina ve lo que se pidió.</span></li><li><i data-lucide="check-circle-2"></i><span>La cuenta de cada mesa se calcula sola.</span></li><li><i data-lucide="check-circle-2"></i><span>Ves los platos más vendidos.</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec how" id="funciones">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Funciones para restaurantes y locales de comida</span><h2 class="h2">Hecho para cómo trabaja un restaurante</h2>
+        <p class="lede">Además trae todo lo de cualquier sistema Freenorte: funciona sin internet, caja con arqueo, usuarios y permisos, impresión y envío por WhatsApp, y respaldos.</p></div>
+      <div class="rb-feats">
+        <div class="rf rf--big rv"><span class="rf__ic"><i data-lucide="utensils"></i></span><h3>Comandas por mesa</h3><p>Cada mesa con su comanda. Sumas platos a medida que piden y la cuenta queda lista para cobrar.</p><div class="rf__ex" aria-label="Ejemplo"><div><span>Mesa 4 · 2 menú del día</span><span>$11.980</span></div><div><span>Mesa 4 · 2 bebidas</span><span>$3.000</span></div><div><span>Mesa 4 · 1 postre</span><span>$2.500</span></div><div class="t"><span>CUENTA</span><span>$17.480</span></div></div></div>
+        <div class="rf rv" style="--d:1"><span class="rf__ic"><i data-lucide="chef-hat"></i></span><h3>Cocina conectada</h3><p>La cocina recibe lo que se pidió en cada mesa.</p></div><div class="rf rv" style="--d:2"><span class="rf__ic"><i data-lucide="receipt"></i></span><h3>Caja en el mismo sistema</h3><p>Cobras la cuenta de cada mesa y cierras la caja del día.</p></div><div class="rf rv" style="--d:3"><span class="rf__ic"><i data-lucide="bar-chart-3"></i></span><h3>Platos más vendidos</h3><p>Ves qué se vende más para ajustar tu carta.</p></div><div class="rf rv" style="--d:4"><span class="rf__ic"><i data-lucide="wifi-off"></i></span><h3>Funciona sin internet</h3><p>Sigues atendiendo aunque se caiga la red.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="precios">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Precios en CLP · pago único</span><h2 class="h2">¿Cuánto cuesta RestauranPOS?</h2>
+        <p class="lede">Todos incluyen instalación, capacitación, manual PDF, videos tutoriales y asesoría por WhatsApp. <em>(La carga de productos se cotiza aparte).</em></p></div>
+      <div class="tix"><article class="tk tk--rec rv"><div class="tk__in">
+          <div class="tk__h"><span class="rec"><i data-lucide="star"></i> Recomendado</span><i data-lucide="laptop"></i></div>
+          <h3>En tu computador</h3><p class="tk__d">Sistema completo en PC, compatible con pistola e impresora.</p>
+          <div class="tk__p"><strong>$60.000</strong></div><p class="tk__note">Pago único · el sistema queda tuyo</p>
+          <div class="tk__cut"></div>
+          <ul class="tk__l"><li><i data-lucide="check"></i>Instalación y capacitación</li><li><i data-lucide="check"></i>Manual PDF y videos tutoriales</li><li><i data-lucide="check"></i>Asesoría por WhatsApp</li></ul>
+          <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20RestauranPOS%20en%20el%20computador%20para%20mi%20restaurante." target="_blank" rel="noopener">Cotizar este plan</a>
+        </div></article><article class="tk rv"><div class="tk__in">
+          <div class="tk__h"><span>PAGO ÚNICO</span><i data-lucide="users"></i></div>
+          <h3>Computador con 2 usuarios</h3><p class="tk__d">Administrador y vendedor con permisos separados.</p>
+          <div class="tk__p"><strong>$100.000</strong></div><p class="tk__note">Pago único · el sistema queda tuyo</p>
+          <div class="tk__cut"></div>
+          <ul class="tk__l"><li><i data-lucide="check"></i>Instalación y capacitación</li><li><i data-lucide="check"></i>Manual PDF y videos tutoriales</li><li><i data-lucide="check"></i>Asesoría por WhatsApp</li></ul>
+          <a class="btn btn--line btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20RestauranPOS%20con%202%20usuarios%20para%20mi%20restaurante." target="_blank" rel="noopener">Cotizar este plan</a>
+        </div></article></div>
+      <div class="more2 rv" style="margin-top:28px">
+        <div class="box"><div class="pays"><b style="font:700 15px var(--f-body)">Medios de pago:</b><span>Mercado Pago (cuotas)</span><span>Débito</span><span>Transferencia</span><span>Efectivo</span></div></div>
+        <div class="box"><div class="cov" style="margin-top:0"><i data-lucide="map-pin"></i><span><strong>Funcionando en un día:</strong> presencial en Iquique, Alto Hospicio, Pozo Almonte y Arica, y a distancia en todo Chile.</span></div></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="sec how" id="preguntas">
+    <div class="wrap faqw">
+      <div class="head rv"><span class="eyebrow">Preguntas sobre RestauranPOS</span><h2 class="h2">Lo que más nos preguntan</h2>
+        <p class="lede">¿Otra duda? Escríbenos y te respondemos por WhatsApp.</p>
+        <a class="btn btn--line" style="margin-top:24px" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Hacer una pregunta</a></div>
+      <div class="qa rv" id="faq"><div class="qa__i" data-open="true"><button type="button" class="qa__q" aria-expanded="true" aria-controls="qa0"><span>¿Puedo tomar pedidos por mesa?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa0" role="region"><div><p>Sí. RestauranPOS trabaja con comandas por mesa.</p></div></div></div><div class="qa__i" data-open="false"><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa1"><span>¿La cocina ve los pedidos?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa1" role="region"><div><p>Sí. Comandas, cocina y caja están en un solo sistema.</p></div></div></div><div class="qa__i" data-open="false"><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa2"><span>¿Sirve para comida rápida o delivery?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa2" role="region"><div><p>Escríbenos con tu caso y te decimos cómo se adapta a tu forma de atender.</p></div></div></div><div class="qa__i" data-open="false"><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa3"><span>¿Funciona en el celular?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa3" role="region"><div><p>RestauranPOS hoy se instala en computador. Si lo necesitas en celular, escríbenos.</p></div></div></div><div class="qa__i" data-open="false"><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa4"><span>¿Emite boleta electrónica del SII?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa4" role="region"><div><p>No. RestauranPOS emite comprobantes internos (impresos o por WhatsApp) que no reemplazan la boleta electrónica del SII.</p></div></div></div><div class="qa__i" data-open="false"><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa5"><span>¿Funciona si se corta el internet?</span><span class="pm" aria-hidden="true"></span></button><div class="qa__a" id="qa5" role="region"><div><p>Sí. Sigues trabajando aunque se caiga la red en tu local.</p></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="rb-cta rv">
+        <canvas class="sky" aria-hidden="true"></canvas>
+        <div><span class="eyebrow" style="color:var(--star)">Atención presencial en Tarapacá y Arica</span>
+          <h2 style="margin-top:14px">Te dejamos RestauranPOS funcionando en tu restaurante en un día</h2>
+          <p>Vamos a tu local en Iquique, Alto Hospicio, Pozo Almonte o Arica, lo instalamos y te enseñamos a usarlo.</p></div>
+        <div class="rb-cta__a">
+          <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar por WhatsApp</a>
+          <a class="btn btn--ghost-dk btn--full" href="../#rubros">Ver los 17 sistemas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftx">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="ftx__g">
+      <div><a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.6" fill="#FFE6A8"/></svg><span>FREE<b style="color:var(--star)">NORTE</b></span></a>
+        <p>Sistemas de venta, inventario y marketing digital para negocios del norte de Chile.</p><div class="socimg"><a href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener" aria-label="Instagram"><img src="../assets/img/logo/instagram.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener" aria-label="TikTok"><img src="../assets/img/logo/tiktok.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/img/logo/facebook.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://wa.me/56949424720" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../assets/img/logo/whatsapp.png" alt="" width="24" height="24" loading="lazy"></a></div></div>
+      <div><h4>Sistemas por rubro</h4><ul class="ftx__r"><li><a href="../ferreteria-iquique/">FerrePOS · ferretería</a></li><li><a href="../botilleria-alto-hospicio/">BotiPOS · botillería</a></li><li><a href="../minimarket-iquique/">VentaFácil · minimarket</a></li><li><a href="../zapatillas-ropa-iquique/">SportNorte · tienda de zapatillas</a></li><li><a href="../perfumeria-iquique/">POS Perfumería · perfumería</a></li><li><a href="../joyeria-compra-oro-iquique/">JoyaPOS · joyería</a></li><li><a href="../servicio-tecnico-celulares-iquique/">TecnoPOS · servicio técnico</a></li><li><a href="../verduleria-alto-hospicio/">VerduNorte · verdulería</a></li><li><a href="../farmacia-iquique/">FarmaNorte · farmacia</a></li><li><a href="../optica-iquique/">VisiónPOS · óptica</a></li><li><a href="../clinica-dental-iquique/">DentalNorte · clínica dental</a></li><li><a href="../taller-mecanico-alto-hospicio/">TallerPro · taller mecánico</a></li><li><a href="../peluqueria-barberia-iquique/">BellezaPro · peluquería</a></li><li><a href="../gimnasio-iquique/">GymNorte · gimnasio</a></li><li><a href="../bodega-distribuidora-iquique/">BodegaPro · distribuidora</a></li><li><a href="../control-faena-mineria-tarapaca/">FaenaPro · faena</a></li><li><a href="../restaurante-iquique/" class="here" aria-current="page">RestauranPOS · restaurante</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/56949424720" target="_blank" rel="noopener">+56 9 4942 4720</a></li><li>contacto.freenorte@gmail.com</li><li>Alto Hospicio · Iquique · Pozo Almonte · Arica</li><li><a href="../">Ir al inicio</a></li></ul></div>
+    </div>
+    <div class="ft__bot"><span>© 2026 Freenorte. Hecho en Iquique, Chile.</span><span>Atención presencial en Tarapacá y Arica · Soporte remoto en todo Chile</span></div>
+  </div>
+</footer>
+
+<a class="waf hide" id="waf" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20un%20restaurante%20y%20quiero%20cotizar%20RestauranPOS." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-1.15.07-1.85-.12-.43-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.13.07.72-.18 1.42Z"/></svg></a>
+<script src="../assets/vendor/lucide.min.js"></script>
+<script src="../assets/js/rubro.js?v=2"></script>
+</body>
+</html>
