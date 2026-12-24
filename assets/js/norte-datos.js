@@ -6,9 +6,7 @@
 
 window.SYSTEMS = [
       { id: 'ventafacil', name: 'VentaFácil', cat: 'Comercio', icon: 'store', desc: 'Bazares, minimarkets y almacenes. Vende rápido con cámara o pistola y controla tu caja diaria.', tags: ['Cámara/USB', 'Stock automático', 'Caja diaria'], price: null, ml: null },
-      { id: 'gestionapos', name: 'GESTIONA POS', cat: 'Comercio', icon: 'shirt', desc: 'Tiendas de ropa, calzado y accesorios con control por tallas y colores y respaldo en la nube.', tags: ['Tallas y colores', 'Nube', 'Caso Tienda Glam'], price: null, ml: null },
       { id: 'sportnorte', name: 'SportNorte', cat: 'Comercio', icon: 'footprints', desc: 'Especializado para tiendas de zapatillas y ropa deportiva con stock detallado.', tags: ['Zapatillas', 'Ropa deportiva', 'App móvil'], price: '$35.000', ml: 'https://articulo.mercadolibre.cl/MLC-4647162654' },
-      { id: 'marknorte', name: 'MarkNorte', cat: 'Comercio', icon: 'shopping-bag', desc: 'Bazares, minimarkets, librerías y ferreterías. Rápido, liviano y fácil de aprender.', tags: ['Demo en vivo', 'Offline', 'App móvil'], price: '$25.000', ml: 'https://articulo.mercadolibre.cl/MLC-2390826405' },
       { id: 'ferrepos', name: 'FerrePOS', cat: 'Comercio', icon: 'hammer', desc: 'Para ferreterías: cotizaciones que pasan a venta, fiado a clientes con límite y abonos, precio mayorista y venta por metro, kilo o litro.', tags: ['Cotizaciones', 'Fiado', 'Metro/kilo/litro'], price: null, ml: null },
       { id: 'botipos', name: 'BotiPOS', cat: 'Comercio', icon: 'wine', desc: 'Diseñado para botillerías con venta por pack, confirmación de mayoría de edad y retornables.', tags: ['Pack', 'Mayoría de edad', 'Retornables'], price: null, ml: null },
       { id: 'perfumeria', name: 'POS Perfumería', cat: 'Comercio', icon: 'sparkles', desc: 'Perfumerías y tiendas de fragancias con gestión de decants y temas noche/oro o blanco/rosa.', tags: ['Decants', 'Temas visuales', 'Stock'], price: null, ml: null },
@@ -36,16 +34,14 @@ window.FAQS = [
       { q: '¿Cómo puedo pagar? ¿Hay cuotas?', a: 'Aceptamos crédito en cuotas mediante Mercado Pago, débito, transferencia bancaria y efectivo al momento de la visita.' },
       { q: '¿Cuánto demora la instalación?', a: 'En un día queda funcionando e instalado en tu negocio, junto con la capacitación y manual PDF.' },
       { q: '¿Mis datos están seguros y respaldados?', a: 'Sí. Los datos quedan bajo tu control y puedes realizar respaldos periódicos (o sumar el plan opcional de soporte y respaldo de $5.000/mes).' },
-      { q: '¿Se puede personalizar según mi rubro?', a: 'Claro. Partimos de uno de nuestros 19 sistemas especializados y también desarrollamos funciones a la medida si tu operación lo requiere.' },
+      { q: '¿Se puede personalizar según mi rubro?', a: 'Claro. Partimos de uno de nuestros 17 sistemas especializados y también desarrollamos funciones a la medida si tu operación lo requiere.' },
       { q: '¿Las cuentas de Mercado Libre y redes sociales quedan a mi nombre?', a: 'Sí, siempre son de tu propiedad. Nosotros las gestionamos y te ayudamos a hacerlas crecer con total transparencia.' }
     ];
 
 // Color y subtítulo de cada sistema
 window.SYS_THEMES = {
   ventafacil: { accent: '#16a34a', sub: 'Bazares, minimarkets y almacenes' },
-  gestionapos: { accent: '#c99732', sub: 'Ropa, calzado y accesorios' },
   sportnorte: { accent: '#7c3aed', sub: 'Zapatillas y ropa deportiva' },
-  marknorte: { accent: '#2563eb', sub: 'Bazares, librerías y ferreterías' },
   ferrepos: { accent: '#d97706', sub: 'Ferreterías' },
   botipos: { accent: '#9333ea', sub: 'Botillerías' },
   perfumeria: { accent: '#ca8a04', sub: 'Perfumerías y fragancias' },
@@ -63,14 +59,14 @@ window.SYS_THEMES = {
 };
 
 // Dónde funciona cada sistema: pc = instalador Windows, movil = app Android y iPhone
-window.SYS_PC = ['ventafacil','gestionapos','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','verdunorte','farmanorte','visionpos','dentalnorte','tallerpro','bellezapro','gymnorte','faenapro','restauranpos'];
+window.SYS_PC = ['ventafacil','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','verdunorte','farmanorte','visionpos','dentalnorte','tallerpro','bellezapro','gymnorte','faenapro','restauranpos'];
 window.SYS_MOVIL = ['ventafacil','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','farmanorte','visionpos','tallerpro','bellezapro','faenapro'];
 window.PRECIO_MOVIL = '$35.000';
 
 // Video de cada sistema: [archivo en assets/videos, es vertical]
 window.SYS_VIDEOS = {
-      ventafacil: ['vid-ventafacil-celular', true], gestionapos: ['gestiona', false], sportnorte: ['sportpos', true],
-      marknorte: ['articulos', false], ferrepos: ['ferrepos', true], botipos: ['botipos', true],
+      ventafacil: ['vid-ventafacil-celular', true], sportnorte: ['sportpos', true],
+      ferrepos: ['ferrepos', true], botipos: ['botipos', true],
       perfumeria: ['perfumeria', false], joyapos: ['joya', true], tecnopos: ['tecno', true],
       farmanorte: ['farmacia', false], visionpos: ['optica', false], dentalnorte: ['dentalnorte', true],
       tallerpro: ['taller', true], bellezapro: ['belleza', true], gymnorte: ['gymnorte', true],
