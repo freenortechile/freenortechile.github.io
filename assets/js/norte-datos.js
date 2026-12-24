@@ -33,7 +33,6 @@ window.FAQS = [
       { q: '¿Puedo usar una pistola lectora de códigos de barras?', a: 'Sí, es compatible con pistolas lectoras por USB y también puedes escanear directamente con la cámara de tu celular.' },
       { q: '¿Sirve para varios equipos o sucursales?', a: 'Sí. Tenemos planes con múltiples usuarios (administrador y vendedor) y soluciones a medida para más equipos o sucursales.' },
       { q: '¿Emite boleta electrónica del SII?', a: 'El sistema emite comprobantes internos de venta (impresos o por WhatsApp), los cuales no reemplazan la boleta electrónica del SII. Además te asesoramos para conectarte si lo necesitas.' },
-      { q: '¿Puedo pagar mes a mes en vez de un solo pago?', a: 'Sí. Con el plan mensual pagas $20.000 de entrada y $9.990 al mes, con nube, soporte y actualizaciones incluidas. No hay permanencia mínima: si dejas de pagar, el sistema sigue funcionando en tu equipo y tus datos siguen siendo tuyos.' },
       { q: '¿Cómo puedo pagar? ¿Hay cuotas?', a: 'Aceptamos crédito en cuotas mediante Mercado Pago, débito, transferencia bancaria y efectivo al momento de la visita.' },
       { q: '¿Cuánto demora la instalación?', a: 'En un día queda funcionando e instalado en tu negocio, junto con la capacitación y manual PDF.' },
       { q: '¿Mis datos están seguros y respaldados?', a: 'Sí. Los datos quedan bajo tu control y puedes realizar respaldos periódicos (o sumar el plan opcional de soporte y respaldo de $5.000/mes).' },
