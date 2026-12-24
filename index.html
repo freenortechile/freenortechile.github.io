@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Freenorte | Sistema de ventas para tu negocio</title>
-  <meta name="description" content="Sistemas de venta para tu negocio en celular o computador: 18 rubros, funciona sin internet, pago único. Instalación en Iquique, Alto Hospicio, Pozo Almonte y Arica.">
+  <meta name="description" content="Sistemas de venta para tu negocio en celular o computador: 19 rubros, funciona sin internet, pago único. Instalación en Iquique, Alto Hospicio, Pozo Almonte y Arica.">
   <meta property="og:title" content="Freenorte | Sistema de ventas para tu negocio">
   <meta property="og:description" content="Vende con lector o cámara, controla tu stock y mira cuánto vendiste en el día. Hecho en el norte de Chile.">
   <meta property="og:image" content="https://freenortechile.github.io/assets/img/web/hero-local-og.jpg">
   <meta property="og:url" content="https://freenortechile.github.io/">
   <meta name="theme-color" content="#0b111c">
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/web.css?v=5">
+  <link rel="stylesheet" href="assets/css/web.css?v=6">
   <script src="assets/vendor/chart.umd.js"></script>
   <script src="assets/vendor/lucide.min.js"></script>
   <style>
@@ -204,7 +204,7 @@
 
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-night-950/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="#rubros" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Rubros (18 sistemas)</a>
+      <a href="#rubros" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Rubros (19 sistemas)</a>
       <a href="#como" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Cómo funciona</a>
       <a href="#planes" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Planes y precios</a>
       <a href="#inventario" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Inventario</a>
@@ -271,7 +271,7 @@
 
             <!-- Sub-highlight -->
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-gold-500"></i> Desde <strong class="text-[#0d1526] dark:text-white">$30.000</strong> pago único</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-gold-500"></i> Celular <strong class="text-[#0d1526] dark:text-white">$35.000</strong> pago único</span>
               <span class="hidden sm:inline opacity-40">•</span>
               <span class="inline-flex items-center gap-1.5"><i data-lucide="wifi-off" class="w-3.5 h-3.5 text-emerald-500"></i> Funciona sin internet</span>
               <span class="hidden sm:inline opacity-40">•</span>
@@ -424,7 +424,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-night-950/90 via-night-950/35 to-transparent flex items-end">
               <div class="w-full p-5 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-white">
                 <div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-gold-400 counter" data-target="18">18</div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-gold-400 counter" data-target="19">19</div>
                   <div class="text-xs sm:text-sm text-slate-200">Sistemas POS especializados</div>
                 </div>
                 <div>
@@ -492,7 +492,7 @@
           <div class="max-w-2xl">
             <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Catálogo especializado</span>
             <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Un sistema pensado para tu negocio</h2>
-            <p class="mt-3 text-slate-600 dark:text-slate-300">18 sistemas hechos a la medida de cada rubro. Los que incluyen enlace en Mercado Libre traen instalador, app móvil y guía de autoinstalación.</p>
+            <p class="mt-3 text-slate-600 dark:text-slate-300">19 sistemas hechos a la medida de cada rubro, para PC y celular. Los que incluyen enlace en Mercado Libre traen instalador, app móvil y guía de autoinstalación.</p>
           </div>
           <!-- Search input -->
           <div class="relative w-full md:w-72">
@@ -501,14 +501,30 @@
           </div>
         </div>
 
+        <!-- Plataforma: PC / Celular -->
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 reveal" id="plat-tabs">
+          <button type="button" data-plat="todos" class="plat-btn text-left rounded-2xl border p-4 transition">
+            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="layout-grid" class="w-5 h-5"></i> Todos los sistemas</span>
+            <span class="block text-xs mt-1 opacity-80">19 rubros</span>
+          </button>
+          <button type="button" data-plat="pc" class="plat-btn text-left rounded-2xl border p-4 transition">
+            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="monitor" class="w-5 h-5"></i> Sistemas para PC</span>
+            <span class="block text-xs mt-1 opacity-80">Instalador Windows · desde $60.000</span>
+          </button>
+          <button type="button" data-plat="movil" class="plat-btn text-left rounded-2xl border p-4 transition">
+            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="smartphone" class="w-5 h-5"></i> Sistemas para celular</span>
+            <span class="block text-xs mt-1 opacity-80">Android y iPhone · $35.000 cualquiera</span>
+          </button>
+        </div>
+
         <!-- Category Filters -->
         <div class="flex flex-wrap items-center gap-2 mb-8 reveal">
-          <button type="button" data-cat="Todos" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition">Todos (18)</button>
+          <button type="button" data-cat="Todos" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition">Todos (19)</button>
           <button type="button" data-cat="Comercio" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Comercio</button>
           <button type="button" data-cat="Salud" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Salud</button>
           <button type="button" data-cat="Servicios" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Servicios</button>
           <button type="button" data-cat="Industria" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Industria</button>
-          <span id="rubro-count" class="ml-auto text-xs font-medium text-slate-500 dark:text-slate-400">Mostrando 18 sistemas</span>
+          <span id="rubro-count" class="ml-auto text-xs font-medium text-slate-500 dark:text-slate-400">Mostrando 19 sistemas</span>
         </div>
 
         <!-- Systems Grid -->
@@ -618,10 +634,10 @@
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Pago único</span>
               </div>
               <h3 class="text-xl font-extrabold">En tu celular</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ideal para empezar rápido con la cámara de tu teléfono.</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Android o iPhone, mismo precio. Ideal para empezar rápido con la cámara de tu teléfono.</p>
 
               <div class="mt-6 flex items-baseline gap-2.5">
-                <span class="plan-price text-4xl font-extrabold tracking-tight">$30.000</span>
+                <span class="plan-price text-4xl font-extrabold tracking-tight">$35.000</span>
                 
               </div>
               <p class="plan-note text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Pago único · el sistema queda tuyo</p>
@@ -1040,7 +1056,7 @@
                 <div>
                   <label for="q-need" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">¿Qué necesitas?</label>
                   <select id="q-need" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-night-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60">
-                    <option value="Sistema de ventas en celular ($30.000)">Sistema en celular ($30.000)</option>
+                    <option value="Sistema de ventas en celular ($35.000)">Sistema en celular, Android o iPhone ($35.000)</option>
                     <option value="Sistema de ventas en computador ($60.000)" selected>Sistema en computador ($60.000)</option>
                     <option value="Sistema con 2 usuarios ($100.000)">Sistema con 2 usuarios ($100.000)</option>
                     <option value="Plan mensual ($20.000 + $9.990/mes)">Plan mensual ($20.000 + $9.990/mes)</option>
@@ -1100,7 +1116,7 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Sistemas</h4>
           <ul class="space-y-2 text-xs text-slate-400">
             <li><a href="#planes" class="hover:text-gold-400 transition">Planes y precios</a></li>
-            <li><a href="#rubros" class="hover:text-gold-400 transition">Rubros (18 sistemas)</a></li>
+            <li><a href="#rubros" class="hover:text-gold-400 transition">Rubros (19 sistemas)</a></li>
             <li><a href="#como" class="hover:text-gold-400 transition">Cómo funciona</a></li>
             <li><a href="#preguntas" class="hover:text-gold-400 transition">Preguntas frecuentes</a></li>
           </ul>
@@ -1205,7 +1221,8 @@
       { id: 'bellezapro', name: 'BellezaPro', cat: 'Servicios', icon: 'scissors', desc: 'Peluquerías, uñas, estética y barberías con agenda con seña e historial de clientes.', tags: ['Agenda con seña', 'Historial', 'Caja'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-2391568841' },
       { id: 'gymnorte', name: 'GymNorte', cat: 'Servicios', icon: 'dumbbell', desc: 'Gimnasios: gestión de socios, membresías, control de acceso y casilleros.', tags: ['Socios', 'Membresías', 'Acceso'], price: null, ml: null },
       { id: 'bodegapro', name: 'BodegaPro', cat: 'Industria', icon: 'warehouse', desc: 'Bodegas mayoristas y distribuidoras con inventario, compras y cuentas por cobrar.', tags: ['Inventario', 'Compras', 'Por cobrar'], price: null, ml: null },
-      { id: 'faenapro', name: 'FaenaPro', cat: 'Industria', icon: 'hard-hat', desc: 'Minería y contratistas: control de producción, equipos, combustible y seguridad.', tags: ['Producción', 'Equipos', 'Combustible'], price: null, ml: null }
+      { id: 'faenapro', name: 'FaenaPro', cat: 'Industria', icon: 'hard-hat', desc: 'Minería y contratistas: control de producción, equipos, combustible y seguridad.', tags: ['Producción', 'Equipos', 'Combustible'], price: null, ml: null },
+      { id: 'restauranpos', name: 'RestauranPOS', cat: 'Servicios', icon: 'utensils', desc: 'Restaurantes y locales de comida: comandas por mesa, cocina y caja en un solo sistema.', tags: ['Mesas', 'Comandas', 'Cocina'], price: null, ml: null }
     ];
 
     const FAQS = [
@@ -1219,7 +1236,7 @@
       { q: '¿Cómo puedo pagar? ¿Hay cuotas?', a: 'Aceptamos crédito en cuotas mediante Mercado Pago, débito, transferencia bancaria y efectivo al momento de la visita.' },
       { q: '¿Cuánto demora la instalación?', a: 'En un día queda funcionando e instalado en tu negocio, junto con la capacitación y manual PDF.' },
       { q: '¿Mis datos están seguros y respaldados?', a: 'Sí. Los datos quedan bajo tu control y puedes realizar respaldos periódicos (o sumar el plan opcional de soporte y respaldo de $5.000/mes).' },
-      { q: '¿Se puede personalizar según mi rubro?', a: 'Claro. Partimos de uno de nuestros 18 sistemas especializados y también desarrollamos funciones a la medida si tu operación lo requiere.' },
+      { q: '¿Se puede personalizar según mi rubro?', a: 'Claro. Partimos de uno de nuestros 19 sistemas especializados y también desarrollamos funciones a la medida si tu operación lo requiere.' },
       { q: '¿Las cuentas de Mercado Libre y redes sociales quedan a mi nombre?', a: 'Sí, siempre son de tu propiedad. Nosotros las gestionamos y te ayudamos a hacerlas crecer con total transparencia.' }
     ];
 
@@ -1519,13 +1536,19 @@
 
     // === VIDEOS DE CADA SISTEMA ===
     // [archivo en assets/videos, es vertical]
+    // Dónde funciona cada sistema: pc = instalador Windows, movil = app Android y iPhone
+    const SYS_PC = ['ventafacil','gestionapos','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','verdunorte','farmanorte','visionpos','dentalnorte','tallerpro','bellezapro','gymnorte','faenapro','restauranpos'];
+    const SYS_MOVIL = ['ventafacil','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','farmanorte','visionpos','tallerpro','bellezapro','faenapro'];
+    const PRECIO_MOVIL = '$35.000';
+    let activePlat = 'todos';
+
     const SYS_VIDEOS = {
       ventafacil: ['vid-ventafacil-celular', true], gestionapos: ['gestiona', false], sportnorte: ['sportpos', true],
       marknorte: ['articulos', false], ferrepos: ['ferrepos', true], botipos: ['botipos', true],
       perfumeria: ['perfumeria', false], joyapos: ['joya', true], tecnopos: ['tecno', true],
       farmanorte: ['farmacia', false], visionpos: ['optica', false], dentalnorte: ['dentalnorte', true],
       tallerpro: ['taller', true], bellezapro: ['belleza', true], gymnorte: ['gymnorte', true],
-      bodegapro: ['bodega', true], faenapro: ['mineria', false]
+      bodegapro: ['bodega', true], faenapro: ['mineria', false], restauranpos: ['restauranpos', false]
     };
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1642,10 +1665,21 @@
       `;
     }
 
+    function platBadges(s) {
+      const b = (icon, txt) => `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300"><i data-lucide="${icon}" class="w-3 h-3"></i>${txt}</span>`;
+      const out = [];
+      if (SYS_PC.includes(s.id)) out.push(b('monitor', 'PC'));
+      if (SYS_MOVIL.includes(s.id)) { out.push(b('smartphone', 'Android')); out.push(b('smartphone', 'iPhone')); }
+      if (!out.length) out.push(b('clock', 'A pedido'));
+      return out.join('');
+    }
+
     function renderSystems() {
       const grid = document.getElementById('systems-grid');
       const filtered = SYSTEMS.filter(s => {
         const catOk = activeCat === 'Todos' || s.cat === activeCat;
+        if (activePlat === 'pc' && !SYS_PC.includes(s.id)) return false;
+        if (activePlat === 'movil' && !SYS_MOVIL.includes(s.id)) return false;
         const q = searchTerm.trim().toLowerCase();
         const searchOk = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
         return catOk && searchOk;
@@ -1679,6 +1713,8 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 shrink-0">${s.cat}</span>
               </div>
               <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${s.desc}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">${platBadges(s)}</div>
+              ${activePlat === 'movil' ? `<div class="mt-3 rounded-xl bg-gold-400/10 border border-gold-400/30 px-3 py-2 flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Android o iPhone</span><span class="text-lg font-extrabold text-gold-700 dark:text-gold-400">${PRECIO_MOVIL}</span></div>` : ''}
             </div>
             <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-white/10 flex items-center gap-4 text-xs font-extrabold">
               <span class="text-gold-700 dark:text-gold-400 hover:underline inline-flex items-center gap-1">Ver detalle</span>
@@ -1696,6 +1732,19 @@
         card.addEventListener('click', () => openSystemModal(card.dataset.sysId));
       });
     }
+
+    function pintarPlat() {
+      document.querySelectorAll('.plat-btn').forEach(b => {
+        const on = b.dataset.plat === activePlat;
+        b.className = 'plat-btn text-left rounded-2xl border p-4 transition ' + (on
+          ? 'bg-gold-400 border-gold-400 text-night-950 shadow-md'
+          : 'bg-white dark:bg-night-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-gold-400/60');
+      });
+    }
+    document.querySelectorAll('.plat-btn').forEach(btn => {
+      btn.addEventListener('click', () => { activePlat = btn.dataset.plat; pintarPlat(); renderSystems(); });
+    });
+    pintarPlat();
 
     document.querySelectorAll('.cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1723,6 +1772,10 @@
       document.getElementById('modal-title').textContent = s.name;
       document.getElementById('modal-desc').textContent = s.desc;
       document.getElementById('modal-features').innerHTML = s.tags.map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10">${t}</span>`).join('');
+      const platInfo = [];
+      if (SYS_PC.includes(s.id)) platInfo.push('PC (Windows)');
+      if (SYS_MOVIL.includes(s.id)) platInfo.push('celular Android y iPhone a ' + PRECIO_MOVIL);
+      document.getElementById('modal-features').insertAdjacentHTML('beforeend', `<div class="w-full mt-2 text-xs text-slate-500 dark:text-slate-400">Disponible para: <strong class="text-slate-700 dark:text-slate-200">${platInfo.length ? platInfo.join(' · ') : 'a pedido'}</strong></div>`);
       const priceBox = document.getElementById('modal-price-box');
       const mlLink = document.getElementById('modal-ml-link');
       if (s.price && s.ml) {
