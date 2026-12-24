@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 spec = importlib.util.spec_from_file_location('datos', os.path.join(HERE, 'rubros_datos.py'))
 D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
-PAGES, COMMON_FAQ, ML = D.PAGES, D.COMMON_FAQ, D.ML
+PAGES, COMMON_FAQ, ML, SHORT = D.PAGES, D.COMMON_FAQ, D.ML, D.SHORT
 
 SITE = 'https://freenortechile.github.io'
 WA = '56949424720'
@@ -95,7 +95,13 @@ def page(p):
         <img src="../assets/img/logo/mercado-libre.webp" alt="Mercado Libre" width="157" height="60" loading="lazy">
         <div><h3>También puedes comprarlo en Mercado Libre</h3><p>Paga con tus medios de siempre y con la compra protegida de Mercado Libre. Después coordinamos la instalación por la mensajería.</p></div>
         <div class="mlbox__a">{btns}</div></div></div></section>'''
-    others = ''.join(f'<li><a href="../{o["slug"]}/"{" class=\"here\" aria-current=\"page\"" if o is p else ""}>{e(o["sys"])} · {e(o["rubro1"])}</a></li>' for o in PAGES)
+    def col(cats):
+        out = ''
+        for c in cats:
+            items = ''.join(f'<li><a href="../{o["slug"]}/"{' class="here" aria-current="page"' if o is p else ''}>{e(SHORT[o["id"]][0])}</a></li>' for o in PAGES if SHORT[o["id"]][1] == c)
+            out += f'<h4>{c}</h4><ul class="ftx__l">{items}</ul>'
+        return out
+    fcols = f'<div>{col(["Comercio"])}</div><div>{col(["Salud", "Servicios"])}</div><div>{col(["Industria"])}<h4>Contacto</h4><ul class="ftx__l"><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">+56 9 4942 4720</a></li><li>contacto.freenorte@gmail.com</li><li>Alto Hospicio, Iquique,<br>Pozo Almonte y Arica</li></ul></div>'
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -223,9 +229,9 @@ def page(p):
   <div class="wrap">
     <div class="ftx__g">
       <div><a class="brand" href="../">{STAR}<span>FREE<b style="color:var(--star)">NORTE</b></span></a>
-        <p>Sistemas de venta, inventario y marketing digital para negocios del norte de Chile.</p>{soc()}</div>
-      <div><h4>Sistemas por rubro</h4><ul class="ftx__r">{others}</ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/{WA}" target="_blank" rel="noopener">+56 9 4942 4720</a></li><li>contacto.freenorte@gmail.com</li><li>Alto Hospicio · Iquique · Pozo Almonte · Arica</li><li><a href="../">Ir al inicio</a></li></ul></div>
+        <p>Sistemas de venta, inventario y marketing digital para negocios del norte de Chile.</p>{soc()}
+        <a class="btn btn--cu btn--sm" style="margin-top:20px" href="{wamsg}" target="_blank" rel="noopener"><i data-lucide="message-circle" class="i-s"></i> Cotizar por WhatsApp</a></div>
+      {fcols}
     </div>
     <div class="ft__bot"><span>© 2026 Freenorte. Hecho en Iquique, Chile.</span><span>Atención presencial en Tarapacá y Arica · Soporte remoto en todo Chile</span></div>
   </div>

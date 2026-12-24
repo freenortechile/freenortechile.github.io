@@ -333,3 +333,6 @@ COMMON_FAQ = [
   ('¿Emite boleta electrónica del SII?', 'No. {sys} emite comprobantes internos (impresos o por WhatsApp) que no reemplazan la boleta electrónica del SII.'),
   ('¿Funciona si se corta el internet?', 'Sí. Sigues trabajando aunque se caiga la red en tu local.'),
 ]
+
+# Nombre corto y categoría de cada rubro (footer y grilla)
+SHORT = {'ferrepos': ('Ferreterías', 'Comercio'), 'botipos': ('Botillerías', 'Comercio'), 'ventafacil': ('Minimarkets y almacenes', 'Comercio'), 'sportnorte': ('Zapatillas y ropa', 'Comercio'), 'perfumeria': ('Perfumerías', 'Comercio'), 'joyapos': ('Joyerías', 'Comercio'), 'tecnopos': ('Servicio técnico', 'Comercio'), 'verdunorte': ('Verdulerías', 'Comercio'), 'farmanorte': ('Farmacias', 'Salud'), 'visionpos': ('Ópticas', 'Salud'), 'dentalnorte': ('Clínicas dentales', 'Salud'), 'tallerpro': ('Talleres mecánicos', 'Servicios'), 'bellezapro': ('Peluquerías y barberías', 'Servicios'), 'gymnorte': ('Gimnasios', 'Servicios'), 'restauranpos': ('Restaurantes', 'Servicios'), 'bodegapro': ('Bodegas y distribuidoras', 'Industria'), 'faenapro': ('Faenas mineras', 'Industria')}
