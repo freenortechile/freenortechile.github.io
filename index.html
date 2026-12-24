@@ -1,1928 +1,623 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Freenorte | Sistema de ventas para tu negocio</title>
-  <meta name="description" content="Sistemas de venta para tu negocio en celular o computador: 19 rubros, funciona sin internet, pago único. Instalación en Iquique, Alto Hospicio, Pozo Almonte y Arica.">
+  <meta name="description" content="Sistemas de venta para tu negocio en celular o computador: 19 rubros, funciona sin internet, pago único o mensual. Instalación en Iquique, Alto Hospicio, Pozo Almonte y Arica.">
   <meta property="og:title" content="Freenorte | Sistema de ventas para tu negocio">
   <meta property="og:description" content="Vende con lector o cámara, controla tu stock y mira cuánto vendiste en el día. Hecho en el norte de Chile.">
   <meta property="og:image" content="https://freenortechile.github.io/assets/img/web/hero-local-og.jpg">
   <meta property="og:url" content="https://freenortechile.github.io/">
-  <meta name="theme-color" content="#0b111c">
+  <meta name="theme-color" content="#0A0F1F">
   <link rel="icon" href="assets/img/logo/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/web.css?v=6">
-  <script src="assets/vendor/chart.umd.js"></script>
-  <script src="assets/vendor/lucide.min.js"></script>
-  <style>
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('assets/fonts/inter-latin-500-normal.woff2') format('woff2'); }
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/inter-latin-600-normal.woff2') format('woff2'); }
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/inter-latin-700-normal.woff2') format('woff2'); }
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('assets/fonts/inter-latin-800-normal.woff2') format('woff2'); }
-
-    :root {
-      --grid-line: rgba(13, 21, 38, 0.055);
-      --hero-glow-a: rgba(227, 184, 91, 0.22);
-      --hero-glow-b: rgba(47, 111, 223, 0.12);
-    }
-    html.dark {
-      --grid-line: rgba(227, 184, 91, 0.055);
-      --hero-glow-a: rgba(227, 184, 91, 0.16);
-      --hero-glow-b: rgba(47, 111, 223, 0.18);
-    }
-
-    body {
-      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    .bg-grid-pattern {
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 42px 42px;
-    }
-
-    .hero-ambient {
-      background:
-        radial-gradient(circle at 18% 12%, var(--hero-glow-a), transparent 44%),
-        radial-gradient(circle at 84% 20%, var(--hero-glow-b), transparent 42%);
-    }
-
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #f3d485 0%, #e3b85b 48%, #c99732 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    html:not(.dark) .gold-gradient-text {
-      background: linear-gradient(135deg, #a3751e 0%, #8a5a00 52%, #c99732 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 36s linear infinite;
-    }
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s ease;
-    }
-    .faq-item[data-open="true"] .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
-      overflow: hidden;
-    }
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
-      50% { box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
-    }
-    .wa-pulse {
-      animation: pulseGlow 2.4s infinite;
-    }
-
-    .pos-phone-shadow {
-      box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(227, 184, 91, 0.18);
-    }
-    html:not(.dark) .pos-phone-shadow {
-      box-shadow: 0 28px 65px -18px rgba(13, 21, 38, 0.22), 0 0 0 1px rgba(13, 21, 38, 0.08);
-    }
-
-    .scan-laser {
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #22c55e, #e3b85b, transparent);
-      animation: laserSweep 1.1s ease-in-out infinite;
-    }
-    @keyframes laserSweep {
-      0%, 100% { top: 15%; }
-      50% { top: 82%; }
-    }
-
-    /* Tilted floating system badge (like reference screenshot) */
-    .sys-float-badge {
-      transform: rotate(-7deg);
-      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.65);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-    .sys-card:hover .sys-float-badge {
-      transform: rotate(0deg) scale(1.1) translateY(-2px);
-      box-shadow: 0 16px 30px -8px rgba(227, 184, 91, 0.38), 0 0 0 2px rgba(227, 184, 91, 0.7);
-    }
-    .social-chip {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .social-chip:hover {
-      transform: translateY(-3px) scale(1.03);
-    }
-
-    /* Subtle scrollbar for POS catalog */
-    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
-  </style>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/norte.css?v=1">
 </head>
-<body class="bg-[#fafbfc] text-[#0d1526] dark:bg-night-950 dark:text-[#eef1f7] transition-colors duration-300 antialiased">
-
-  <!-- Toast container -->
-  <div id="toast-container" class="fixed top-20 right-4 z-[80] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-
-  <!-- Navbar -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/80 dark:bg-night-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
-      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 group">
-        <span class="w-9 h-9 rounded-xl bg-night-900 dark:bg-night-800 border border-gold-400/40 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="#e3b85b" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="2.1" fill="#e3b85b"/>
-          </svg>
-        </span>
-        <span class="text-base sm:text-lg font-extrabold tracking-tight leading-none whitespace-nowrap">
-          <span class="text-[#0d1526] dark:text-white">FREE</span><span class="text-gold-600 dark:text-gold-400">NORTE</span>
-        </span>
-      </a>
-
-      <!-- Desktop nav -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
-        <a href="#rubros" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">Rubros</a>
-        <a href="#planes" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">Planes</a>
-        <a href="#inventario" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">Inventario</a>
-        <a href="#marketing" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">Marketing</a>
-        <a href="#medida" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">A medida</a>
-        <a href="#preguntas" class="nav-link px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 hover:bg-slate-100/80 dark:hover:bg-white/5 transition whitespace-nowrap">Preguntas</a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="theme-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-700 dark:text-slate-200 hover:border-gold-400/60 transition whitespace-nowrap" aria-label="Cambiar tema claro u oscuro">
-          <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-gold-500"></i>
-          <span id="theme-label" class="hidden sm:inline">Tema claro</span>
-        </button>
-
-        <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20cotizar%20un%20sistema%20de%20ventas%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-gold-400 hover:bg-gold-300 text-night-950 shadow-sm shadow-gold-400/20 transition whitespace-nowrap">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          Cotizar
-        </a>
-
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-700 dark:text-slate-200" aria-label="Abrir menú" aria-expanded="false">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-night-950/95 backdrop-blur-xl px-4 py-3 space-y-1">
-      <a href="#rubros" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Rubros (19 sistemas)</a>
-      <a href="#como" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Cómo funciona</a>
-      <a href="#planes" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Planes y precios</a>
-      <a href="#inventario" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Inventario</a>
-      <a href="#marketing" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Marketing digital</a>
-      <a href="#medida" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">A medida</a>
-      <a href="#preguntas" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Preguntas frecuentes</a>
-      <a href="#contacto" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-gold-600 dark:text-gold-400 hover:bg-gold-50 dark:hover:bg-gold-400/10">Cotizar por WhatsApp</a>
-    </div>
-  </header>
-
-  <main id="inicio" class="pt-16">
-
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden bg-grid-pattern hero-ambient pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-          <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6 reveal visible">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-400/40 bg-gold-50 dark:bg-gold-400/10 text-gold-700 dark:text-gold-300 text-xs sm:text-sm font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Nuevo — Dashboard e inventario en tu celular
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.07] text-[#0d1526] dark:text-white">
-              Sistema de ventas para tu negocio en tu <span class="gold-gradient-text">celular o computador</span>.
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Vende con lector o con la cámara, controla tu stock y mira cuánto vendiste en el día. Lo instalamos en tu local y te enseñamos a usarlo.
-            </p>
-
-            <!-- Check pills -->
-            <div class="grid sm:grid-cols-2 gap-2.5 max-w-xl">
-              <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-night-800/70 border border-slate-200/80 dark:border-white/10 text-sm font-medium">
-                <i data-lucide="scan-barcode" class="w-4 h-4 text-gold-500 shrink-0"></i>
-                <span>Vende rápido con lector o cámara</span>
-              </div>
-              <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-night-800/70 border border-slate-200/80 dark:border-white/10 text-sm font-medium">
-                <i data-lucide="package-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                <span>Tu stock se descuenta solo</span>
-              </div>
-              <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-night-800/70 border border-slate-200/80 dark:border-white/10 text-sm font-medium">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-500 shrink-0"></i>
-                <span>Ves cuánto vendiste en el día</span>
-              </div>
-              <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-night-800/70 border border-slate-200/80 dark:border-white/10 text-sm font-medium">
-                <i data-lucide="shield-check" class="w-4 h-4 text-gold-500 shrink-0"></i>
-                <span>Pago único o mensual, tú eliges</span>
-              </div>
-            </div>
-
-            <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#planes" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-400/20 hover:-translate-y-0.5 transition">
-                Ver planes y precios
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#contacto" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 dark:border-white/20 bg-white/80 dark:bg-night-800/80 hover:border-gold-400 text-[#0d1526] dark:text-white font-semibold text-sm sm:text-base transition">
-                <i data-lucide="play-circle" class="w-4 h-4 text-gold-500"></i>
-                Pedir una demostración
-              </a>
-            </div>
-
-            <!-- Sub-highlight -->
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 pt-1">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-gold-500"></i> Celular <strong class="text-[#0d1526] dark:text-white">$35.000</strong> pago único</span>
-              <span class="hidden sm:inline opacity-40">•</span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="wifi-off" class="w-3.5 h-3.5 text-emerald-500"></i> Funciona sin internet</span>
-              <span class="hidden sm:inline opacity-40">•</span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i> Hecho en Iquique</span>
-            </div>
-
-            <!-- Branded Social Logos Bar -->
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Síguenos:</span>
-              <a href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener noreferrer" class="social-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-night-800/90 border border-slate-200 dark:border-white/10 hover:border-pink-500/60 text-xs font-semibold shadow-sm">
-                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                  <defs><linearGradient id="igGradH" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="30%" stop-color="#fa7e1e"/><stop offset="60%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs>
-                  <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradH)"/>
-                  <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/>
-                  <circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/>
-                </svg>
-                Instagram
-              </a>
-              <a href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener noreferrer" class="social-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-night-800/90 border border-slate-200 dark:border-white/10 hover:border-cyan-400/60 text-xs font-semibold shadow-sm">
-                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                  <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#0d1526" class="dark:fill-white"/>
-                  <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-.6v12.4a2.59 2.59 0 0 1-2.59 2.5" fill="none" stroke="#25F4EE" stroke-width="1.2" opacity="0.85"/>
-                </svg>
-                TikTok
-              </a>
-              <a href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener noreferrer" class="social-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-night-800/90 border border-slate-200 dark:border-white/10 hover:border-blue-500/60 text-xs font-semibold shadow-sm">
-                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" fill="#1877F2"/>
-                  <path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/>
-                </svg>
-                Facebook
-              </a>
-              <a href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" class="social-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-night-800/90 border border-slate-200 dark:border-white/10 hover:border-emerald-500/60 text-xs font-semibold shadow-sm">
-                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" fill="#25D366"/>
-                  <path d="M16.5 13.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.1 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z" fill="#fff"/>
-                </svg>
-                WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Interactive POS Phone Mockup -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="w-full max-w-[390px] rounded-[2rem] bg-white dark:bg-night-900 border border-slate-200 dark:border-white/15 p-3 pos-phone-shadow relative">
-              <!-- Top bar notch -->
-              <div class="flex items-center justify-between px-3 pt-1 pb-2.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  VentaFácil · Demo en vivo
-                </span>
-                <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10">
-                  <i data-lucide="wifi-off" class="w-3 h-3"></i> Offline listo
-                </span>
-              </div>
-
-              <!-- App Screen -->
-              <div class="rounded-[1.4rem] bg-slate-50 dark:bg-night-950 border border-slate-200/80 dark:border-white/10 overflow-hidden">
-                <!-- App Tabs -->
-                <div class="grid grid-cols-3 p-1.5 gap-1 bg-white dark:bg-night-800 border-b border-slate-200/80 dark:border-white/10">
-                  <button type="button" data-pos-tab="vender" class="pos-tab-btn py-2 rounded-xl text-xs font-bold transition bg-gold-400 text-night-950 shadow-sm">
-                    Vender
-                  </button>
-                  <button type="button" data-pos-tab="inventario" class="pos-tab-btn py-2 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">
-                    Inventario
-                  </button>
-                  <button type="button" data-pos-tab="dashboard" class="pos-tab-btn py-2 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">
-                    Dashboard
-                  </button>
-                </div>
-
-                <!-- Tab: Vender -->
-                <div id="pos-panel-vender" class="pos-panel p-3.5 space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Toca para agregar o escanea:</span>
-                    <button id="pos-scan-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 text-[11px] font-bold transition">
-                      <i data-lucide="camera" class="w-3.5 h-3.5"></i> Simular escaneo
-                    </button>
-                  </div>
-
-                  <!-- Scan animation area -->
-                  <div id="pos-scanner-box" class="hidden relative h-14 rounded-xl bg-night-900 border border-emerald-500/50 overflow-hidden flex items-center justify-center">
-                    <div class="scan-laser"></div>
-                    <span class="text-[11px] font-mono text-emerald-400 tracking-widest">LEYENDO CÓDIGO…</span>
-                  </div>
-
-                  <!-- Products list -->
-                  <div id="pos-product-grid" class="grid grid-cols-2 gap-2 pr-0.5"></div>
-
-                  <!-- Cart summary -->
-                  <div class="rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-3 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="font-semibold text-slate-600 dark:text-slate-300">Carrito (<span id="pos-cart-count">0</span>)</span>
-                      <button id="pos-clear-cart" type="button" class="text-[11px] text-rose-500 hover:underline font-medium">Vaciar</button>
-                    </div>
-                    <div id="pos-cart-items" class="text-[11px] text-slate-500 dark:text-slate-400 max-h-20 overflow-y-auto thin-scroll space-y-1">
-                      Agrega un producto para probar.
-                    </div>
-                    <div class="pt-2 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
-                      <div>
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Total</span>
-                        <span id="pos-cart-total" class="text-lg font-extrabold text-[#0d1526] dark:text-gold-400">$0</span>
-                      </div>
-                      <button id="pos-checkout-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold transition inline-flex items-center gap-1.5" disabled>
-                        <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Cobrar
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Tab: Inventario -->
-                <div id="pos-panel-inventario" class="pos-panel hidden p-3.5 space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold">Stock en vivo</span>
-                    <button id="pos-restock-btn" type="button" class="text-[11px] font-semibold text-gold-600 dark:text-gold-400 hover:underline">+ Reponer stock</button>
-                  </div>
-                  <div id="pos-inventory-list" class="space-y-1.5 max-h-[290px] overflow-y-auto thin-scroll pr-0.5"></div>
-                </div>
-
-                <!-- Tab: Dashboard -->
-                <div id="pos-panel-dashboard" class="pos-panel hidden p-3.5 space-y-3">
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-2.5">
-                      <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Ventas hoy</span>
-                      <span id="pos-dash-sales" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">$84.500</span>
-                    </div>
-                    <div class="rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-2.5">
-                      <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Comprobantes</span>
-                      <span id="pos-dash-tickets" class="text-base font-extrabold text-[#0d1526] dark:text-white">14</span>
-                    </div>
-                  </div>
-                  <div class="rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-2.5">
-                    <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Flujo de ventas (demo)</div>
-                    <div class="relative h-40">
-                      <canvas id="posSalesChart"></canvas>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Subtle hint -->
-              <p class="text-[10px] text-center text-slate-400 pt-2">Prueba real: cobra una venta y revisa cómo baja el stock y sube el dashboard.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Editorial Showcase Photo Banner + Floating KPIs -->
-        <div class="mt-14 lg:mt-16 reveal">
-          <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl">
-            <img src="assets/img/web/hero-local.webp" alt="Mostrador moderno equipado con sistema punto de venta Freenorte, laptop, celular, lector de código de barras e impresora térmica" class="w-full h-[260px] sm:h-[340px] lg:h-[400px] object-cover object-center" />
-            <div class="absolute inset-0 bg-gradient-to-t from-night-950/90 via-night-950/35 to-transparent flex items-end">
-              <div class="w-full p-5 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-white">
-                <div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-gold-400 counter" data-target="19">19</div>
-                  <div class="text-xs sm:text-sm text-slate-200">Sistemas POS especializados</div>
-                </div>
-                <div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-white">1 día</div>
-                  <div class="text-xs sm:text-sm text-slate-200">Instalación y puesta en marcha</div>
-                </div>
-                <div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">$0</div>
-                  <div class="text-xs sm:text-sm text-slate-200">Mensualidad obligatoria</div>
-                </div>
-                <div>
-                  <div class="text-2xl sm:text-3xl font-extrabold text-white">4 ciudades</div>
-                  <div class="text-xs sm:text-sm text-slate-200">En terreno + todo Chile online</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARQUEE STRIP -->
-    <section class="border-y border-slate-200 dark:border-white/10 bg-white dark:bg-night-900 py-3.5 overflow-hidden marquee-wrapper" aria-label="Rubros que atendemos">
-      <div class="marquee-track flex items-center gap-6 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
-        <span>Bazares y Minimarkets</span><span class="text-gold-400">✦</span>
-        <span>Tiendas de Ropa y Zapatillas</span><span class="text-gold-400">✦</span>
-        <span>Ferreterías</span><span class="text-gold-400">✦</span>
-        <span>Botillerías</span><span class="text-gold-400">✦</span>
-        <span>Perfumerías</span><span class="text-gold-400">✦</span>
-        <span>Joyerías</span><span class="text-gold-400">✦</span>
-        <span>Servicio Técnico y Celulares</span><span class="text-gold-400">✦</span>
-        <span>Farmacias</span><span class="text-gold-400">✦</span>
-        <span>Ópticas</span><span class="text-gold-400">✦</span>
-        <span>Clínicas Dentales</span><span class="text-gold-400">✦</span>
-        <span>Talleres Mecánicos</span><span class="text-gold-400">✦</span>
-        <span>Peluquerías y Barberías</span><span class="text-gold-400">✦</span>
-        <span>Gimnasios</span><span class="text-gold-400">✦</span>
-        <span>Bodegas Mayoristas</span><span class="text-gold-400">✦</span>
-        <span>Minería y Contratistas</span><span class="text-gold-400">✦</span>
-        <span>Verdulerías</span><span class="text-gold-400">✦</span>
-        <!-- Duplicate for seamless loop -->
-        <span>Bazares y Minimarkets</span><span class="text-gold-400">✦</span>
-        <span>Tiendas de Ropa y Zapatillas</span><span class="text-gold-400">✦</span>
-        <span>Ferreterías</span><span class="text-gold-400">✦</span>
-        <span>Botillerías</span><span class="text-gold-400">✦</span>
-        <span>Perfumerías</span><span class="text-gold-400">✦</span>
-        <span>Joyerías</span><span class="text-gold-400">✦</span>
-        <span>Servicio Técnico y Celulares</span><span class="text-gold-400">✦</span>
-        <span>Farmacias</span><span class="text-gold-400">✦</span>
-        <span>Ópticas</span><span class="text-gold-400">✦</span>
-        <span>Clínicas Dentales</span><span class="text-gold-400">✦</span>
-        <span>Talleres Mecánicos</span><span class="text-gold-400">✦</span>
-        <span>Peluquerías y Barberías</span><span class="text-gold-400">✦</span>
-        <span>Gimnasios</span><span class="text-gold-400">✦</span>
-        <span>Bodegas Mayoristas</span><span class="text-gold-400">✦</span>
-        <span>Minería y Contratistas</span><span class="text-gold-400">✦</span>
-        <span>Verdulerías</span><span class="text-gold-400">✦</span>
-      </div>
-    </section>
-
-    <!-- RUBROS / 18 SISTEMAS POS -->
-    <section id="rubros" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
-          <div class="max-w-2xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Catálogo especializado</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Un sistema pensado para tu negocio</h2>
-            <p class="mt-3 text-slate-600 dark:text-slate-300">19 sistemas hechos a la medida de cada rubro, para PC y celular. Los que incluyen enlace en Mercado Libre traen instalador, app móvil y guía de autoinstalación.</p>
-          </div>
-          <!-- Search input -->
-          <div class="relative w-full md:w-72">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="rubro-search" type="search" placeholder="Buscar rubro o sistema…" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60" />
-          </div>
-        </div>
-
-        <!-- Plataforma: PC / Celular -->
-        <div class="grid sm:grid-cols-3 gap-3 mb-6 reveal" id="plat-tabs">
-          <button type="button" data-plat="todos" class="plat-btn text-left rounded-2xl border p-4 transition">
-            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="layout-grid" class="w-5 h-5"></i> Todos los sistemas</span>
-            <span class="block text-xs mt-1 opacity-80">19 rubros</span>
-          </button>
-          <button type="button" data-plat="pc" class="plat-btn text-left rounded-2xl border p-4 transition">
-            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="monitor" class="w-5 h-5"></i> Sistemas para PC</span>
-            <span class="block text-xs mt-1 opacity-80">Instalador Windows · desde $60.000</span>
-          </button>
-          <button type="button" data-plat="movil" class="plat-btn text-left rounded-2xl border p-4 transition">
-            <span class="flex items-center gap-2 font-extrabold"><i data-lucide="smartphone" class="w-5 h-5"></i> Sistemas para celular</span>
-            <span class="block text-xs mt-1 opacity-80">Android y iPhone · $35.000 cualquiera</span>
-          </button>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="flex flex-wrap items-center gap-2 mb-8 reveal">
-          <button type="button" data-cat="Todos" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition">Todos (19)</button>
-          <button type="button" data-cat="Comercio" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Comercio</button>
-          <button type="button" data-cat="Salud" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Salud</button>
-          <button type="button" data-cat="Servicios" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Servicios</button>
-          <button type="button" data-cat="Industria" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition">Industria</button>
-          <span id="rubro-count" class="ml-auto text-xs font-medium text-slate-500 dark:text-slate-400">Mostrando 19 sistemas</span>
-        </div>
-
-        <!-- Systems Grid -->
-        <div id="systems-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
-    <section id="como" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-night-900/60 border-y border-slate-200/80 dark:border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Paso a paso con VentaFácil</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Del cuaderno a saber cuánto ganaste</h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-300">Pasa de anotar a mano a controlar cada venta, cada producto y tu cierre diario desde el primer día.</p>
-        </div>
-
-        <div class="grid md:grid-cols-5 gap-4 reveal">
-          <div class="relative rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-5 flex flex-col">
-            <span class="w-9 h-9 rounded-xl bg-gold-50 dark:bg-gold-400/15 text-gold-600 dark:text-gold-400 font-extrabold text-sm flex items-center justify-center mb-4">1</span>
-            <h3 class="font-bold text-base mb-1.5">Del cuaderno…</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Dejas atrás las libretas, los cálculos a mano y el stock perdido.</p>
-          </div>
-          <div class="relative rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-5 flex flex-col">
-            <span class="w-9 h-9 rounded-xl bg-gold-50 dark:bg-gold-400/15 text-gold-600 dark:text-gold-400 font-extrabold text-sm flex items-center justify-center mb-4">2</span>
-            <h3 class="font-bold text-base mb-1.5">…al código de barras</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Usa la cámara del celular sin pistola lectora, o conecta una pistola USB.</p>
-          </div>
-          <div class="relative rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-5 flex flex-col">
-            <span class="w-9 h-9 rounded-xl bg-gold-50 dark:bg-gold-400/15 text-gold-600 dark:text-gold-400 font-extrabold text-sm flex items-center justify-center mb-4">3</span>
-            <h3 class="font-bold text-base mb-1.5">Vendes en segundos</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Cobras rápido, el total se calcula solo y el stock se descuenta al instante.</p>
-          </div>
-          <div class="relative rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-5 flex flex-col">
-            <span class="w-9 h-9 rounded-xl bg-gold-50 dark:bg-gold-400/15 text-gold-600 dark:text-gold-400 font-extrabold text-sm flex items-center justify-center mb-4">4</span>
-            <h3 class="font-bold text-base mb-1.5">Entregas boleta interna</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Impresa o por WhatsApp. <em>No reemplaza la boleta electrónica del SII.</em></p>
-          </div>
-          <div class="relative rounded-2xl bg-gold-400/15 dark:bg-gold-400/10 border border-gold-400/50 p-5 flex flex-col">
-            <span class="w-9 h-9 rounded-xl bg-gold-400 text-night-950 font-extrabold text-sm flex items-center justify-center mb-4">5</span>
-            <h3 class="font-bold text-base mb-1.5">Y sabes cuánto ganaste</h3>
-            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">Al cerrar el día miras tu resumen, arqueo de caja y productos más vendidos.</p>
-          </div>
-        </div>
-
-        <!-- Included Features ($0 extra) -->
-        <div class="mt-14 reveal">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h3 class="text-xl sm:text-2xl font-extrabold">Todo esto viene en todos los sistemas</h3>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Costo extra: $0</span>
-          </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="monitor-smartphone" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Computador, tablet y celular</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Android e iPhone como app.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="wifi-off" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Funciona sin internet</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sigue vendiendo aunque se caiga la red.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="scan-barcode" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Lector de códigos</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Compatible con pistola USB o cámara.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="image" class="w-5 h-5 text-sky-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Fotos de productos</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Identifica artículos visualmente al cobrar.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="wallet" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Caja con arqueo</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Apertura, movimientos y cierre diario.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="users" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Usuarios y permisos</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Roles de administrador y vendedor.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="printer" class="w-5 h-5 text-sky-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Impresión y WhatsApp</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tickets, cotizaciones y envíos en PDF.</p></div>
-            </div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 flex items-start gap-3">
-              <i data-lucide="database-backup" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
-              <div><div class="font-bold text-sm">Respaldos y seguridad</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tus datos guardados bajo tu control.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANES Y PRECIOS -->
-    <section id="planes" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Planes transparentes</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Paga una vez o mes a mes. Tú eliges.</h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-300">Todos incluyen instalación, capacitación, manual PDF, videos tutoriales y asesoría por WhatsApp. <em>(La carga de productos se cotiza aparte).</em></p>
-        </div>
-
-        <!-- 3 Pricing Cards -->
-        <div class="grid md:grid-cols-3 gap-6 items-stretch reveal">
-          <!-- Plan 1 -->
-          <div class="rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 p-7 flex flex-col justify-between hover:border-gold-400/50 transition">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-gold-500">
-                  <i data-lucide="smartphone" class="w-6 h-6"></i>
-                </span>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Pago único</span>
-              </div>
-              <h3 class="text-xl font-extrabold">En tu celular</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Android o iPhone, mismo precio. Ideal para empezar rápido con la cámara de tu teléfono.</p>
-
-              <div class="mt-6 flex items-baseline gap-2.5">
-                <span class="plan-price text-4xl font-extrabold tracking-tight">$35.000</span>
-                
-              </div>
-              <p class="plan-note text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Pago único · el sistema queda tuyo</p>
-
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Sistema de ventas en tu celular</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Escaneo con cámara integrada</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Manual PDF y videos tutoriales</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Instalación y asesoría por WhatsApp</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20En%20tu%20celular." target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3 rounded-xl border border-slate-300 dark:border-white/20 hover:border-gold-400 font-bold text-sm text-center transition">
-              Elegir plan celular
-            </a>
-          </div>
-
-          <!-- Plan 2 (Recommended) -->
-          <div class="relative rounded-3xl bg-night-900 dark:bg-gradient-to-b dark:from-night-800 dark:to-night-900 text-white border-2 border-gold-400 p-7 flex flex-col justify-between shadow-2xl shadow-gold-400/10 md:-translate-y-2">
-            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-400 text-night-950 text-xs font-extrabold uppercase tracking-wider shadow">Recomendado</span>
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-2xl bg-gold-400/15 flex items-center justify-center text-gold-400">
-                  <i data-lucide="laptop" class="w-6 h-6"></i>
-                </span>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-300">Pago único</span>
-              </div>
-              <h3 class="text-xl font-extrabold">En tu computador</h3>
-              <p class="text-sm text-slate-300 mt-1">Sistema completo en PC + acceso móvil incluido.</p>
-
-              <div class="mt-6 flex items-baseline gap-2.5">
-                <span class="plan-price text-4xl font-extrabold tracking-tight text-gold-400">$60.000</span>
-                
-              </div>
-              <p class="plan-note text-xs text-emerald-400 font-semibold mt-1">Pago único · el sistema queda tuyo</p>
-
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Sistema instalado en tu computador</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> <strong>+ 1 usuario en el celular</strong></li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Compatible con pistola USB e impresora</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Capacitación, manual PDF y videos</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Asesoría directa por WhatsApp</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20En%20tu%20computador%20(Recomendado)." target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 font-extrabold text-sm text-center shadow-lg transition">
-              Quiero este plan
-            </a>
-          </div>
-
-          <!-- Plan 3 -->
-          <div class="rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 p-7 flex flex-col justify-between hover:border-gold-400/50 transition">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-gold-500">
-                  <i data-lucide="users" class="w-6 h-6"></i>
-                </span>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Pago único</span>
-              </div>
-              <h3 class="text-xl font-extrabold">Computador con 2 usuarios</h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Para negocios con equipo de ventas y control de roles.</p>
-
-              <div class="mt-6 flex items-baseline gap-2.5">
-                <span class="plan-price text-4xl font-extrabold tracking-tight">$100.000</span>
-                
-              </div>
-              <p class="plan-note text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Pago único · el sistema queda tuyo</p>
-
-              <ul class="mt-6 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Sistema instalado en computador</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> <strong>2 usuarios:</strong> administrador y vendedor</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Permisos separados y control de caja</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Capacitación, manual PDF y videos</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Computador%20con%202%20usuarios." target="_blank" rel="noopener noreferrer" class="mt-7 w-full py-3 rounded-xl border border-slate-300 dark:border-white/20 hover:border-gold-400 font-bold text-sm text-center transition">
-              Elegir plan 2 usuarios
-            </a>
-          </div>
-        </div>
-
-        <!-- Plan mensual -->
-        <div class="mt-8 rounded-3xl border border-gold-400/50 bg-white dark:bg-night-900 p-6 sm:p-8 grid md:grid-cols-2 xl:grid-cols-12 gap-6 items-center reveal">
-          <div class="xl:col-span-5">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-700 dark:text-gold-400"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Plan mensual</span>
-            <h3 class="mt-3 text-2xl font-extrabold text-[#0d1526] dark:text-white">¿Prefieres partir con poco?</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Pagas una entrada baja y una cuota al mes que incluye la nube, el soporte y las mejoras. Sin permanencia mínima.</p>
-            <div class="mt-4 flex items-end gap-3 flex-wrap">
-              <div><div class="text-xs text-slate-500">Entrada</div><div class="text-3xl font-extrabold text-[#0d1526] dark:text-white">$20.000</div></div>
-              <div class="text-2xl font-bold text-slate-400 pb-1">+</div>
-              <div><div class="text-xs text-slate-500">Cada mes</div><div class="text-3xl font-extrabold gold-gradient-text">$9.990</div></div>
-            </div>
-          </div>
-          <ul class="xl:col-span-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Sistema instalado y capacitación</li>
-            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Nube incluida: respaldo y varios equipos</li>
-            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Soporte por WhatsApp y actualizaciones</li>
-            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Si dejas de pagar, el sistema sigue funcionando en tu equipo (sin nube ni soporte) y tus datos son tuyos</li>
-          </ul>
-          <div class="md:col-span-2 xl:col-span-3 flex flex-col gap-2 md:max-w-sm md:mx-auto xl:max-w-none w-full">
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Mensual%20del%20sistema%20de%20ventas." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 font-bold text-sm transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Quiero el plan mensual</a>
-            <p class="text-[11px] text-center text-slate-500">Si después quieres pasar a pago único, te descontamos lo ya pagado en entrada.</p>
-          </div>
-        </div>
-
-        <!-- Optional Support + Payments + Coverage -->
-        <div class="mt-8 grid lg:grid-cols-2 gap-4 reveal">
-          <div class="rounded-2xl bg-slate-100 dark:bg-night-900 border border-slate-200 dark:border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3">
-              <span class="w-10 h-10 rounded-xl bg-gold-400/15 text-gold-600 dark:text-gold-400 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-plus" class="w-5 h-5"></i>
-              </span>
-              <div>
-                <div class="font-bold text-sm">Soporte y respaldo de datos <span class="text-xs font-normal text-slate-500">(Opcional, para pago único)</span></div>
-                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Si elegiste pago único, puedes sumar nube, soporte y actualizaciones cuando quieras, sin costo de entrada.</p>
-              </div>
-            </div>
-            <div class="text-left sm:text-right shrink-0">
-              <div class="text-xl font-extrabold text-gold-600 dark:text-gold-400">$5.000</div>
-              <div class="text-[11px] text-slate-500">/ mes</div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-100 dark:bg-night-900 border border-slate-200 dark:border-white/10 p-5 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-bold text-slate-700 dark:text-slate-200">Medios de pago:</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">Mercado Pago (cuotas)</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">Débito</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">Transferencia</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">Efectivo</span>
-            </div>
-            <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0"></i>
-              <span><strong>Funcionando en un día:</strong> presencial en Iquique, Alto Hospicio, Pozo Almonte y Arica, y a distancia en todo Chile.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INVENTARIO Y CARGA DE PRODUCTOS -->
-    <section id="inventario" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-night-900/60 border-y border-slate-200/80 dark:border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-6 space-y-6 reveal">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Servicio aparte · según catálogo</span>
-              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Inventario y carga de productos</h2>
-              <p class="mt-3 text-slate-600 dark:text-slate-300">Si no tienes tiempo para contar o cargar tus productos, nuestro equipo va a tu local y deja tu sistema listo para vender.</p>
-            </div>
-
-            <div class="space-y-3">
-              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">
-                <span class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-600 dark:text-gold-400 font-bold text-sm flex items-center justify-center shrink-0">1</span>
-                <div><div class="font-bold text-sm">Nos cuentas de tu negocio</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Estimamos el volumen de productos y coordinamos la fecha.</p></div>
-              </div>
-              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">
-                <span class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-600 dark:text-gold-400 font-bold text-sm flex items-center justify-center shrink-0">2</span>
-                <div><div class="font-bold text-sm">Contamos tu mercadería</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Por producto, talla y color, con doble conteo para máxima precisión.</p></div>
-              </div>
-              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">
-                <span class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-600 dark:text-gold-400 font-bold text-sm flex items-center justify-center shrink-0">3</span>
-                <div><div class="font-bold text-sm">La cargamos al sistema</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Precios, categorías, códigos de barra y stock inicial verificados.</p></div>
-              </div>
-              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">
-                <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-sm flex items-center justify-center shrink-0">4</span>
-                <div><div class="font-bold text-sm">Sales a vender</div><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Además te entregamos el inventario valorizado en Excel y PDF.</p></div>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-gold-400/15 border border-gold-400/35">
-              <span class="w-8 h-8 rounded-lg bg-white dark:bg-night-800 text-gold-600 dark:text-gold-400 flex items-center justify-center shrink-0">
-                <i data-lucide="barcode" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <div class="font-bold text-sm text-[#0d1526] dark:text-white">¿Tus productos no tienen código de barra?</div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">No hay problema: les creamos un código a cada uno en el sistema. Y por un pequeño costo adicional te imprimimos las etiquetas, listas para pegar y escanear.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 space-y-4 reveal">
-            <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl">
-              <img src="assets/img/web/inventario-escaner.webp" loading="lazy" alt="Control de inventario y escaneo de cajas con lector inalámbrico en bodega organizada" class="w-full aspect-[4/3] object-cover" />
-              <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-night-950/88 backdrop-blur-md border border-gold-400/35 p-4 text-white flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Caso destacado</span>
-                  <div class="font-extrabold text-sm sm:text-base">Tienda Glam vende con GESTIONA POS</div>
-                  <div class="text-xs text-slate-300">Tienda de zapatillas · Control por talla, color y stock en tiempo real.</div>
-                </div>
-                <span class="w-10 h-10 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="award" class="w-5 h-5"></i>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARKETING DIGITAL -->
-    <section id="marketing" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-center mb-12 reveal">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Ventas online y contenido</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Que tu negocio venda también por internet</h2>
-            <p class="text-slate-600 dark:text-slate-300 max-w-2xl">Impulsamos tu presencia en redes sociales (Facebook, Instagram, TikTok), marketplaces (Mercado Libre, Falabella.com, Lider.cl) y tu propia página web con catálogo.</p>
-            <!-- Toggle Promo vs Normal -->
-            <div class="pt-2">
-              <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 dark:bg-night-800 border border-slate-300/60 dark:border-white/10">
-                <button id="mkt-toggle-promo" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition">
-                  Siguiendo redes (Promo)
-                </button>
-                <button id="mkt-toggle-normal" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 transition">
-                  Precio normal
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-5">
-            <div class="rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl">
-              <img src="assets/img/web/marketing-contenido.webp" loading="lazy" alt="Estudio minimalista de creación de contenido con smartphone en trípode y luz suave para catálogo de productos" class="w-full aspect-[4/3] object-cover" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Marketing Plans Grid -->
-        <div class="grid md:grid-cols-3 gap-6 reveal">
-          <!-- Básico -->
-          <div class="rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xl font-extrabold">Básico</h3>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">Cupos limitados</span>
-              </div>
-              <div class="flex items-baseline gap-2">
-                <span class="mkt-price text-3xl font-extrabold" data-promo="$20.000" data-normal="$40.000">$20.000</span>
-                <span class="text-xs text-slate-400">/ mes</span>
-                <span class="mkt-strike text-xs line-through text-slate-400" data-promo="$40.000" data-normal="">$40.000</span>
-              </div>
-              <ul class="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> 12 videos/semana (15–30 s)</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Contenido FB, IG y TikTok</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Catálogo en WhatsApp</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20B%C3%A1sico%20de%20Marketing%20Digital." target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl border border-slate-300 dark:border-white/20 hover:border-gold-400 text-sm font-bold text-center transition">Solicitar cupo</a>
-          </div>
-
-          <!-- Medio -->
-          <div class="rounded-3xl bg-night-900 text-white border-2 border-gold-400 p-6 flex flex-col justify-between shadow-xl relative">
-            <span class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-gold-400 text-night-950 text-[11px] font-extrabold uppercase">Recomendado</span>
-            <div>
-              <h3 class="text-xl font-extrabold mb-3">Medio</h3>
-              <div class="flex items-baseline gap-2">
-                <span class="mkt-price text-3xl font-extrabold text-gold-400" data-promo="$70.000" data-normal="$130.000">$70.000</span>
-                <span class="text-xs text-slate-300">/ mes</span>
-                <span class="mkt-strike text-xs line-through text-slate-400" data-promo="$130.000" data-normal="">$130.000</span>
-              </div>
-              <ul class="mt-5 space-y-2 text-sm text-slate-200">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Todo lo del plan Básico</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Mercado Libre (hasta 100 productos)</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> Web con catálogo (150 prod.) y dominio .cl</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i> 1 promoción e informe mensual</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Medio%20de%20Marketing%20Digital." target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 text-sm font-extrabold text-center transition">Cotizar plan Medio</a>
-          </div>
-
-          <!-- Completo -->
-          <div class="rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between">
-            <div>
-              <h3 class="text-xl font-extrabold mb-3">Completo</h3>
-              <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-extrabold">$120.000</span>
-                <span class="text-xs text-slate-400">/ mes</span>
-              </div>
-              <ul class="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Todo lo del plan Medio</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Todo el catálogo con foto en Mercado Libre</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Web completa con filtros avanzados</li>
-                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Anuncios pagados + reunión mensual</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Completo%20de%20Marketing%20Digital." target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl border border-slate-300 dark:border-white/20 hover:border-gold-400 text-sm font-bold text-center transition">Cotizar plan Completo</a>
-          </div>
-        </div>
-
-        <!-- Standalone services -->
-        <div class="mt-5 grid sm:grid-cols-2 gap-4 reveal">
-          <div class="rounded-2xl bg-slate-100 dark:bg-night-900 border border-slate-200 dark:border-white/10 p-5 flex items-center justify-between gap-4">
-            <div>
-              <div class="font-bold text-sm">Gestión de Mercado Libre <span class="text-xs font-normal text-slate-500">(suelto)</span></div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">5 publicaciones nuevas y revisión de precios al mes.</p>
-            </div>
-            <div class="text-right shrink-0"><span class="font-extrabold text-lg">$35.000</span><span class="text-[11px] text-slate-500 block">/ mes</span></div>
-          </div>
-          <div class="rounded-2xl bg-slate-100 dark:bg-night-900 border border-slate-200 dark:border-white/10 p-5 flex items-center justify-between gap-4">
-            <div>
-              <div class="font-bold text-sm">Marketing en redes sociales <span class="text-xs font-normal text-slate-500">(suelto)</span></div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">4 publicaciones y 2 videos al mes.</p>
-            </div>
-            <div class="text-right shrink-0"><span class="font-extrabold text-lg">$49.990</span><span class="text-[11px] text-slate-500 block">/ mes</span></div>
-          </div>
-        </div>
-        <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">Condiciones: Precios en CLP. Puesta en marcha aparte según catálogo. Permanencia mínima recomendada de 3 meses; no incluye presupuesto de anuncios ni comisiones de plataformas.</p>
-      </div>
-    </section>
-
-    <!-- A LA MEDIDA + NOSOTROS -->
-    <section id="medida" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-night-900/60 border-y border-slate-200/80 dark:border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Desarrollo empresarial</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">¿Tu empresa necesita algo propio?</h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-300">Creamos soluciones digitales a la medida de tus procesos, reportes y crecimiento.</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="code-2" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Desarrollo de sistemas</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Software interno adaptado al flujo real de tu operación o bodega.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="layout" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Diseño web</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Sitios rápidos, claros y optimizados para recibir consultas desde el celular.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="app-window" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Aplicaciones web</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Portales de pedidos, agendas, seguimiento de órdenes y catálogos interactivos.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="line-chart" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Análisis de datos (dashboards)</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Indicadores de ventas, rotación de inventario y márgenes en un vistazo.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="workflow" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Automatización</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Ahorra horas en planillas, avisos a clientes y tareas repetitivas.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 hover:border-gold-400/50 transition">
-            <i data-lucide="wrench" class="w-6 h-6 text-gold-500 mb-3"></i>
-            <h3 class="font-bold text-base mb-1.5">Soporte y mantenimiento</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Acompañamiento técnico continuo para que nunca detengas tu operación.</p>
-          </div>
-        </div>
-
-        <!-- Nosotros Banner -->
-        <div id="freenorte" class="mt-14 rounded-3xl bg-night-900 text-white border border-gold-400/30 p-8 sm:p-10 reveal relative overflow-hidden">
-          <div class="relative z-10 max-w-3xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Freenorte · Soluciones Digitales</span>
-            <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold">Sistemas, inventario y marketing para negocios del norte</h3>
-            <p class="mt-3 text-slate-300 leading-relaxed">Somos de Alto Hospicio. Te instalamos el sistema de ventas en tu local, te dejamos el inventario cargado y te ayudamos a vender por internet. Atención presencial en Alto Hospicio, Iquique, Arica y Pozo Almonte, y soporte remoto para todo Chile.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PREGUNTAS FRECUENTES -->
-    <section id="preguntas" class="py-16 sm:py-24">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12 reveal">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Resolvemos tus dudas</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Preguntas frecuentes</h2>
-        </div>
-        <div id="faq-list" class="space-y-3 reveal"></div>
-      </div>
-    </section>
-
-    <!-- CONTACTO / COTIZADOR WHATSAPP -->
-    <section id="contacto" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-night-900/60 border-t border-slate-200/80 dark:border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 space-y-5 reveal">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Contacto directo</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">¿Qué negocio tienes?</h2>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Cuéntanos qué necesitas y te armamos una propuesta clara por WhatsApp en pocos minutos.</p>
-
-            <div class="space-y-3 pt-2">
-              <a href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-emerald-500/60 transition">
-                <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
-                <div><div class="text-xs text-slate-500">WhatsApp</div><div class="font-bold text-sm">+56 9 4942 4720</div></div>
-              </a>
-              <button id="copy-email-btn" type="button" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-gold-400/60 transition">
-                <span class="w-10 h-10 rounded-xl bg-gold-400/15 text-gold-600 dark:text-gold-400 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5"></i></span>
-                <div class="flex-1 min-w-0"><div class="text-xs text-slate-500">Correo electrónico (clic para copiar)</div><div class="font-bold text-sm truncate">contacto.freenorte@gmail.com</div></div>
-                <i data-lucide="copy" class="w-4 h-4 text-slate-400 shrink-0"></i>
-              </button>
-              <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                <a href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener noreferrer" class="social-chip px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-pink-500/60 text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                    <defs><linearGradient id="igGradC" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="30%" stop-color="#fa7e1e"/><stop offset="60%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs>
-                    <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradC)"/>
-                    <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/>
-                    <circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/>
-                  </svg>
-                  @contacto.freenorte
-                </a>
-                <a href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener noreferrer" class="social-chip px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-cyan-400/60 text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#0d1526" class="dark:fill-white"/>
-                  </svg>
-                  @freenorte.chile
-                </a>
-                <a href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener noreferrer" class="social-chip px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-blue-500/60 text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" fill="#1877F2"/>
-                    <path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/>
-                  </svg>
-                  Facebook
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 reveal">
-            <form id="quote-form" class="rounded-3xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-xl space-y-5">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="q-biz" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tu tipo de negocio</label>
-                  <input id="q-biz" type="text" placeholder="Ej: Minimarket, tienda de zapatillas…" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-night-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60" />
-                </div>
-                <div>
-                  <label for="q-need" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">¿Qué necesitas?</label>
-                  <select id="q-need" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-night-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60">
-                    <option value="Sistema de ventas en celular ($35.000)">Sistema en celular, Android o iPhone ($35.000)</option>
-                    <option value="Sistema de ventas en computador ($60.000)" selected>Sistema en computador ($60.000)</option>
-                    <option value="Sistema con 2 usuarios ($100.000)">Sistema con 2 usuarios ($100.000)</option>
-                    <option value="Plan mensual ($20.000 + $9.990/mes)">Plan mensual ($20.000 + $9.990/mes)</option>
-                    <option value="Inventario y carga de productos">Inventario y carga de productos</option>
-                    <option value="Marketing digital / Mercado Libre">Marketing digital / Mercado Libre</option>
-                    <option value="Desarrollo a la medida">Desarrollo a la medida</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label for="q-msg" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Mensaje opcional</label>
-                <textarea id="q-msg" rows="3" placeholder="Cuéntanos tu ciudad, cantidad aproximada de productos o alguna duda…" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-night-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/60 resize-none"></textarea>
-              </div>
-              <div class="rounded-xl bg-slate-100 dark:bg-night-950 border border-slate-200 dark:border-white/10 p-3.5">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Vista previa del mensaje</div>
-                <p id="q-preview" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-              </div>
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/20 inline-flex items-center justify-center gap-2 transition">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                Enviar por WhatsApp
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-night-950 text-slate-300 border-t border-white/10 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-night-800 border border-gold-400/40 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="#e3b85b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#e3b85b"/></svg>
-            </span>
-            <span class="font-extrabold tracking-tight text-white">FREE<span class="text-gold-400">NORTE</span></span>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">Sistemas de venta, inventario y marketing digital para negocios del norte de Chile.</p>
-          <div class="flex items-center gap-2 pt-1">
-            <a href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-chip w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-pink-500/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><defs><linearGradient id="igGradF" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="35%" stop-color="#fa7e1e"/><stop offset="65%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradF)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-chip w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-cyan-400/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#fff"/></svg>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-chip w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/></svg>
-            </a>
-            <a href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-chip w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-500/60 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="M16.5 13.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.1 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z" fill="#fff"/></svg>
-            </a>
-          </div>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Sistemas</h4>
-          <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="#planes" class="hover:text-gold-400 transition">Planes y precios</a></li>
-            <li><a href="#rubros" class="hover:text-gold-400 transition">Rubros (19 sistemas)</a></li>
-            <li><a href="#como" class="hover:text-gold-400 transition">Cómo funciona</a></li>
-            <li><a href="#preguntas" class="hover:text-gold-400 transition">Preguntas frecuentes</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Servicios</h4>
-          <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="#inventario" class="hover:text-gold-400 transition">Inventario</a></li>
-            <li><a href="#marketing" class="hover:text-gold-400 transition">Marketing digital</a></li>
-            <li><a href="#medida" class="hover:text-gold-400 transition">A la medida</a></li>
-            <li><a href="#freenorte" class="hover:text-gold-400 transition">Nosotros</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Contacto</h4>
-          <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">+56 9 4942 4720</a></li>
-            <li><span>contacto.freenorte@gmail.com</span></li>
-            <li><span>Alto Hospicio · Iquique · Pozo Almonte · Arica</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <span>© 2026 Freenorte. Hecho en Iquique, Chile.</span>
-        <span>Atención presencial en Tarapacá y Arica · Soporte remoto en todo Chile</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20sistemas." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl flex items-center justify-center wa-pulse transition-transform hover:scale-105" aria-label="Escribir por WhatsApp">
-    <i data-lucide="message-circle" class="w-7 h-7"></i>
-  </a>
-
-  <!-- System Detail Modal -->
-  <div id="system-modal" class="hidden fixed inset-0 z-[70] bg-night-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/15 p-6 sm:p-7 shadow-2xl relative">
-      <button id="modal-close" type="button" class="absolute top-4 right-4 z-20 p-2 rounded-xl bg-white/90 dark:bg-night-800/90 shadow hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500" aria-label="Cerrar">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div id="modal-preview-wrap" class="relative mb-7 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
-        <div id="modal-preview-banner"></div>
-      </div>
-      <div class="flex items-center gap-3 mb-4">
-        <span id="modal-icon-wrap" class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-600 dark:text-gold-400 flex items-center justify-center"></span>
-        <div>
-          <span id="modal-cat" class="text-[11px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400"></span>
-          <h3 id="modal-title" class="text-2xl font-extrabold leading-tight"></h3>
-        </div>
-      </div>
-      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4"></p>
-      <div id="modal-features" class="flex flex-wrap gap-2 mb-5"></div>
-      <div id="modal-price-box" class="hidden mb-5 p-3.5 rounded-2xl bg-gold-50 dark:bg-gold-400/10 border border-gold-400/40 flex items-center justify-between">
-        <div>
-          <div class="text-[11px] font-semibold text-gold-700 dark:text-gold-300">Disponible en Mercado Libre</div>
-          <div class="text-xs text-slate-600 dark:text-slate-300">Instalador, app móvil y guía de autoinstalación</div>
-        </div>
-        <div id="modal-price" class="text-2xl font-extrabold text-gold-700 dark:text-gold-400"></div>
-      </div>
-      <div class="flex flex-wrap gap-2.5">
-        <a id="modal-ml-link" href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" class="hidden flex-1 py-3 px-4 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 text-sm font-extrabold text-center transition">Ver en Mercado Libre</a>
-        <a id="modal-wa-link" href="https://wa.me/56949424720" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold text-center transition">Cotizar por WhatsApp</a>
-      </div>
+<body>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ================= NAVEGACIÓN ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#inicio" aria-label="Freenorte, ir al inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.6" fill="#FFE6A8"/></svg>
+      <span>FREE<b>NORTE</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#rubros">Rubros</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#inventario">Inventario</a>
+      <a href="#medida">A medida</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="nav__r">
+      <a class="btn btn--cu btn--sm nav__cta" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20cotizar%20un%20sistema%20de%20ventas%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><i data-lucide="menu" class="i"></i></button>
     </div>
   </div>
-
-  <!-- Receipt Modal (for POS Demo) -->
-  <div id="receipt-modal" class="hidden fixed inset-0 z-[75] bg-night-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="w-full max-w-sm rounded-2xl bg-white text-slate-900 p-6 shadow-2xl font-mono text-xs space-y-3">
-      <div class="text-center border-b border-dashed border-slate-300 pb-3">
-        <div class="font-extrabold text-base tracking-wider">FREENORTE DEMO</div>
-        <div class="text-[11px] text-slate-500">Comprobante interno de venta</div>
-        <div id="receipt-date" class="text-[10px] text-slate-400 mt-1"></div>
-      </div>
-      <div id="receipt-lines" class="space-y-1.5 border-b border-dashed border-slate-300 pb-3"></div>
-      <div class="flex justify-between font-extrabold text-sm">
-        <span>TOTAL</span>
-        <span id="receipt-total">$0</span>
-      </div>
-      <p class="text-[10px] text-center text-slate-500 font-sans">Documento de demostración. No reemplaza la boleta electrónica del SII.</p>
-      <button id="receipt-close" type="button" class="w-full py-2.5 rounded-xl bg-night-900 text-white font-sans font-bold text-xs hover:bg-night-800 transition">Listo, nueva venta</button>
+  <div class="drawer" id="drawer" hidden>
+    <div class="wrap">
+      <a class="lnk" href="#rubros">Rubros <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#como">Cómo funciona <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#planes">Planes y precios <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#marketing">Marketing digital <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#inventario">Inventario <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#medida">A medida <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="lnk" href="#preguntas">Preguntas frecuentes <i data-lucide="arrow-down-right" class="i"></i></a>
+      <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20cotizar%20un%20sistema%20de%20ventas%20para%20mi%20negocio." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar por WhatsApp</a>
     </div>
   </div>
+</header>
 
-  <script>
-    // === DATA VERIFIED FROM freenortechile.github.io ===
-    const SYSTEMS = [
-      { id: 'ventafacil', name: 'VentaFácil', cat: 'Comercio', icon: 'store', desc: 'Bazares, minimarkets y almacenes. Vende rápido con cámara o pistola y controla tu caja diaria.', tags: ['Cámara/USB', 'Stock automático', 'Caja diaria'], price: null, ml: null },
-      { id: 'gestionapos', name: 'GESTIONA POS', cat: 'Comercio', icon: 'shirt', desc: 'Tiendas de ropa, calzado y accesorios con control por tallas y colores y respaldo en la nube.', tags: ['Tallas y colores', 'Nube', 'Caso Tienda Glam'], price: null, ml: null },
-      { id: 'sportnorte', name: 'SportNorte', cat: 'Comercio', icon: 'footprints', desc: 'Especializado para tiendas de zapatillas y ropa deportiva con stock detallado.', tags: ['Zapatillas', 'Ropa deportiva', 'App móvil'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-4647162654' },
-      { id: 'marknorte', name: 'MarkNorte', cat: 'Comercio', icon: 'shopping-bag', desc: 'Bazares, minimarkets, librerías y ferreterías. Rápido, liviano y fácil de aprender.', tags: ['Demo en vivo', 'Offline', 'App móvil'], price: '$30.000', ml: 'https://articulo.mercadolibre.cl/MLC-2390826405' },
-      { id: 'ferrepos', name: 'FerrePOS', cat: 'Comercio', icon: 'hammer', desc: 'Para ferreterías: cotizaciones que pasan a venta, fiado a clientes con límite y abonos, precio mayorista y venta por metro, kilo o litro.', tags: ['Cotizaciones', 'Fiado', 'Metro/kilo/litro'], price: null, ml: null },
-      { id: 'botipos', name: 'BotiPOS', cat: 'Comercio', icon: 'wine', desc: 'Diseñado para botillerías con venta por pack, confirmación de mayoría de edad y retornables.', tags: ['Pack', 'Mayoría de edad', 'Retornables'], price: null, ml: null },
-      { id: 'perfumeria', name: 'POS Perfumería', cat: 'Comercio', icon: 'sparkles', desc: 'Perfumerías y tiendas de fragancias con gestión de decants y temas noche/oro o blanco/rosa.', tags: ['Decants', 'Temas visuales', 'Stock'], price: null, ml: null },
-      { id: 'joyapos', name: 'JoyaPOS', cat: 'Comercio', icon: 'gem', desc: 'Joyerías y compra de oro: precios por metal, reparaciones y control exacto de piezas.', tags: ['Oro/Plata', 'Compra de oro', 'App móvil'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-2391218477' },
-      { id: 'tecnopos', name: 'TecnoPOS', cat: 'Comercio', icon: 'smartphone', desc: 'Electrónica y repuestos de celulares con servicio técnico y seguimiento por IMEI.', tags: ['Servicio técnico', 'IMEI', 'Repuestos'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-4646338532' },
-      { id: 'verdunorte', name: 'VerduNorte', cat: 'Comercio', icon: 'leaf', desc: 'Verdulerías y fruterías con cobro rápido por kilo o monto y stock controlado en kilos.', tags: ['Por kilo', 'Por monto', 'Stock kilos'], price: null, ml: null },
-      { id: 'farmanorte', name: 'FarmaNorte', cat: 'Salud', icon: 'pill', desc: 'Farmacias y droguerías con control de lotes, vencimientos y recetas.', tags: ['Lotes', 'Vencimientos', 'Recetas'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-2391706501' },
-      { id: 'visionpos', name: 'VisiónPOS', cat: 'Salud', icon: 'glasses', desc: 'Ópticas: órdenes con receta óptica y avisos de retiro directo por WhatsApp.', tags: ['Recetas', 'Órdenes', 'Aviso WhatsApp'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-2391701833' },
-      { id: 'dentalnorte', name: 'DentalNorte', cat: 'Salud', icon: 'stethoscope', desc: 'Clínicas dentales con gestión de citas, odontograma y presupuestos.', tags: ['Citas', 'Odontograma', 'Presupuestos'], price: null, ml: null },
-      { id: 'tallerpro', name: 'TallerPro', cat: 'Servicios', icon: 'wrench', desc: 'Talleres mecánicos: órdenes de trabajo, historial y aviso automático de mantención.', tags: ['Órdenes', 'Mantención', 'PC + móvil'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-4646514268' },
-      { id: 'bellezapro', name: 'BellezaPro', cat: 'Servicios', icon: 'scissors', desc: 'Peluquerías, uñas, estética y barberías con agenda con seña e historial de clientes.', tags: ['Agenda con seña', 'Historial', 'Caja'], price: '$55.000', ml: 'https://articulo.mercadolibre.cl/MLC-2391568841' },
-      { id: 'gymnorte', name: 'GymNorte', cat: 'Servicios', icon: 'dumbbell', desc: 'Gimnasios: gestión de socios, membresías, control de acceso y casilleros.', tags: ['Socios', 'Membresías', 'Acceso'], price: null, ml: null },
-      { id: 'bodegapro', name: 'BodegaPro', cat: 'Industria', icon: 'warehouse', desc: 'Bodegas mayoristas y distribuidoras con inventario, compras y cuentas por cobrar.', tags: ['Inventario', 'Compras', 'Por cobrar'], price: null, ml: null },
-      { id: 'faenapro', name: 'FaenaPro', cat: 'Industria', icon: 'hard-hat', desc: 'Minería y contratistas: control de producción, equipos, combustible y seguridad.', tags: ['Producción', 'Equipos', 'Combustible'], price: null, ml: null },
-      { id: 'restauranpos', name: 'RestauranPOS', cat: 'Servicios', icon: 'utensils', desc: 'Restaurantes y locales de comida: comandas por mesa, cocina y caja en un solo sistema.', tags: ['Mesas', 'Comandas', 'Cocina'], price: null, ml: null }
-    ];
+<main id="inicio">
 
-    const FAQS = [
-      { q: '¿Puedo probar el sistema antes de comprarlo?', a: 'Sí. Te mostramos una demostración en vivo o en video para que veas exactamente cómo funciona en tu rubro antes de decidir.' },
-      { q: '¿Qué equipos necesito para usar Freenorte?', a: 'Funciona en cualquier computador, tablet o celular que ya tengas (Android o iPhone como app). No necesitas comprar equipos costosos.' },
-      { q: '¿Funciona sin internet?', a: 'Sí. Puedes seguir vendiendo, escaneando y controlando tu stock aunque se corte el internet en tu local.' },
-      { q: '¿Puedo usar una pistola lectora de códigos de barras?', a: 'Sí, es compatible con pistolas lectoras por USB y también puedes escanear directamente con la cámara de tu celular.' },
-      { q: '¿Sirve para varios equipos o sucursales?', a: 'Sí. Tenemos planes con múltiples usuarios (administrador y vendedor) y soluciones a medida para más equipos o sucursales.' },
-      { q: '¿Emite boleta electrónica del SII?', a: 'El sistema emite comprobantes internos de venta (impresos o por WhatsApp), los cuales no reemplazan la boleta electrónica del SII. Además te asesoramos para conectarte si lo necesitas.' },
-      { q: '¿Puedo pagar mes a mes en vez de un solo pago?', a: 'Sí. Con el plan mensual pagas $20.000 de entrada y $9.990 al mes, con nube, soporte y actualizaciones incluidas. No hay permanencia mínima: si dejas de pagar, el sistema sigue funcionando en tu equipo y tus datos siguen siendo tuyos.' },
-      { q: '¿Cómo puedo pagar? ¿Hay cuotas?', a: 'Aceptamos crédito en cuotas mediante Mercado Pago, débito, transferencia bancaria y efectivo al momento de la visita.' },
-      { q: '¿Cuánto demora la instalación?', a: 'En un día queda funcionando e instalado en tu negocio, junto con la capacitación y manual PDF.' },
-      { q: '¿Mis datos están seguros y respaldados?', a: 'Sí. Los datos quedan bajo tu control y puedes realizar respaldos periódicos (o sumar el plan opcional de soporte y respaldo de $5.000/mes).' },
-      { q: '¿Se puede personalizar según mi rubro?', a: 'Claro. Partimos de uno de nuestros 19 sistemas especializados y también desarrollamos funciones a la medida si tu operación lo requiere.' },
-      { q: '¿Las cuentas de Mercado Libre y redes sociales quedan a mi nombre?', a: 'Sí, siempre son de tu propiedad. Nosotros las gestionamos y te ayudamos a hacerlas crecer con total transparencia.' }
-    ];
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <canvas class="sky" data-sky="hero" aria-hidden="true"></canvas>
+    <div class="wrap hero__grid">
+      <div>
+        <span class="pill-loc fadein" style="--d:0">
+          <span class="st"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="#FFE6A8"/></svg></span>
+          Hecho en Iquique · Atención presencial en Tarapacá y Arica
+        </span>
 
-    // === HELPERS ===
-    const formatCLP = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+        <h1 aria-label="Sistema de ventas para tu negocio en tu celular o computador.">
+          <span class="w" style="--d:0">Sistema</span> <span class="w" style="--d:1">de</span> <span class="w" style="--d:2">ventas</span> <span class="w" style="--d:3">para</span> <span class="w" style="--d:4">tu</span> <span class="w" style="--d:5">negocio</span> <span class="w" style="--d:6">en</span> <span class="w" style="--d:7">tu</span> <span class="w glow" style="--d:8">celular</span> <span class="w glow" style="--d:9">o</span> <span class="w glow" style="--d:10">computador.</span>
+        </h1>
 
-    function showToast(msg, tone = 'gold') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const colors = {
-        gold: 'bg-night-900 text-white border-gold-400/60',
-        green: 'bg-emerald-600 text-white border-emerald-400/60'
-      };
-      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transform transition-all duration-300 translate-x-6 opacity-0 ${colors[tone] || colors.gold}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      requestAnimationFrame(() => el.classList.remove('translate-x-6', 'opacity-0'));
-      setTimeout(() => {
-        el.classList.add('translate-x-6', 'opacity-0');
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
-    }
+        <p class="hero__lede fadein" style="--d:2">Vende con lector o con la cámara, controla tu stock y mira cuánto vendiste en el día. Lo instalamos en tu local y te enseñamos a usarlo.</p>
 
-    // === THEME TOGGLE ===
-    const htmlEl = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
+        <div class="hero__ctas fadein" style="--d:3">
+          <a class="btn btn--cu" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20cotizar%20un%20sistema%20de%20ventas%20para%20mi%20negocio." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar por WhatsApp</a>
+          <a class="btn btn--ghost-dk" href="#demo" id="try-demo"><i data-lucide="mouse-pointer-click" class="i"></i> Probar demo</a>
+        </div>
 
-    function applyTheme(mode) {
-      if (mode === 'dark') {
-        htmlEl.classList.add('dark');
-        themeLabel.textContent = 'Tema claro';
-        themeToggle.querySelector('i')?.setAttribute('data-lucide', 'sun');
-      } else {
-        htmlEl.classList.remove('dark');
-        themeLabel.textContent = 'Tema oscuro';
-        themeToggle.querySelector('i')?.setAttribute('data-lucide', 'moon');
-      }
-      if (window.lucide) lucide.createIcons();
-      updateChartTheme();
-    }
+        <ul class="hero__facts fadein" style="--d:4">
+          <li><i data-lucide="scan-barcode"></i> Vende rápido con lector o cámara</li>
+          <li><i data-lucide="package-check"></i> Tu stock se descuenta solo</li>
+          <li><i data-lucide="wifi-off"></i> Funciona sin internet</li>
+          <li><i data-lucide="smartphone"></i> Celular desde $35.000, pago único o mensual</li>
+        </ul>
 
-    themeToggle.addEventListener('click', () => {
-      const next = htmlEl.classList.contains('dark') ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem('fn_theme', next); } catch (e) {}
-    });
+        <div class="hero__soc fadein" style="--d:5">
+          <span>Síguenos</span>
+          <a class="soc" href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igA" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="30%" stop-color="#fa7e1e"/><stop offset="60%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igA)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+          <a class="soc" href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#fff"/></svg></a>
+          <a class="soc" href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/></svg></a>
+        </div>
+      </div>
 
-    try {
-      const saved = localStorage.getItem('fn_theme');
-      if (saved === 'light' || saved === 'dark') applyTheme(saved);
-    } catch (e) {}
-
-    // === MOBILE MENU ===
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileBtn.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('hidden');
-      mobileBtn.setAttribute('aria-expanded', String(!open));
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach((a) => {
-      a.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // === INTERACTIVE POS SIMULATOR ===
-    let posProducts = [
-      { id: 'p1', name: 'Café Molido 250g', price: 4500, stock: 12, code: '7801001' },
-      { id: 'p2', name: 'Bebida 1.5L', price: 2200, stock: 24, code: '7801002' },
-      { id: 'p3', name: 'Zapatilla Urbana', price: 34990, stock: 5, code: '7801003' },
-      { id: 'p4', name: 'Audífono BT', price: 12990, stock: 8, code: '7801004' },
-      { id: 'p5', name: 'Perfume 50ml', price: 19500, stock: 6, code: '7801005' },
-      { id: 'p6', name: 'Pack Galletas', price: 1800, stock: 19, code: '7801006' }
-    ];
-    let posCart = {};
-    let posDashTotal = 84500;
-    let posDashTickets = 14;
-    let salesHistory = [12000, 18500, 9500, 21000, 23500];
-    let salesLabels = ['10h', '11h', '12h', '13h', 'Ahora'];
-    let posChart = null;
-
-    function renderPosProducts() {
-      const grid = document.getElementById('pos-product-grid');
-      grid.innerHTML = posProducts.map(p => `
-        <button type="button" data-add-prod="${p.id}" ${p.stock <= 0 ? 'disabled' : ''} class="text-left p-2 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10 hover:border-gold-400 disabled:opacity-40 transition">
-          <div class="text-[11px] font-bold truncate">${p.name}</div>
-          <div class="flex items-center justify-between mt-1">
-            <span class="text-xs font-extrabold text-gold-600 dark:text-gold-400">${formatCLP(p.price)}</span>
-            <span class="text-[10px] text-slate-400">x${p.stock}</span>
+      <!-- Terminal de venta que imprime de verdad -->
+      <div class="term fadein" style="--d:3" id="demo">
+        <div class="term__dev">
+          <div class="scr">
+            <div class="scr__top">
+              <span class="scr__app"><span class="ic"><i data-lucide="store"></i></span> VentaFácil · Demo en vivo</span>
+              <span class="off">sin internet ok</span>
+            </div>
+            <div class="tabs3" role="tablist" aria-label="Pantallas de la demo">
+              <span class="pillx" id="pillx"></span>
+              <button type="button" role="tab" class="on" aria-selected="true" data-tab="vender">Vender</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="stock">Inventario</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="resumen">Resumen</button>
+            </div>
+            <div class="pane" id="pane-vender">
+              <div class="row"><span>Toca un producto o escanea</span><button type="button" class="scanb" id="scan"><i data-lucide="scan-line" class="i-s"></i> Escanear</button></div>
+              <div class="scanbox" id="scanbox" hidden><div class="laser"></div><span>LEYENDO CÓDIGO…</span></div>
+              <div class="prods" id="prods"></div>
+              <div class="cart">
+                <div class="cart__h"><span>Carrito (<span id="ccount">0</span>)</span><button type="button" id="cclear">Vaciar</button></div>
+                <div class="cart__l" id="clist">Agrega un producto para probar.</div>
+                <div class="cart__f">
+                  <div><small>TOTAL</small><span class="tot" id="ctot">$0</span></div>
+                  <button type="button" class="pay" id="pay" disabled><i data-lucide="printer" class="i-s"></i> Cobrar</button>
+                </div>
+              </div>
+            </div>
+            <div class="pane" id="pane-stock" hidden>
+              <div class="row"><b style="font:700 14px/1 var(--f-body);color:var(--ink)">Stock en vivo</b><button type="button" class="link" id="restock">+ Reponer stock</button></div>
+              <div class="inv" id="invlist"></div>
+            </div>
+            <div class="pane" id="pane-resumen" hidden>
+              <div class="kp">
+                <div><small>Ventas hoy</small><strong id="dsales" style="color:var(--ok)">$84.500</strong></div>
+                <div><small>Comprobantes</small><strong id="dtick">14</strong></div>
+              </div>
+              <div class="chart"><small>Ventas del día (demo)</small><div class="c"><canvas id="schart" aria-label="Gráfico de ventas del día"></canvas></div></div>
+            </div>
           </div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('[data-add-prod]').forEach(btn => {
-        btn.addEventListener('click', () => addToCart(btn.dataset.addProd));
-      });
-    }
+        </div>
+        <div class="slot" aria-hidden="true"></div>
+        <div class="paper" id="paper" hidden>
+          <div class="ticket" id="ticket" role="status" aria-live="polite">
+            <div class="th"><b>FREENORTE DEMO</b><small>Comprobante interno de venta</small><small id="tdate"></small></div>
+            <div class="tl" id="tlines"></div>
+            <div class="tt"><span>TOTAL</span><span id="ttot">$0</span></div>
+            <svg class="bc" id="tbc" viewBox="0 0 95 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <p class="tn">Documento de demostración. No reemplaza la boleta electrónica del SII.</p>
+            <button type="button" class="ticket__x" id="tclose">Listo, nueva venta</button>
+          </div>
+        </div>
+        <p class="term__hint">Cobra una venta: <b>se imprime la boleta</b>, baja el stock y sube el resumen.</p>
+      </div>
+    </div>
 
-    function addToCart(id) {
-      const prod = posProducts.find(p => p.id === id);
-      if (!prod) return;
-      const inCart = posCart[id] || 0;
-      if (inCart >= prod.stock) {
-        showToast(`Sin más stock de ${prod.name}`, 'gold');
-        return;
-      }
-      posCart[id] = inCart + 1;
-      renderCart();
-    }
+    <!-- Pampa y Cerro Dragón -->
+    <div class="dunes" aria-hidden="true">
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+        <path d="M0 120 C 180 60, 300 40, 470 70 S 760 130, 900 80 S 1180 20, 1440 70 L1440 180 L0 180Z" fill="#141C3A"/>
+        <path d="M0 140 C 220 100, 420 110, 620 128 S 980 150, 1160 118 S 1360 100, 1440 112 L1440 180 L0 180Z" fill="#2B2A45"/>
+        <path d="M0 160 C 260 138, 520 150, 760 156 S 1180 142, 1440 150 L1440 180 L0 180Z" fill="#F3ECE0"/>
+      </svg>
+    </div>
+  </section>
 
-    function renderCart() {
-      const entries = Object.entries(posCart).filter(([, qty]) => qty > 0);
-      const count = entries.reduce((acc, [, q]) => acc + q, 0);
-      const total = entries.reduce((acc, [id, q]) => {
-        const p = posProducts.find(x => x.id === id);
-        return acc + (p ? p.price * q : 0);
-      }, 0);
-      document.getElementById('pos-cart-count').textContent = count;
-      document.getElementById('pos-cart-total').textContent = formatCLP(total);
-      const checkoutBtn = document.getElementById('pos-checkout-btn');
-      checkoutBtn.disabled = count === 0;
+  <!-- ================= CIFRAS + FOTO ================= -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stats__g">
+        <div class="stat rv"><strong data-count="19">19</strong><span>Sistemas por rubro</span></div>
+        <div class="stat rv" style="--d:1"><strong>1 día</strong><span>Instalación y puesta en marcha</span></div>
+        <div class="stat rv" style="--d:2"><strong>$0</strong><span>Mensualidad obligatoria</span></div>
+        <div class="stat rv" style="--d:3"><strong>4 ciudades</strong><span>En terreno + todo Chile online</span></div>
+      </div>
+      <figure class="shot rv" style="margin-left:0;margin-right:0">
+        <img src="assets/img/web/hero-local.webp" alt="Mostrador con sistema de ventas Freenorte: laptop, celular, lector de código de barras e impresora térmica" loading="lazy">
+        <figcaption><span><i data-lucide="laptop"></i> Computador</span><span><i data-lucide="smartphone"></i> Celular</span><span><i data-lucide="scan-barcode"></i> Lector</span><span><i data-lucide="printer"></i> Impresora térmica</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-      const listEl = document.getElementById('pos-cart-items');
-      if (entries.length === 0) {
-        listEl.innerHTML = 'Agrega un producto para probar.';
-        return;
-      }
-      listEl.innerHTML = entries.map(([id, q]) => {
-        const p = posProducts.find(x => x.id === id);
-        return `<div class="flex items-center justify-between gap-2">
-          <span class="truncate">${q}× ${p.name}</span>
-          <span class="font-bold text-[#0d1526] dark:text-white shrink-0">${formatCLP(p.price * q)}</span>
-        </div>`;
-      }).join('');
-    }
+  <div class="led" aria-label="Rubros que atendemos"><div class="led__t" id="led"></div></div>
 
-    function renderInventory() {
-      const list = document.getElementById('pos-inventory-list');
-      list.innerHTML = posProducts.map(p => {
-        const low = p.stock <= 5;
-        return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-night-800 border border-slate-200 dark:border-white/10">
+  <!-- ================= RUBROS ================= -->
+  <section class="sec" id="rubros">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="currentColor"/></svg> 19 sistemas · uno para cada rubro</span>
+        <h2 class="h2">Un sistema pensado para tu negocio</h2>
+        <p class="lede">Hechos a la medida de cada rubro, para PC y celular. Elige el tuyo y mira cómo funciona.</p>
+      </div>
+
+      <div class="cat">
+        <div class="rv" style="--d:1">
+          <div class="filters">
+            <div class="seg" id="segcat" role="group" aria-label="Categoría">
+              <button type="button" class="on" data-cat="Todos">Todos <small data-n="Todos"></small></button>
+              <button type="button" data-cat="Comercio">Comercio <small data-n="Comercio"></small></button>
+              <button type="button" data-cat="Salud">Salud <small data-n="Salud"></small></button>
+              <button type="button" data-cat="Servicios">Servicios <small data-n="Servicios"></small></button>
+              <button type="button" data-cat="Industria">Industria <small data-n="Industria"></small></button>
+            </div>
+            <div class="seg seg--plat" id="segplat" role="group" aria-label="Dónde funciona">
+              <button type="button" class="on" data-plat="todos"><i data-lucide="layout-grid" class="i-s"></i> Todos</button>
+              <button type="button" data-plat="pc"><i data-lucide="monitor" class="i-s"></i> PC · desde $60.000</button>
+              <button type="button" data-plat="movil"><i data-lucide="smartphone" class="i-s"></i> Celular · $35.000</button>
+            </div>
+            <label class="find"><span class="sr">Buscar rubro o sistema</span><i data-lucide="search"></i><input id="q" type="search" placeholder="Buscar: farmacia, zapatillas, taller…" autocomplete="off"></label>
+          </div>
+          <div class="list" id="list"></div>
+          <p class="cnt" id="cnt"></p>
+        </div>
+        <aside class="detail" aria-live="polite"><div class="card-d" id="detail"></div></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CÓMO FUNCIONA + TODO INCLUIDO ================= -->
+  <section class="sec how" id="como">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Paso a paso con VentaFácil</span>
+        <h2 class="h2">Del cuaderno a saber cuánto ganaste</h2>
+        <p class="lede">Pasa de anotar a mano a controlar cada venta, cada producto y tu cierre diario desde el primer día.</p>
+      </div>
+
+      <ol class="track" id="track">
+        <span class="track__rail" aria-hidden="true"><span class="track__fill"></span></span>
+        <li class="stp"><span class="stp__dot"></span><span class="stp__n">01</span><h3>Del cuaderno…</h3><p>Dejas atrás las libretas, los cálculos a mano y el stock perdido.</p></li>
+        <li class="stp"><span class="stp__dot"></span><span class="stp__n">02</span><h3>…al código de barras</h3><p>Usa la cámara del celular sin pistola lectora, o conecta una pistola USB.</p></li>
+        <li class="stp"><span class="stp__dot"></span><span class="stp__n">03</span><h3>Vendes en segundos</h3><p>Cobras rápido, el total se calcula solo y el stock se descuenta al instante.</p></li>
+        <li class="stp"><span class="stp__dot"></span><span class="stp__n">04</span><h3>Entregas boleta interna</h3><p>Impresa o por WhatsApp. <em>No reemplaza la boleta electrónica del SII.</em></p></li>
+        <li class="stp stp--end"><span class="stp__dot"></span><span class="stp__n">05</span><h3>Y sabes cuánto ganaste</h3><p>Al cerrar el día miras tu resumen, arqueo de caja y productos más vendidos.</p></li>
+      </ol>
+
+      <div class="bh rv">
+        <h3>Todo esto viene en todos los sistemas</h3>
+        <span class="zero"><i data-lucide="badge-check" class="i-s"></i> Costo extra: <b>$0</b></span>
+      </div>
+
+      <div class="bento">
+        <div class="bx bx--big rv">
+          <h4>Funciona sin internet</h4>
+          <p>Sigue vendiendo aunque se caiga la red. Prueba: apaga el internet y mira cómo las ventas siguen entrando.</p>
+          <div class="net bx__v">
+            <button type="button" class="sw" id="netsw" role="switch" aria-checked="true"><span class="sw__t"></span><span id="netlbl">Internet conectado</span></button>
+            <div class="net__state ok" id="netstate">Todo sincronizado</div>
+            <div class="net__log" id="netlog"></div>
+          </div>
+        </div>
+        <div class="bx bx--wide rv" style="--d:1">
+          <h4>Computador, tablet y celular</h4>
+          <p>Android e iPhone como app.</p>
+          <div class="bx__v">
+            <div class="devs" id="devs">
+              <button type="button" class="on" data-d="pc"><i data-lucide="monitor"></i> PC</button>
+              <button type="button" data-d="tab"><i data-lucide="tablet"></i> Tablet</button>
+              <button type="button" data-d="ph"><i data-lucide="smartphone"></i> Celular</button>
+            </div>
+            <div class="frame" id="frame" data-d="pc" aria-hidden="true"><i></i><span class="fr"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
+        <div class="bx rv" style="--d:2">
+          <h4>Lector de códigos</h4>
+          <p>Compatible con pistola USB o cámara.</p>
+          <div class="bx__v"><div class="bars"><svg id="bxbars" viewBox="0 0 95 30" preserveAspectRatio="none" aria-hidden="true"></svg><div class="laser"></div></div></div>
+        </div>
+        <div class="bx rv" style="--d:3">
+          <h4>Fotos de productos</h4>
+          <p>Identifica artículos visualmente al cobrar.</p>
+          <div class="bx__v thumbs" aria-hidden="true">
+            <span style="background:#C2541F"><i data-lucide="coffee"></i></span><span style="background:#1D2850"><i data-lucide="footprints"></i></span><span style="background:#1E7F55"><i data-lucide="apple"></i></span><span style="background:#9A5B00"><i data-lucide="wrench"></i></span>
+          </div>
+        </div>
+        <div class="bx rv">
+          <h4>Caja con arqueo</h4>
+          <p>Apertura, movimientos y cierre diario.</p>
+          <div class="bx__v arq"><div><span>Apertura</span><span>$20.000</span></div><div><span>Ventas efectivo</span><span>$132.300</span></div><div><span>Contado</span><span>$152.300</span></div><div class="ok"><span>Cuadra</span><span>✓ $0</span></div></div>
+        </div>
+        <div class="bx rv" style="--d:1">
+          <h4>Usuarios y permisos</h4>
+          <p>Roles de administrador y vendedor.</p>
+          <div class="bx__v users"><div><span class="av" style="background:#1D2850">A</span> Administrador <small>todo</small></div><div><span class="av" style="background:#C2541F">V</span> Vendedor <small>vender</small></div></div>
+        </div>
+        <div class="bx rv" style="--d:2">
+          <h4>Impresión y WhatsApp</h4>
+          <p>Tickets, cotizaciones y envíos en PDF.</p>
+          <div class="bx__v"><div class="bub">Hola, te envío tu comprobante de compra. ¡Gracias!<small><i data-lucide="file-text"></i> comprobante-0158.pdf</small></div></div>
+        </div>
+        <div class="bx rv" style="--d:3">
+          <h4>Respaldos y seguridad</h4>
+          <p>Tus datos guardados bajo tu control.</p>
+          <div class="bx__v ring"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25"/></svg><div><b>100%</b><small>Respaldo listo</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANES (POS + MARKETING) ================= -->
+  <section class="sec" id="planes">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Planes transparentes · precios en CLP</span>
+        <h2 class="h2">Paga una vez o mes a mes. Tú eliges.</h2>
+        <p class="lede">Todos incluyen instalación, capacitación, manual PDF, videos tutoriales y asesoría por WhatsApp. <em>(La carga de productos se cotiza aparte).</em></p>
+      </div>
+
+      <div class="ptabs rv" role="tablist" aria-label="Tipo de plan">
+        <button type="button" role="tab" class="on" aria-selected="true" data-p="pos" id="tab-pos"><i data-lucide="store" class="i-s"></i> Sistema de ventas</button>
+        <button type="button" role="tab" aria-selected="false" data-p="mkt" id="tab-mkt"><i data-lucide="megaphone" class="i-s"></i> Marketing digital</button>
+      </div>
+
+      <!-- POS -->
+      <div id="pp-pos" role="tabpanel" aria-labelledby="tab-pos">
+        <div class="tix">
+          <article class="tk rv">
+            <div class="tk__in">
+              <div class="tk__h"><span>PAGO ÚNICO</span><i data-lucide="smartphone"></i></div>
+              <h3>En tu celular</h3>
+              <p class="tk__d">Android o iPhone, mismo precio. Ideal para empezar rápido con la cámara de tu teléfono.</p>
+              <div class="tk__p"><strong>$35.000</strong></div>
+              <p class="tk__note">Pago único · el sistema queda tuyo</p>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>Sistema de ventas en tu celular</li><li><i data-lucide="check"></i>Escaneo con cámara integrada</li><li><i data-lucide="check"></i>Manual PDF y videos tutoriales</li><li><i data-lucide="check"></i>Instalación y asesoría por WhatsApp</li></ul>
+              <a class="btn btn--line btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20En%20tu%20celular." target="_blank" rel="noopener">Elegir plan celular</a>
+              <svg class="tk__bc" data-bc="7800000350001" viewBox="0 0 95 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <p class="tk__sn">FN-CEL-35000</p>
+            </div>
+          </article>
+          <article class="tk tk--rec rv" style="--d:1">
+            <div class="tk__in">
+              <div class="tk__h"><span class="rec"><i data-lucide="star"></i> Recomendado</span><i data-lucide="laptop"></i></div>
+              <h3>En tu computador</h3>
+              <p class="tk__d">Sistema completo en PC + acceso móvil incluido.</p>
+              <div class="tk__p"><strong>$60.000</strong></div>
+              <p class="tk__note">Pago único · el sistema queda tuyo</p>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>Sistema instalado en tu computador</li><li><i data-lucide="check"></i><strong>+ 1 usuario en el celular</strong></li><li><i data-lucide="check"></i>Compatible con pistola USB e impresora</li><li><i data-lucide="check"></i>Capacitación, manual PDF y videos</li><li><i data-lucide="check"></i>Asesoría directa por WhatsApp</li></ul>
+              <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20En%20tu%20computador%20(Recomendado)." target="_blank" rel="noopener">Quiero este plan <i data-lucide="arrow-right" class="i arrow"></i></a>
+              <svg class="tk__bc" data-bc="7800000600002" viewBox="0 0 95 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <p class="tk__sn">FN-PC-60000</p>
+            </div>
+          </article>
+          <article class="tk rv" style="--d:2">
+            <div class="tk__in">
+              <div class="tk__h"><span>PAGO ÚNICO</span><i data-lucide="users"></i></div>
+              <h3>Computador con 2 usuarios</h3>
+              <p class="tk__d">Para negocios con equipo de ventas y control de roles.</p>
+              <div class="tk__p"><strong>$100.000</strong></div>
+              <p class="tk__note">Pago único · el sistema queda tuyo</p>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>Sistema instalado en computador</li><li><i data-lucide="check"></i><span><strong>2 usuarios:</strong> administrador y vendedor</span></li><li><i data-lucide="check"></i>Permisos separados y control de caja</li><li><i data-lucide="check"></i>Capacitación, manual PDF y videos</li></ul>
+              <a class="btn btn--line btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Computador%20con%202%20usuarios." target="_blank" rel="noopener">Elegir plan 2 usuarios</a>
+              <svg class="tk__bc" data-bc="7800001000003" viewBox="0 0 95 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <p class="tk__sn">FN-PC2-100000</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="month rv">
           <div>
-            <div class="text-xs font-bold">${p.name}</div>
-            <div class="text-[10px] text-slate-400">Cód: ${p.code} · ${formatCLP(p.price)}</div>
+            <span class="chipk"><i data-lucide="calendar-check"></i> Plan mensual</span>
+            <h3>¿Prefieres partir con poco?</h3>
+            <p>Pagas una entrada baja y una cuota al mes que incluye la nube, el soporte y las mejoras. Sin permanencia mínima.</p>
+            <div class="month__p"><div><small>Entrada</small><strong>$20.000</strong></div><span class="plus">+</span><div><small>Cada mes</small><strong class="cu">$9.990</strong></div></div>
           </div>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${low ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">${p.stock} un.</span>
-        </div>`;
-      }).join('');
-    }
-
-    function initSalesChart() {
-      const ctx = document.getElementById('posSalesChart');
-      if (!ctx || !window.Chart) return;
-      const isDark = htmlEl.classList.contains('dark');
-      posChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: salesLabels,
-          datasets: [{
-            label: 'Ventas CLP',
-            data: salesHistory,
-            borderColor: '#e3b85b',
-            backgroundColor: 'rgba(227, 184, 91, 0.16)',
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.38,
-            pointRadius: 3,
-            pointBackgroundColor: '#e3b85b'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 } } },
-            y: { grid: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)' }, ticks: { color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 }, callback: v => '$' + (v / 1000) + 'k' } }
-          }
-        }
-      });
-    }
-
-    function updateChartTheme() {
-      if (!posChart) return;
-      const isDark = htmlEl.classList.contains('dark');
-      posChart.options.scales.x.ticks.color = isDark ? '#94a3b8' : '#64748b';
-      posChart.options.scales.y.ticks.color = isDark ? '#94a3b8' : '#64748b';
-      posChart.options.scales.y.grid.color = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
-      posChart.update();
-    }
-
-    // Tabs
-    document.querySelectorAll('.pos-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.posTab;
-        document.querySelectorAll('.pos-tab-btn').forEach(b => {
-          b.className = 'pos-tab-btn py-2 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5';
-        });
-        btn.className = 'pos-tab-btn py-2 rounded-xl text-xs font-bold transition bg-gold-400 text-night-950 shadow-sm';
-        document.querySelectorAll('.pos-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('pos-panel-' + target).classList.remove('hidden');
-        if (target === 'dashboard' && posChart) posChart.resize();
-      });
-    });
-
-    // Scan simulation
-    document.getElementById('pos-scan-btn').addEventListener('click', () => {
-      const box = document.getElementById('pos-scanner-box');
-      box.classList.remove('hidden');
-      setTimeout(() => {
-        box.classList.add('hidden');
-        const available = posProducts.filter(p => p.stock > (posCart[p.id] || 0));
-        if (available.length > 0) {
-          const picked = available[Math.floor(Math.random() * available.length)];
-          addToCart(picked.id);
-          showToast(`Escaneado: ${picked.name}`, 'green');
-        } else {
-          showToast('No hay stock disponible para escanear', 'gold');
-        }
-      }, 650);
-    });
-
-    document.getElementById('pos-clear-cart').addEventListener('click', () => {
-      posCart = {};
-      renderCart();
-    });
-
-    document.getElementById('pos-restock-btn').addEventListener('click', () => {
-      posProducts.forEach(p => { p.stock += 5; });
-      renderPosProducts();
-      renderInventory();
-      showToast('Stock repuesto (+5 unidades por producto)', 'green');
-    });
-
-    document.getElementById('pos-checkout-btn').addEventListener('click', () => {
-      const entries = Object.entries(posCart).filter(([, qty]) => qty > 0);
-      if (!entries.length) return;
-      let total = 0;
-      const receiptLines = [];
-      entries.forEach(([id, q]) => {
-        const p = posProducts.find(x => x.id === id);
-        if (p) {
-          p.stock = Math.max(0, p.stock - q);
-          const sub = p.price * q;
-          total += sub;
-          receiptLines.push(`<div class="flex justify-between"><span>${q}× ${p.name}</span><span>${formatCLP(sub)}</span></div>`);
-        }
-      });
-      posDashTotal += total;
-      posDashTickets += 1;
-      salesHistory[salesHistory.length - 1] += total;
-      document.getElementById('pos-dash-sales').textContent = formatCLP(posDashTotal);
-      document.getElementById('pos-dash-tickets').textContent = String(posDashTickets);
-      if (posChart) posChart.update();
-
-      document.getElementById('receipt-date').textContent = new Date().toLocaleString('es-CL');
-      document.getElementById('receipt-lines').innerHTML = receiptLines.join('');
-      document.getElementById('receipt-total').textContent = formatCLP(total);
-      document.getElementById('receipt-modal').classList.remove('hidden');
-
-      posCart = {};
-      renderCart();
-      renderPosProducts();
-      renderInventory();
-      showToast('¡Venta registrada y stock descontado!', 'green');
-    });
-
-    document.getElementById('receipt-close').addEventListener('click', () => {
-      document.getElementById('receipt-modal').classList.add('hidden');
-    });
-
-    // === RENDER 18 SYSTEMS ===
-    let activeCat = 'Todos';
-    let searchTerm = '';
-
-    const SYS_THEMES = {
-      ventafacil:  { accent: '#16a34a', soft: '#dcfce7', k1: 'Ventas', v1: '$142.500', k2: 'Boletas', v2: '28', k3: 'Stock', v3: '340', k4: 'Caja', v4: 'Abierta', sub: 'Bazares, minimarkets y almacenes' },
-      gestionapos: { accent: '#c99732', soft: '#fef3c7', k1: 'Prendas', v1: '420', k2: 'Tallas', v2: 'XS-XL', k3: 'Hoy', v3: '$218.900', k4: 'Nube', v4: 'OK', sub: 'Ropa, calzado y accesorios' },
-      sportnorte:  { accent: '#7c3aed', soft: '#ede9fe', k1: 'Pares', v1: '186', k2: 'Marcas', v2: '12', k3: 'Hoy', v3: '$310.000', k4: 'Stock', v4: 'OK', sub: 'Zapatillas y ropa deportiva' },
-      marknorte:   { accent: '#2563eb', soft: '#dbeafe', k1: 'Artículos', v1: '615', k2: 'Ventas', v2: '42', k3: 'Total', v3: '$96.400', k4: 'Modo', v4: 'Offline', sub: 'Bazares, librerías y ferreterías' },
-      ferrepos:    { accent: '#d97706', soft: '#fef3c7', k1: 'Créditos', v1: '14', k2: 'Mayorista', v2: 'Activo', k3: 'Hoy', v3: '$415.200', k4: 'Unid.', v4: 'm/kg/L', sub: 'Ferreterías' },
-      botipos:     { accent: '#9333ea', soft: '#f3e8ff', k1: 'Packs', v1: '36', k2: 'Retorn.', v2: '18', k3: '+18', v3: 'Verif.', k4: 'Hoy', v4: '$284.000', sub: 'Botillerías' },
-      perfumeria:  { accent: '#ca8a04', soft: '#fef9c3', k1: 'Fraganc.', v1: '92', k2: 'Decants', v2: '54', k3: 'Hoy', v3: '$175.000', k4: 'Tema', v4: 'Oro', sub: 'Perfumerías y fragancias' },
-      joyapos:     { accent: '#eab308', soft: '#fef9c3', k1: 'Oro 18k', v1: '$78.000', k2: 'Plata', v2: '$1.450', k3: 'Reparac.', v3: '6', k4: 'Apart.', v4: '4', sub: 'Joyerías y compra de oro' },
-      tecnopos:    { accent: '#0284c7', soft: '#e0f2fe', k1: 'Órdenes', v1: '19', k2: 'Listas', v2: '5', k3: 'IMEI', v3: 'Activo', k4: 'Garant.', v4: '90d', sub: 'Electrónica y servicio técnico' },
-      verdunorte:  { accent: '#16a34a', soft: '#dcfce7', k1: 'Kilos', v1: '240 kg', k2: 'Ventas', v2: '53', k3: 'Hoy', v3: '$112.800', k4: 'Caja', v4: 'OK', sub: 'Verdulerías y fruterías' },
-      farmanorte:  { accent: '#059669', soft: '#d1fae5', k1: 'Lotes', v1: '128', k2: 'Por vencer', v2: '3', k3: 'Recetas', v3: '11', k4: 'Stock', v4: 'OK', sub: 'Farmacias y droguerías' },
-      visionpos:   { accent: '#0ea5e9', soft: '#e0f2fe', k1: 'Órdenes', v1: '15', k2: 'Recetas', v2: '9', k3: 'Listos', v3: '4', k4: 'WA', v4: 'Aviso', sub: 'Ópticas' },
-      dentalnorte: { accent: '#0891b2', soft: '#cffafe', k1: 'Citas hoy', v1: '11', k2: 'Pacientes', v2: '148', k3: 'Presup.', v3: '7', k4: 'Odont.', v4: 'OK', sub: 'Clínicas dentales' },
-      tallerpro:   { accent: '#ea580c', soft: '#ffedd5', k1: 'Vehíc.', v1: '9', k2: 'Órdenes', v2: '12', k3: 'Pend.', v3: '3', k4: 'Aviso', v4: 'WA', sub: 'Talleres mecánicos' },
-      bellezapro:  { accent: '#e11d48', soft: '#ffe4e6', k1: 'Citas', v1: '14', k2: 'Señas', v2: '8', k3: 'Hoy', v3: '$164.000', k4: 'Hist.', v4: 'OK', sub: 'Peluquerías, uñas y barberías' },
-      gymnorte:    { accent: '#f97316', soft: '#ffedd5', k1: 'Socios', v1: '124', k2: 'Activos', v2: '98', k3: 'Por vencer', v3: '4', k4: 'Hoy', v4: '$119.800', sub: 'Gimnasios' },
-      bodegapro:   { accent: '#4f46e5', soft: '#e0e7ff', k1: 'SKUs', v1: '1.240', k2: 'Compras', v2: '6', k3: 'Cobrar', v3: '$890.000', k4: 'Stock', v4: 'OK', sub: 'Bodegas mayoristas' },
-      faenapro:    { accent: '#d97706', soft: '#fef3c7', k1: 'Equipos', v1: '22', k2: 'Combust.', v2: 'OK', k3: 'Turnos', v3: '4', k4: 'Segur.', v4: '100%', sub: 'Minería y contratistas' }
-    };
-
-    // === VIDEOS DE CADA SISTEMA ===
-    // [archivo en assets/videos, es vertical]
-    // Dónde funciona cada sistema: pc = instalador Windows, movil = app Android y iPhone
-    const SYS_PC = ['ventafacil','gestionapos','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','verdunorte','farmanorte','visionpos','dentalnorte','tallerpro','bellezapro','gymnorte','faenapro','restauranpos'];
-    const SYS_MOVIL = ['ventafacil','sportnorte','ferrepos','perfumeria','joyapos','tecnopos','farmanorte','visionpos','tallerpro','bellezapro','faenapro'];
-    const PRECIO_MOVIL = '$35.000';
-    let activePlat = 'todos';
-
-    const SYS_VIDEOS = {
-      ventafacil: ['vid-ventafacil-celular', true], gestionapos: ['gestiona', false], sportnorte: ['sportpos', true],
-      marknorte: ['articulos', false], ferrepos: ['ferrepos', true], botipos: ['botipos', true],
-      perfumeria: ['perfumeria', false], joyapos: ['joya', true], tecnopos: ['tecno', true],
-      farmanorte: ['farmacia', false], visionpos: ['optica', false], dentalnorte: ['dentalnorte', true],
-      tallerpro: ['taller', true], bellezapro: ['belleza', true], gymnorte: ['gymnorte', true],
-      bodegapro: ['bodega', true], faenapro: ['mineria', false], restauranpos: ['restauranpos', false]
-    };
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function buildMedia(s, enModal = false) {
-      const v = SYS_VIDEOS[s.id];
-      if (!v) return buildDashboardPreview(s, enModal);
-      const src = `assets/videos/${v[0]}.mp4`, poster = `assets/videos/${v[0]}.jpg`, vertical = v[1];
-      if (enModal) {
-        return `
-        <div class="relative bg-night-950 flex justify-center">
-          ${vertical ? `<img src="${poster}" alt="" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-50 scale-110">` : ''}
-          <video class="modal-vid relative ${vertical ? 'h-[60vh] max-h-[560px] w-auto' : 'w-full max-h-[60vh]'}" controls autoplay muted playsinline preload="metadata" poster="${poster}">
-            <source src="${src}" type="video/mp4">
-          </video>
-        </div>`;
-      }
-      return `
-        <div class="relative h-52 bg-night-950 border-b border-slate-200 dark:border-white/10 overflow-hidden">
-          ${vertical ? `<img src="${poster}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-60 scale-110">` : ''}
-          <video class="sys-vid relative w-full h-full ${vertical ? 'object-contain' : 'object-cover'}" muted loop playsinline preload="none" poster="${poster}" aria-label="Video de ${s.name}">
-            <source src="${src}" type="video/mp4">
-          </video>
-          <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-bold backdrop-blur"><i data-lucide="play" class="w-3 h-3"></i> Video</span>
-        </div>`;
-    }
-
-    // Los videos de las tarjetas se reproducen solo mientras se ven en pantalla
-    const vidObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        const vid = e.target;
-        if (e.isIntersecting && !reduceMotion) { const p = vid.play(); if (p) p.catch(() => {}); }
-        else vid.pause();
-      });
-    }, { threshold: 0.5 }) : null;
-
-    function buildDashboardPreview(s, tall = false) {
-      const th = SYS_THEMES[s.id] || { accent: '#e3b85b', soft: '#fef3c7', k1: 'Hoy', v1: '$120k', k2: 'Items', v2: '85', k3: 'Ventas', v3: '24', k4: 'Caja', v4: 'OK', sub: s.cat };
-      const hCls = tall ? 'h-44' : 'h-40';
-      return `
-        <div class="relative ${hCls} bg-[#f4f6fa] border-b border-slate-200 overflow-hidden flex select-none" aria-hidden="true">
-          <!-- Dark mini sidebar (just like reference image) -->
-          <div class="w-[22%] bg-[#0e1726] p-2 flex flex-col gap-1.5 shrink-0">
-            <div class="flex items-center gap-1 mb-1">
-              <span class="w-3.5 h-3.5 rounded flex items-center justify-center" style="background:${th.accent}">
-                <i data-lucide="${s.icon}" class="w-2.5 h-2.5 text-white"></i>
-              </span>
-              <span class="h-1.5 w-8 rounded-full bg-white/70"></span>
-            </div>
-            <div class="h-3.5 rounded px-1 flex items-center gap-1" style="background:${th.accent}">
-              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-              <span class="h-1 w-7 rounded bg-white/90"></span>
-            </div>
-            <div class="h-2.5 rounded px-1 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span><span class="h-1 w-9 rounded bg-slate-600"></span></div>
-            <div class="h-2.5 rounded px-1 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span><span class="h-1 w-7 rounded bg-slate-600"></span></div>
-            <div class="h-2.5 rounded px-1 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span><span class="h-1 w-8 rounded bg-slate-600"></span></div>
-            <div class="h-2.5 rounded px-1 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span><span class="h-1 w-6 rounded bg-slate-600"></span></div>
-            <div class="mt-auto h-2 w-10 rounded bg-slate-700"></div>
+          <ul>
+            <li><i data-lucide="check"></i>Sistema instalado y capacitación</li>
+            <li><i data-lucide="check"></i>Nube incluida: respaldo y varios equipos</li>
+            <li><i data-lucide="check"></i>Soporte por WhatsApp y actualizaciones</li>
+            <li><i data-lucide="check"></i>Si dejas de pagar, el sistema sigue funcionando en tu equipo (sin nube ni soporte) y tus datos son tuyos</li>
+          </ul>
+          <div class="month__a">
+            <a class="btn btn--ink btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Mensual%20del%20sistema%20de%20ventas." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Quiero el plan mensual</a>
+            <p class="lede" style="margin:0;font-size:13px">Si después quieres pasar a pago único, te descontamos lo ya pagado en entrada.</p>
           </div>
-
-          <!-- Light dashboard canvas -->
-          <div class="flex-1 p-2.5 flex flex-col gap-2 min-w-0">
-            <!-- Top header row -->
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[8px] font-extrabold text-slate-800 truncate leading-tight">Buenas tardes, Admin · ${s.name}</div>
-                <div class="h-1 w-14 rounded bg-slate-300 mt-0.5"></div>
-              </div>
-              <span class="px-1.5 py-0.5 rounded text-[7px] font-bold text-white shrink-0" style="background:${th.accent}">Control</span>
-            </div>
-            <!-- Alert strip -->
-            <div class="h-3 rounded bg-amber-100 border border-amber-200 flex items-center px-1.5">
-              <span class="h-1 w-24 rounded bg-amber-400/70"></span>
-            </div>
-            <!-- 4 KPI tiles -->
-            <div class="grid grid-cols-4 gap-1.5">
-              <div class="rounded-md bg-white border border-slate-200/80 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <div class="text-[6px] text-slate-400 leading-none truncate">${th.k1}</div>
-                <div class="text-[8px] font-extrabold text-slate-800 mt-0.5 truncate">${th.v1}</div>
-              </div>
-              <div class="rounded-md bg-white border border-slate-200/80 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <div class="text-[6px] text-slate-400 leading-none truncate">${th.k2}</div>
-                <div class="text-[8px] font-extrabold text-emerald-600 mt-0.5 truncate">${th.v2}</div>
-              </div>
-              <div class="rounded-md bg-white border border-slate-200/80 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <div class="text-[6px] text-slate-400 leading-none truncate">${th.k3}</div>
-                <div class="text-[8px] font-extrabold text-amber-600 mt-0.5 truncate">${th.v3}</div>
-              </div>
-              <div class="rounded-md bg-white border border-slate-200/80 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                <div class="text-[6px] text-slate-400 leading-none truncate">${th.k4}</div>
-                <div class="text-[8px] font-extrabold mt-0.5 truncate" style="color:${th.accent}">${th.v4}</div>
-              </div>
-            </div>
-            <!-- Data table + side panel -->
-            <div class="flex-1 grid grid-cols-12 gap-1.5 min-h-0">
-              <div class="col-span-8 rounded-md bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between">
-                <div class="flex items-center justify-between"><span class="h-1.5 w-12 rounded bg-slate-700"></span><span class="h-1.5 w-5 rounded bg-slate-200"></span></div>
-                <div class="flex items-center justify-between gap-1"><span class="h-1.5 w-14 rounded bg-amber-200"></span><span class="px-1 rounded text-[5.5px] font-bold text-white" style="background:${th.accent}">Ver</span></div>
-                <div class="flex items-center justify-between gap-1"><span class="h-1.5 w-12 rounded bg-slate-200"></span><span class="px-1 rounded text-[5.5px] font-bold bg-emerald-100 text-emerald-700">OK</span></div>
-                <div class="flex items-center justify-between gap-1"><span class="h-1.5 w-16 rounded bg-slate-200"></span><span class="px-1 rounded text-[5.5px] font-bold text-white" style="background:${th.accent}">WA</span></div>
-              </div>
-              <div class="col-span-4 rounded-md bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between">
-                <div class="h-1.5 w-8 rounded bg-slate-700"></div>
-                <div class="flex items-end gap-0.5 h-8">
-                  <span class="flex-1 rounded-t bg-slate-200" style="height:40%"></span>
-                  <span class="flex-1 rounded-t bg-slate-300" style="height:65%"></span>
-                  <span class="flex-1 rounded-t" style="height:52%;background:${th.accent};opacity:.6"></span>
-                  <span class="flex-1 rounded-t" style="height:90%;background:${th.accent}"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          ${s.price ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#ffe600] text-[#2d3277] text-[10px] font-extrabold shadow-sm">ML ${s.price}</span>` : ''}
         </div>
-      `;
-    }
 
-    function platBadges(s) {
-      const b = (icon, txt) => `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300"><i data-lucide="${icon}" class="w-3 h-3"></i>${txt}</span>`;
-      const out = [];
-      if (SYS_PC.includes(s.id)) out.push(b('monitor', 'PC'));
-      if (SYS_MOVIL.includes(s.id)) { out.push(b('smartphone', 'Android')); out.push(b('smartphone', 'iPhone')); }
-      if (!out.length) out.push(b('clock', 'A pedido'));
-      return out.join('');
-    }
-
-    function renderSystems() {
-      const grid = document.getElementById('systems-grid');
-      const filtered = SYSTEMS.filter(s => {
-        const catOk = activeCat === 'Todos' || s.cat === activeCat;
-        if (activePlat === 'pc' && !SYS_PC.includes(s.id)) return false;
-        if (activePlat === 'movil' && !SYS_MOVIL.includes(s.id)) return false;
-        const q = searchTerm.trim().toLowerCase();
-        const searchOk = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
-        return catOk && searchOk;
-      });
-      document.getElementById('rubro-count').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'sistema' : 'sistemas'}`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 text-slate-500">No encontramos sistemas para "${searchTerm}". Prueba con otro rubro.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(s => {
-        const th = SYS_THEMES[s.id] || { accent: '#e3b85b', soft: '#fef3c7', sub: s.cat };
-        return `
-        <article data-sys-id="${s.id}" class="sys-card group cursor-pointer rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 hover:border-gold-400/70 hover:-translate-y-1.5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
-          <!-- Preview Screenshot Banner + Overlapping Tilted Badge -->
-          <div class="relative">
-            ${buildMedia(s, false)}
-            <span class="sys-float-badge absolute -bottom-5 left-5 w-12 h-12 rounded-2xl bg-white flex items-center justify-center z-10" style="color:${th.accent}">
-              <i data-lucide="${s.icon}" class="w-6 h-6"></i>
-            </span>
+        <div class="more2 rv">
+          <div class="box box--split">
+            <div><b>Soporte y respaldo de datos</b><p>Opcional, para pago único. Suma nube, soporte y actualizaciones cuando quieras, sin costo de entrada.</p></div>
+            <div class="pr">$5.000<small>/ mes</small></div>
           </div>
-
-          <div class="p-5 pt-8 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-lg font-extrabold group-hover:text-gold-600 dark:group-hover:text-gold-400 transition leading-tight">${s.name}</h3>
-                  <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${th.sub}</div>
-                </div>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 shrink-0">${s.cat}</span>
-              </div>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${s.desc}</p>
-              <div class="mt-3 flex flex-wrap gap-1.5">${platBadges(s)}</div>
-              ${activePlat === 'movil' ? `<div class="mt-3 rounded-xl bg-gold-400/10 border border-gold-400/30 px-3 py-2 flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Android o iPhone</span><span class="text-lg font-extrabold text-gold-700 dark:text-gold-400">${PRECIO_MOVIL}</span></div>` : ''}
-            </div>
-            <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-white/10 flex items-center gap-4 text-xs font-extrabold">
-              <span class="text-gold-700 dark:text-gold-400 hover:underline inline-flex items-center gap-1">Ver detalle</span>
-              <span class="text-gold-700 dark:text-gold-400 hover:underline inline-flex items-center gap-1">Cotizar</span>
-              <span class="ml-auto text-[11px] font-semibold text-slate-400 group-hover:text-gold-500 inline-flex items-center gap-0.5">Abrir <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
-            </div>
+          <div class="box">
+            <div class="pays"><b style="font:700 15px var(--f-body)">Medios de pago:</b><span>Mercado Pago (cuotas)</span><span>Débito</span><span>Transferencia</span><span>Efectivo</span></div>
+            <div class="cov"><i data-lucide="map-pin"></i><span><strong>Funcionando en un día:</strong> presencial en Iquique, Alto Hospicio, Pozo Almonte y Arica, y a distancia en todo Chile.</span></div>
           </div>
-        </article>
-      `;
-      }).join('');
-
-      if (window.lucide) lucide.createIcons();
-      if (vidObserver) grid.querySelectorAll('.sys-vid').forEach(v => vidObserver.observe(v));
-      grid.querySelectorAll('.sys-card').forEach(card => {
-        card.addEventListener('click', () => openSystemModal(card.dataset.sysId));
-      });
-    }
-
-    function pintarPlat() {
-      document.querySelectorAll('.plat-btn').forEach(b => {
-        const on = b.dataset.plat === activePlat;
-        b.className = 'plat-btn text-left rounded-2xl border p-4 transition ' + (on
-          ? 'bg-gold-400 border-gold-400 text-night-950 shadow-md'
-          : 'bg-white dark:bg-night-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-gold-400/60');
-      });
-    }
-    document.querySelectorAll('.plat-btn').forEach(btn => {
-      btn.addEventListener('click', () => { activePlat = btn.dataset.plat; pintarPlat(); renderSystems(); });
-    });
-    pintarPlat();
-
-    document.querySelectorAll('.cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.dataset.cat;
-        document.querySelectorAll('.cat-btn').forEach(b => {
-          b.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/15 bg-white dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:border-gold-400/60 transition';
-        });
-        btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition';
-        renderSystems();
-      });
-    });
-
-    document.getElementById('rubro-search').addEventListener('input', (e) => {
-      searchTerm = e.target.value;
-      renderSystems();
-    });
-
-    // === SYSTEM MODAL ===
-    function openSystemModal(id) {
-      const s = SYSTEMS.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById('modal-preview-banner').innerHTML = buildMedia(s, true);
-      document.getElementById('modal-icon-wrap').innerHTML = `<i data-lucide="${s.icon}" class="w-6 h-6"></i>`;
-      document.getElementById('modal-cat').textContent = s.cat;
-      document.getElementById('modal-title').textContent = s.name;
-      document.getElementById('modal-desc').textContent = s.desc;
-      document.getElementById('modal-features').innerHTML = s.tags.map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10">${t}</span>`).join('');
-      const platInfo = [];
-      if (SYS_PC.includes(s.id)) platInfo.push('PC (Windows)');
-      if (SYS_MOVIL.includes(s.id)) platInfo.push('celular Android y iPhone a ' + PRECIO_MOVIL);
-      document.getElementById('modal-features').insertAdjacentHTML('beforeend', `<div class="w-full mt-2 text-xs text-slate-500 dark:text-slate-400">Disponible para: <strong class="text-slate-700 dark:text-slate-200">${platInfo.length ? platInfo.join(' · ') : 'a pedido'}</strong></div>`);
-      const priceBox = document.getElementById('modal-price-box');
-      const mlLink = document.getElementById('modal-ml-link');
-      if (s.price && s.ml) {
-        priceBox.classList.remove('hidden');
-        document.getElementById('modal-price').textContent = s.price;
-        mlLink.classList.remove('hidden');
-        mlLink.href = s.ml;
-      } else {
-        priceBox.classList.add('hidden');
-        mlLink.classList.add('hidden');
-      }
-      document.getElementById('modal-wa-link').href = `https://wa.me/56949424720?text=${encodeURIComponent('Hola Freenorte, quiero cotizar el sistema ' + s.name + ' para mi negocio.')}`;
-      document.getElementById('system-modal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeSystemModal() {
-      document.getElementById('system-modal').classList.add('hidden');
-      const mv = document.querySelector('#modal-preview-banner video');
-      if (mv) mv.pause();
-      document.getElementById('modal-preview-banner').innerHTML = '';
-    }
-    document.getElementById('modal-close').addEventListener('click', closeSystemModal);
-    document.getElementById('system-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'system-modal') closeSystemModal();
-    });
-
-    // === PRICING TOGGLES ===
-    function bindPriceToggle(promoId, normalId, priceSel, strikeSel, noteSel) {
-      const pBtn = document.getElementById(promoId);
-      const nBtn = document.getElementById(normalId);
-      const setMode = (isPromo) => {
-        if (isPromo) {
-          pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition';
-          nBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 transition';
-        } else {
-          nBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-night-950 shadow-sm transition';
-          pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 transition';
-        }
-        document.querySelectorAll(priceSel).forEach(el => el.textContent = isPromo ? el.dataset.promo : el.dataset.normal);
-        document.querySelectorAll(strikeSel).forEach(el => {
-          const val = isPromo ? el.dataset.promo : el.dataset.normal;
-          el.textContent = val;
-          el.style.display = val ? 'inline' : 'none';
-        });
-        if (noteSel) {
-          document.querySelectorAll(noteSel).forEach(el => el.textContent = isPromo ? el.dataset.promo : el.dataset.normal);
-        }
-      };
-      pBtn.addEventListener('click', () => setMode(true));
-      nBtn.addEventListener('click', () => setMode(false));
-    }
-
-    bindPriceToggle('mkt-toggle-promo', 'mkt-toggle-normal', '.mkt-price', '.mkt-strike', null);
-
-    // === FAQ ACCORDION ===
-    const faqList = document.getElementById('faq-list');
-    faqList.innerHTML = FAQS.map((f, i) => `
-      <div class="faq-item rounded-2xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 overflow-hidden transition" data-open="${i === 0 ? 'true' : 'false'}">
-        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-sm sm:text-base hover:text-gold-600 dark:hover:text-gold-400 transition">
-          <span>${f.q}</span>
-          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-gold-500 shrink-0 transition-transform duration-300"></i>
-        </button>
-        <div class="faq-content">
-          <div class="faq-inner px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${f.a}</div>
         </div>
       </div>
-    `).join('');
 
-    faqList.querySelectorAll('.faq-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.getAttribute('data-open') === 'true';
-        item.setAttribute('data-open', String(!isOpen));
-      });
-    });
+      <!-- MARKETING -->
+      <div id="pp-mkt" role="tabpanel" aria-labelledby="tab-mkt" hidden>
+        <span id="marketing" style="position:relative;top:-120px"></span>
+        <div class="mk-top">
+          <div>
+            <span class="eyebrow">Ventas online y contenido</span>
+            <h3 style="margin-top:14px">Que tu negocio venda también por internet</h3>
+            <p>Impulsamos tu presencia en redes sociales (Facebook, Instagram, TikTok), marketplaces (Mercado Libre, Falabella.com, Lider.cl) y tu propia página web con catálogo.</p>
+            <div class="flip" id="flip" data-m="promo" role="group" aria-label="Tipo de precio">
+              <span class="knob"></span>
+              <button type="button" class="on" data-m="promo">Siguiendo redes (Promo)</button>
+              <button type="button" data-m="normal">Precio normal</button>
+            </div>
+          </div>
+          <img src="assets/img/web/marketing-contenido.webp" loading="lazy" alt="Estudio de creación de contenido con smartphone en trípode y luz suave para catálogo de productos">
+        </div>
+        <div class="tix">
+          <article class="tk">
+            <div class="tk__in">
+              <div class="tk__h"><span>MENSUAL</span><span class="limit">Cupos limitados</span></div>
+              <h3>Básico</h3>
+              <div class="tk__p"><strong class="mp" data-promo="$20.000" data-normal="$40.000">$20.000</strong><span>/ mes</span><s class="ms" data-promo="$40.000" data-normal="">$40.000</s></div>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>12 videos/semana (15–30 s)</li><li><i data-lucide="check"></i>Contenido FB, IG y TikTok</li><li><i data-lucide="check"></i>Catálogo en WhatsApp</li></ul>
+              <a class="btn btn--line btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20B%C3%A1sico%20de%20Marketing%20Digital." target="_blank" rel="noopener">Solicitar cupo</a>
+            </div>
+          </article>
+          <article class="tk tk--rec">
+            <div class="tk__in">
+              <div class="tk__h"><span class="rec"><i data-lucide="star"></i> Recomendado</span><span>MENSUAL</span></div>
+              <h3>Medio</h3>
+              <div class="tk__p"><strong class="mp" data-promo="$70.000" data-normal="$130.000">$70.000</strong><span>/ mes</span><s class="ms" data-promo="$130.000" data-normal="">$130.000</s></div>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>Todo lo del plan Básico</li><li><i data-lucide="check"></i>Mercado Libre (hasta 100 productos)</li><li><i data-lucide="check"></i>Web con catálogo (150 prod.) y dominio .cl</li><li><i data-lucide="check"></i>1 promoción e informe mensual</li></ul>
+              <a class="btn btn--cu btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Medio%20de%20Marketing%20Digital." target="_blank" rel="noopener">Cotizar plan Medio <i data-lucide="arrow-right" class="i arrow"></i></a>
+            </div>
+          </article>
+          <article class="tk">
+            <div class="tk__in">
+              <div class="tk__h"><span>MENSUAL</span></div>
+              <h3>Completo</h3>
+              <div class="tk__p"><strong>$120.000</strong><span>/ mes</span></div>
+              <div class="tk__cut"></div>
+              <ul class="tk__l"><li><i data-lucide="check"></i>Todo lo del plan Medio</li><li><i data-lucide="check"></i>Todo el catálogo con foto en Mercado Libre</li><li><i data-lucide="check"></i>Web completa con filtros avanzados</li><li><i data-lucide="check"></i>Anuncios pagados + reunión mensual</li></ul>
+              <a class="btn btn--line btn--full" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Completo%20de%20Marketing%20Digital." target="_blank" rel="noopener">Cotizar plan Completo</a>
+            </div>
+          </article>
+        </div>
+        <div class="more2">
+          <div class="box box--split"><div><b>Gestión de Mercado Libre <small style="font:500 13px var(--f-body);color:var(--ink-3)">(suelto)</small></b><p>5 publicaciones nuevas y revisión de precios al mes.</p></div><div class="pr">$35.000<small>/ mes</small></div></div>
+          <div class="box box--split"><div><b>Marketing en redes sociales <small style="font:500 13px var(--f-body);color:var(--ink-3)">(suelto)</small></b><p>4 publicaciones y 2 videos al mes.</p></div><div class="pr">$49.990<small>/ mes</small></div></div>
+        </div>
+        <p class="terms">Condiciones: Precios en CLP. Puesta en marcha aparte según catálogo. Permanencia mínima recomendada de 3 meses; no incluye presupuesto de anuncios ni comisiones de plataformas.</p>
+      </div>
+    </div>
+  </section>
 
-    // === QUOTE BUILDER ===
-    const qBiz = document.getElementById('q-biz');
-    const qNeed = document.getElementById('q-need');
-    const qMsg = document.getElementById('q-msg');
-    const qPreview = document.getElementById('q-preview');
+  <!-- ================= INVENTARIO ================= -->
+  <section class="sec invs" id="inventario">
+    <div class="wrap inv2">
+      <div>
+        <div class="head rv" style="margin-bottom:30px">
+          <span class="eyebrow">Servicio aparte · según catálogo</span>
+          <h2 class="h2">Inventario y carga de productos</h2>
+          <p class="lede">Si no tienes tiempo para contar o cargar tus productos, nuestro equipo va a tu local y deja tu sistema listo para vender.</p>
+        </div>
+        <ol class="ist rv">
+          <li><span class="n">01</span><div><b>Nos cuentas de tu negocio</b><p>Estimamos el volumen de productos y coordinamos la fecha.</p></div></li>
+          <li><span class="n">02</span><div><b>Contamos tu mercadería</b><p>Por producto, talla y color, con doble conteo para máxima precisión.</p></div></li>
+          <li><span class="n">03</span><div><b>La cargamos al sistema</b><p>Precios, categorías, códigos de barra y stock inicial verificados.</p></div></li>
+          <li><span class="n">04</span><div><b>Sales a vender</b><p>Además te entregamos el inventario valorizado en Excel y PDF.</p></div></li>
+        </ol>
+        <div class="glam rv">
+          <img src="assets/img/web/inventario-escaner.webp" loading="lazy" alt="Escaneo de cajas con lector inalámbrico en bodega organizada">
+          <div><small>Caso destacado</small><b>Tienda Glam vende con GESTIONA POS</b><p>Tienda de zapatillas · Control por talla, color y stock en tiempo real.</p></div>
+        </div>
+      </div>
 
-    function buildWaMessage() {
-      const biz = qBiz.value.trim() || 'mi negocio';
-      const need = qNeed.value;
-      const extra = qMsg.value.trim();
-      return `Hola Freenorte, tengo ${biz}. Me interesa: ${need}.${extra ? ' ' + extra : ''}`;
-    }
-    function updateQuotePreview() {
-      qPreview.textContent = buildWaMessage();
-    }
-    [qBiz, qNeed, qMsg].forEach(el => el.addEventListener('input', updateQuotePreview));
-    document.getElementById('quote-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const url = `https://wa.me/56949424720?text=${encodeURIComponent(buildWaMessage())}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast('Abriendo WhatsApp con tu cotización…', 'green');
-    });
+      <div class="lab rv" style="--d:1">
+        <span class="eyebrow" style="color:var(--star)"><i data-lucide="barcode" class="i-s"></i> Pruébalo aquí</span>
+        <h3 style="margin-top:14px">¿Tus productos no tienen código de barra?</h3>
+        <p>No hay problema: les creamos un código a cada uno en el sistema. Escribe un producto y mira su etiqueta.</p>
+        <div class="lab__f">
+          <div><label for="lbn">Producto</label><input id="lbn" type="text" maxlength="34" value="Coco rallado 1 kg"></div>
+          <div><label for="lbp">Precio</label><input id="lbp" type="text" inputmode="numeric" maxlength="9" value="3990"></div>
+        </div>
+        <div class="label-out">
+          <div class="lbl" aria-live="polite">
+            <div class="lbl__t"><span class="lbl__n" id="lbln"></span><span class="lbl__p" id="lblp"></span></div>
+            <svg id="lblbc" viewBox="0 0 95 30" preserveAspectRatio="none" role="img" aria-label="Código de barras generado"></svg>
+            <div class="lbl__c" id="lblc"></div>
+          </div>
+        </div>
+        <div class="lab__note"><i data-lucide="printer"></i><span>Y por un pequeño costo adicional te imprimimos las etiquetas, listas para pegar y escanear.</span></div>
+      </div>
+    </div>
+  </section>
 
-    // Copy Email
-    document.getElementById('copy-email-btn').addEventListener('click', () => {
-      const email = 'contacto.freenorte@gmail.com';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => showToast('Correo copiado al portapapeles', 'green')).catch(() => fallbackCopy(email));
-      } else {
-        fallbackCopy(email);
-      }
-    });
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('Correo copiado al portapapeles', 'green'); } catch (e) {}
-      ta.remove();
-    }
+  <!-- ================= A MEDIDA ================= -->
+  <section class="sec" id="medida">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Desarrollo empresarial</span>
+        <h2 class="h2">¿Tu empresa necesita algo propio?</h2>
+        <p class="lede">Creamos soluciones digitales a la medida de tus procesos, reportes y crecimiento.</p>
+      </div>
+      <div class="serv rv">
+        <div class="sv"><i data-lucide="code-2"></i><div><h3>Desarrollo de sistemas</h3><p>Software interno adaptado al flujo real de tu operación o bodega.</p></div></div>
+        <div class="sv"><i data-lucide="layout"></i><div><h3>Diseño web</h3><p>Sitios rápidos, claros y optimizados para recibir consultas desde el celular.</p></div></div>
+        <div class="sv"><i data-lucide="app-window"></i><div><h3>Aplicaciones web</h3><p>Portales de pedidos, agendas, seguimiento de órdenes y catálogos interactivos.</p></div></div>
+        <div class="sv"><i data-lucide="line-chart"></i><div><h3>Análisis de datos (dashboards)</h3><p>Indicadores de ventas, rotación de inventario y márgenes en un vistazo.</p></div></div>
+        <div class="sv"><i data-lucide="workflow"></i><div><h3>Automatización</h3><p>Ahorra horas en planillas, avisos a clientes y tareas repetitivas.</p></div></div>
+        <div class="sv"><i data-lucide="wrench"></i><div><h3>Soporte y mantenimiento</h3><p>Acompañamiento técnico continuo para que nunca detengas tu operación.</p></div></div>
+      </div>
 
-    // === SCROLL REVEAL ===
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+      <div class="us rv" id="freenorte">
+        <canvas class="sky" data-sky="us" aria-hidden="true"></canvas>
+        <div>
+          <span class="eyebrow">Freenorte · Soluciones Digitales</span>
+          <h3 style="margin-top:14px">Sistemas, inventario y marketing para negocios del norte</h3>
+          <p>Somos de Alto Hospicio. Te instalamos el sistema de ventas en tu local, te dejamos el inventario cargado y te ayudamos a vender por internet. Atención presencial en Alto Hospicio, Iquique, Arica y Pozo Almonte, y soporte remoto para todo Chile.</p>
+        </div>
+        <svg class="map" viewBox="0 0 260 320" role="img" aria-label="Mapa del norte de Chile con Arica, Iquique, Alto Hospicio y Pozo Almonte">
+          <defs><linearGradient id="coast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C1FF" stop-opacity=".15"/><stop offset=".3" stop-color="#A9C1FF" stop-opacity=".6"/><stop offset="1" stop-color="#A9C1FF" stop-opacity=".15"/></linearGradient></defs>
+          <path d="M30 20 C 52 38, 70 56, 88 76 C 94 120, 99 170, 104 214 C 107 252, 110 286, 114 316" fill="none" stroke="url(#coast)" stroke-width="1.6"/>
+          <text x="22" y="150" fill-opacity=".4" style="font-size:9.5px;letter-spacing:.22em">OCÉANO</text>
+          <text x="22" y="163" fill-opacity=".4" style="font-size:9.5px;letter-spacing:.22em">PACÍFICO</text>
+          <circle class="pulse" cx="88" cy="78" r="5"/><circle class="city" cx="88" cy="78" r="4.5"/><text x="100" y="82">Arica</text>
+          <circle class="pulse" cx="104" cy="214" r="5"/><circle class="city" cx="104" cy="214" r="4.5"/><text x="40" y="211">Iquique</text>
+          <circle class="pulse" cx="115" cy="226" r="5"/><circle class="city" cx="115" cy="226" r="4"/><text x="60" y="252">Alto Hospicio</text>
+          <circle class="pulse" cx="168" cy="219" r="5"/><circle class="city" cx="168" cy="219" r="4.5"/><text x="150" y="202">Pozo Almonte</text>
+          <text x="138" y="296" fill-opacity=".6">+ todo Chile</text>
+          <text x="138" y="310" fill-opacity=".6">a distancia</text>
+        </svg>
+      </div>
+    </div>
+  </section>
 
-    // === INIT ===
-    renderPosProducts();
-    renderCart();
-    renderInventory();
-    renderSystems();
-    updateQuotePreview();
-    initSalesChart();
-    if (window.lucide) lucide.createIcons();
-  </script>
+  <!-- ================= PREGUNTAS ================= -->
+  <section class="sec how" id="preguntas">
+    <div class="wrap faqw">
+      <div class="head rv">
+        <span class="eyebrow">Resolvemos tus dudas</span>
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <p class="lede">¿Te queda otra duda? Escríbenos y te respondemos por WhatsApp.</p>
+        <a class="btn btn--line" style="margin-top:24px" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20tengo%20una%20consulta." target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Hacer una pregunta</a>
+      </div>
+      <div class="qa rv" id="faq" style="--d:1"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTO ================= -->
+  <section class="sec cont" id="contacto">
+    <div class="wrap cg">
+      <div class="rv">
+        <span class="eyebrow">Contacto directo</span>
+        <h2 class="h2" style="margin-top:16px">¿Qué negocio tienes?</h2>
+        <p class="lede">Cuéntanos qué necesitas y te armamos una propuesta clara por WhatsApp en pocos minutos.</p>
+        <form class="fm" id="qform" novalidate>
+          <div class="fd"><label for="q-biz">Tu tipo de negocio</label><input id="q-biz" type="text" placeholder="Ej: Minimarket, tienda de zapatillas…" autocomplete="organization"></div>
+          <div class="fd"><label for="q-need">¿Qué necesitas?</label>
+            <select id="q-need">
+              <option value="Sistema de ventas en celular ($35.000)">Sistema en celular, Android o iPhone ($35.000)</option>
+              <option value="Sistema de ventas en computador ($60.000)" selected>Sistema en computador ($60.000)</option>
+              <option value="Sistema con 2 usuarios ($100.000)">Sistema con 2 usuarios ($100.000)</option>
+              <option value="Plan mensual ($20.000 + $9.990/mes)">Plan mensual ($20.000 + $9.990/mes)</option>
+              <option value="Inventario y carga de productos">Inventario y carga de productos</option>
+              <option value="Marketing digital / Mercado Libre">Marketing digital / Mercado Libre</option>
+              <option value="Desarrollo a la medida">Desarrollo a la medida</option>
+            </select>
+          </div>
+          <div class="fd"><label for="q-msg">Mensaje (opcional)</label><textarea id="q-msg" rows="3" placeholder="Cuéntanos tu ciudad, cantidad aproximada de productos o alguna duda…"></textarea></div>
+          <button type="submit" class="btn btn--cu btn--full"><i data-lucide="send" class="i"></i> Enviar por WhatsApp</button>
+          <p class="alt" id="qalt" hidden>Si no se abrió WhatsApp, <a id="qaltl" href="https://wa.me/56949424720" target="_blank" rel="noopener">toca aquí para abrirlo</a>.</p>
+        </form>
+        <div class="direct">
+          <a class="dl" href="https://wa.me/56949424720" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="M16.5 13.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.1 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z" fill="#fff"/></svg><span>+56 9 4942 4720</span></a>
+          <button class="dl" type="button" id="copymail"><i data-lucide="copy"></i><span>contacto.freenorte@gmail.com</span></button>
+          <a class="dl" href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igB" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="30%" stop-color="#fa7e1e"/><stop offset="60%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igB)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg><span>@contacto.freenorte</span></a>
+          <a class="dl" href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#15171F"/></svg><span>@freenorte.chile</span></a>
+          <a class="dl" href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/></svg><span>Facebook</span></a>
+        </div>
+      </div>
+
+      <div class="phone rv" style="--d:1" aria-label="Vista previa del mensaje de WhatsApp">
+        <div class="chat">
+          <div class="chat__h"><span class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="currentColor"/></svg></span><div><b>Freenorte</b><small>en línea</small></div></div>
+          <div class="chat__b">
+            <div class="msg msg--in">¡Hola! 👋 Cuéntanos de tu negocio y te armamos una propuesta.<small>Freenorte</small></div>
+            <div class="msg msg--out" id="qprev"></div>
+            <div class="typing" id="qtyping" hidden><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft">
+  <canvas class="sky" data-sky="ft" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="ft__g">
+      <div>
+        <a class="brand" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l3.6 9.9 9.9 3.6-9.9 3.6L16 29.5l-3.6-9.9L2.5 16l9.9-3.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.6" fill="#FFE6A8"/></svg><span>FREE<b style="color:var(--star)">NORTE</b></span></a>
+        <p>Sistemas de venta, inventario y marketing digital para negocios del norte de Chile.</p>
+        <div class="ft__s">
+          <a class="soc" href="https://www.instagram.com/contacto.freenorte/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igC" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="35%" stop-color="#fa7e1e"/><stop offset="65%" stop-color="#d62976"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igC)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+          <a class="soc" href="https://www.tiktok.com/@freenorte.chile" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#fff"/></svg></a>
+          <a class="soc" href="https://www.facebook.com/profile.php?id=61594966167310" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.5 19v-6.2h2.1l.3-2.4h-2.4V8.8c0-.7.2-1.2 1.2-1.2h1.3V5.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.2v1.8H8.8v2.4h2.1V19h2.6Z" fill="#fff"/></svg></a>
+          <a class="soc" href="https://wa.me/56949424720" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#25D366"/><path d="M16.5 13.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.1 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z" fill="#fff"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Sistemas</h4><ul><li><a href="#planes">Planes y precios</a></li><li><a href="#rubros">Rubros (19 sistemas)</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Servicios</h4><ul><li><a href="#inventario">Inventario</a></li><li><a href="#marketing">Marketing digital</a></li><li><a href="#medida">A la medida</a></li><li><a href="#freenorte">Nosotros</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/56949424720" target="_blank" rel="noopener">+56 9 4942 4720</a></li><li>contacto.freenorte@gmail.com</li><li>Alto Hospicio · Iquique · Pozo Almonte · Arica</li></ul></div>
+    </div>
+    <div class="ft__big" aria-hidden="true">FREENORTE</div>
+    <div class="ft__bot"><span>© 2026 Freenorte. Hecho en Iquique, Chile.</span><span>Atención presencial en Tarapacá y Arica · Soporte remoto en todo Chile</span></div>
+  </div>
+</footer>
+
+<a class="waf hide" id="waf" href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20sistemas." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-1.15.07-1.85-.12-.43-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5-4.42-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.13.07.72-.18 1.42Z"/></svg>
+</a>
+
+<!-- Hoja de sistema (celular) -->
+<div class="modal" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sheet">
+    <span class="grab" aria-hidden="true"></span>
+    <button type="button" class="x" id="sheetx" aria-label="Cerrar"><i data-lucide="x" class="i"></i></button>
+    <div class="card-d" id="sheetc"></div>
+  </div>
+</div>
+
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="assets/js/norte-datos.js?v=1"></script>
+<script src="assets/js/norte.js?v=1"></script>
 </body>
 </html>
