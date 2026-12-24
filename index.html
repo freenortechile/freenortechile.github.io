@@ -253,7 +253,7 @@
               </div>
               <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-night-800/70 border border-slate-200/80 dark:border-white/10 text-sm font-medium">
                 <i data-lucide="shield-check" class="w-4 h-4 text-gold-500 shrink-0"></i>
-                <span>Pago único, sin mensualidad</span>
+                <span>Pago único o mensual, tú eliges</span>
               </div>
             </div>
 
@@ -602,7 +602,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-8 reveal">
           <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Planes transparentes</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Un solo pago. El sistema queda tuyo.</h2>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0d1526] dark:text-white">Paga una vez o mes a mes. Tú eliges.</h2>
           <p class="mt-3 text-slate-600 dark:text-slate-300">Todos incluyen instalación, capacitación, manual PDF, videos tutoriales y asesoría por WhatsApp. <em>(La carga de productos se cotiza aparte).</em></p>
         </div>
 
@@ -713,6 +713,30 @@
           </div>
         </div>
 
+        <!-- Plan mensual -->
+        <div class="mt-8 rounded-3xl border border-gold-400/50 bg-white dark:bg-night-900 p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center reveal">
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold-400/15 text-gold-700 dark:text-gold-400"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Plan mensual</span>
+            <h3 class="mt-3 text-2xl font-extrabold text-[#0d1526] dark:text-white">¿Prefieres partir con poco?</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Pagas una entrada baja y una cuota al mes que incluye la nube, el soporte y las mejoras. Sin permanencia mínima.</p>
+            <div class="mt-4 flex items-end gap-3 flex-wrap">
+              <div><div class="text-xs text-slate-500">Entrada</div><div class="text-3xl font-extrabold text-[#0d1526] dark:text-white">$35.000</div></div>
+              <div class="text-2xl font-bold text-slate-400 pb-1">+</div>
+              <div><div class="text-xs text-slate-500">Cada mes</div><div class="text-3xl font-extrabold gold-gradient-text">$12.990</div></div>
+            </div>
+          </div>
+          <ul class="lg:col-span-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Sistema instalado y capacitación</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Nube incluida: respaldo y varios equipos</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Soporte por WhatsApp y actualizaciones</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> Si dejas de pagar, el sistema sigue funcionando en tu equipo (sin nube ni soporte) y tus datos son tuyos</li>
+          </ul>
+          <div class="lg:col-span-3 flex flex-col gap-2">
+            <a href="https://wa.me/56949424720?text=Hola%20Freenorte%2C%20me%20interesa%20el%20plan%20Mensual%20del%20sistema%20de%20ventas." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-night-950 font-bold text-sm transition"><i data-lucide="message-circle" class="w-4 h-4"></i> Quiero el plan mensual</a>
+            <p class="text-[11px] text-center text-slate-500">Si después quieres pasar a pago único, te descontamos lo ya pagado en entrada.</p>
+          </div>
+        </div>
+
         <!-- Optional Support + Payments + Coverage -->
         <div class="mt-8 grid lg:grid-cols-2 gap-4 reveal">
           <div class="rounded-2xl bg-slate-100 dark:bg-night-900 border border-slate-200 dark:border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -721,8 +745,8 @@
                 <i data-lucide="shield-plus" class="w-5 h-5"></i>
               </span>
               <div>
-                <div class="font-bold text-sm">Soporte y respaldo de datos <span class="text-xs font-normal text-slate-500">(Opcional)</span></div>
-                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Los sistemas son de pago único; puedes sumar acompañamiento y respaldos mensuales cuando quieras.</p>
+                <div class="font-bold text-sm">Soporte y respaldo de datos <span class="text-xs font-normal text-slate-500">(Opcional, para pago único)</span></div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Si elegiste pago único, puedes sumar nube, soporte y actualizaciones cuando quieras, sin costo de entrada.</p>
               </div>
             </div>
             <div class="text-left sm:text-right shrink-0">
@@ -1031,6 +1055,7 @@
                     <option value="Sistema de ventas en celular ($30.000 promo)">Sistema en celular ($30.000 promo)</option>
                     <option value="Sistema de ventas en computador ($90.000 promo)" selected>Sistema en computador ($90.000 promo)</option>
                     <option value="Sistema con 2 usuarios ($150.000 promo)">Sistema con 2 usuarios ($150.000 promo)</option>
+                    <option value="Plan mensual ($35.000 + $12.990/mes)">Plan mensual ($35.000 + $12.990/mes)</option>
                     <option value="Inventario y carga de productos">Inventario y carga de productos</option>
                     <option value="Marketing digital / Mercado Libre">Marketing digital / Mercado Libre</option>
                     <option value="Desarrollo a la medida">Desarrollo a la medida</option>
@@ -1125,7 +1150,7 @@
   <!-- System Detail Modal -->
   <div id="system-modal" class="hidden fixed inset-0 z-[70] bg-night-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/15 p-6 sm:p-7 shadow-2xl relative">
-      <button id="modal-close" type="button" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500" aria-label="Cerrar">
+      <button id="modal-close" type="button" class="absolute top-4 right-4 z-20 p-2 rounded-xl bg-white/90 dark:bg-night-800/90 shadow hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500" aria-label="Cerrar">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       <div id="modal-preview-wrap" class="relative mb-7 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
@@ -1202,6 +1227,7 @@
       { q: '¿Puedo usar una pistola lectora de códigos de barras?', a: 'Sí, es compatible con pistolas lectoras por USB y también puedes escanear directamente con la cámara de tu celular.' },
       { q: '¿Sirve para varios equipos o sucursales?', a: 'Sí. Tenemos planes con múltiples usuarios (administrador y vendedor) y soluciones a medida para más equipos o sucursales.' },
       { q: '¿Emite boleta electrónica del SII?', a: 'El sistema emite comprobantes internos de venta (impresos o por WhatsApp), los cuales no reemplazan la boleta electrónica del SII. Además te asesoramos para conectarte si lo necesitas.' },
+      { q: '¿Puedo pagar mes a mes en vez de un solo pago?', a: 'Sí. Con el plan mensual pagas $35.000 de entrada y $12.990 al mes, con nube, soporte y actualizaciones incluidas. No hay permanencia mínima: si dejas de pagar, el sistema sigue funcionando en tu equipo y tus datos siguen siendo tuyos.' },
       { q: '¿Cómo puedo pagar? ¿Hay cuotas?', a: 'Aceptamos crédito en cuotas mediante Mercado Pago, débito, transferencia bancaria y efectivo al momento de la visita.' },
       { q: '¿Cuánto demora la instalación?', a: 'En un día queda funcionando e instalado en tu negocio, junto con la capacitación y manual PDF.' },
       { q: '¿Mis datos están seguros y respaldados?', a: 'Sí. Los datos quedan bajo tu control y puedes realizar respaldos periódicos (o sumar el plan opcional de soporte y respaldo de $5.000/mes).' },
@@ -1503,6 +1529,50 @@
       faenapro:    { accent: '#d97706', soft: '#fef3c7', k1: 'Equipos', v1: '22', k2: 'Combust.', v2: 'OK', k3: 'Turnos', v3: '4', k4: 'Segur.', v4: '100%', sub: 'Minería y contratistas' }
     };
 
+    // === VIDEOS DE CADA SISTEMA ===
+    // [archivo en assets/videos, es vertical]
+    const SYS_VIDEOS = {
+      ventafacil: ['vid-ventafacil-celular', true], gestionapos: ['gestiona', false], sportnorte: ['sportpos', true],
+      marknorte: ['articulos', false], ferrepos: ['ferrepos', true], botipos: ['botipos', true],
+      perfumeria: ['perfumeria', false], joyapos: ['joya', true], tecnopos: ['tecno', true],
+      farmanorte: ['farmacia', false], visionpos: ['optica', false], dentalnorte: ['dentalnorte', true],
+      tallerpro: ['taller', true], bellezapro: ['belleza', true], gymnorte: ['gymnorte', true],
+      bodegapro: ['bodega', true], faenapro: ['mineria', false]
+    };
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function buildMedia(s, enModal = false) {
+      const v = SYS_VIDEOS[s.id];
+      if (!v) return buildDashboardPreview(s, enModal);
+      const src = `assets/videos/${v[0]}.mp4`, poster = `assets/videos/${v[0]}.jpg`, vertical = v[1];
+      if (enModal) {
+        return `
+        <div class="relative bg-night-950 flex justify-center">
+          ${vertical ? `<img src="${poster}" alt="" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-50 scale-110">` : ''}
+          <video class="modal-vid relative ${vertical ? 'h-[60vh] max-h-[560px] w-auto' : 'w-full max-h-[60vh]'}" controls autoplay muted playsinline preload="metadata" poster="${poster}">
+            <source src="${src}" type="video/mp4">
+          </video>
+        </div>`;
+      }
+      return `
+        <div class="relative h-52 bg-night-950 border-b border-slate-200 dark:border-white/10 overflow-hidden">
+          ${vertical ? `<img src="${poster}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-60 scale-110">` : ''}
+          <video class="sys-vid relative w-full h-full ${vertical ? 'object-contain' : 'object-cover'}" muted loop playsinline preload="none" poster="${poster}" aria-label="Video de ${s.name}">
+            <source src="${src}" type="video/mp4">
+          </video>
+          <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-bold backdrop-blur"><i data-lucide="play" class="w-3 h-3"></i> Video</span>
+        </div>`;
+    }
+
+    // Los videos de las tarjetas se reproducen solo mientras se ven en pantalla
+    const vidObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const vid = e.target;
+        if (e.isIntersecting && !reduceMotion) { const p = vid.play(); if (p) p.catch(() => {}); }
+        else vid.pause();
+      });
+    }, { threshold: 0.5 }) : null;
+
     function buildDashboardPreview(s, tall = false) {
       const th = SYS_THEMES[s.id] || { accent: '#e3b85b', soft: '#fef3c7', k1: 'Hoy', v1: '$120k', k2: 'Items', v2: '85', k3: 'Ventas', v3: '24', k4: 'Caja', v4: 'OK', sub: s.cat };
       const hCls = tall ? 'h-44' : 'h-40';
@@ -1605,7 +1675,7 @@
         <article data-sys-id="${s.id}" class="sys-card group cursor-pointer rounded-3xl bg-white dark:bg-night-900 border border-slate-200 dark:border-white/10 hover:border-gold-400/70 hover:-translate-y-1.5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
           <!-- Preview Screenshot Banner + Overlapping Tilted Badge -->
           <div class="relative">
-            ${buildDashboardPreview(s, false)}
+            ${buildMedia(s, false)}
             <span class="sys-float-badge absolute -bottom-5 left-5 w-12 h-12 rounded-2xl bg-white flex items-center justify-center z-10" style="color:${th.accent}">
               <i data-lucide="${s.icon}" class="w-6 h-6"></i>
             </span>
@@ -1633,6 +1703,7 @@
       }).join('');
 
       if (window.lucide) lucide.createIcons();
+      if (vidObserver) grid.querySelectorAll('.sys-vid').forEach(v => vidObserver.observe(v));
       grid.querySelectorAll('.sys-card').forEach(card => {
         card.addEventListener('click', () => openSystemModal(card.dataset.sysId));
       });
@@ -1658,7 +1729,7 @@
     function openSystemModal(id) {
       const s = SYSTEMS.find(x => x.id === id);
       if (!s) return;
-      document.getElementById('modal-preview-banner').innerHTML = buildDashboardPreview(s, true);
+      document.getElementById('modal-preview-banner').innerHTML = buildMedia(s, true);
       document.getElementById('modal-icon-wrap').innerHTML = `<i data-lucide="${s.icon}" class="w-6 h-6"></i>`;
       document.getElementById('modal-cat').textContent = s.cat;
       document.getElementById('modal-title').textContent = s.name;
@@ -1680,11 +1751,15 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    document.getElementById('modal-close').addEventListener('click', () => {
+    function closeSystemModal() {
       document.getElementById('system-modal').classList.add('hidden');
-    });
+      const mv = document.querySelector('#modal-preview-banner video');
+      if (mv) mv.pause();
+      document.getElementById('modal-preview-banner').innerHTML = '';
+    }
+    document.getElementById('modal-close').addEventListener('click', closeSystemModal);
     document.getElementById('system-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'system-modal') document.getElementById('system-modal').classList.add('hidden');
+      if (e.target.id === 'system-modal') closeSystemModal();
     });
 
     // === PRICING TOGGLES ===
