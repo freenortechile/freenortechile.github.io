@@ -119,7 +119,7 @@ def page(p):
   <meta name="theme-color" content="#0A0F1F">
   <link rel="icon" href="../assets/img/logo/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/norte.css?v=3">
+  <link rel="stylesheet" href="../assets/css/norte.css?v=4">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -166,6 +166,14 @@ def page(p):
     <div class="trust__i"><i data-lucide="zap"></i><span><b>Funcionando en un día</b>Con capacitación incluida</span></div>
     <div class="trust__i"><i data-lucide="wifi-off"></i><span><b>Funciona sin internet</b>Sigues trabajando si se cae la red</span></div>
     <div class="trust__i"><i data-lucide="badge-check"></i><span><b>Pago único</b>Sin mensualidad obligatoria</span></div>
+  </div></div></section>
+
+  <section class="clients--rb"><div class="wrap"><div class="clients rv">
+    <span class="eyebrow">Negocios que ya venden con Freenorte</span>
+    <div class="clients__g">
+      <figure class="cl"><img src="../assets/img/clientes/comercial-rommy.webp" alt="Logo de Comercial Rommy" width="279" height="400" loading="lazy"><figcaption><b>Comercial Rommy</b><span>Artículos de cumpleaños y repostería, al detalle y por mayor.</span><small><i data-lucide="check-circle-2"></i> Vende con VentaFácil</small></figcaption></figure>
+      <figure class="cl"><img src="../assets/img/clientes/tienda-glam.webp" alt="Logo de Tienda Glam" width="358" height="400" loading="lazy"><figcaption><b>Tienda Glam</b><span>Venta de zapatillas originales y más.</span><small><i data-lucide="check-circle-2"></i> Stock por talla y color</small></figcaption></figure>
+    </div>
   </div></div></section>
 
   <section class="sec" style="padding-top:64px">

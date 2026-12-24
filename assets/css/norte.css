@@ -857,3 +857,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .rubros-grid a { white-space: nowrap; }
 @media (max-width: 639px) { .ftx__g { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } .ftx__g > div:first-child { grid-column: 1 / -1; } .ftx__g > div:last-child { grid-column: 1 / -1; } }
 .ftx__l li { overflow-wrap: anywhere; }
+/* ---------- Clientes que ya usan Freenorte ---------- */
+.clients { margin-top: 56px; }
+.clients__g { margin-top: 18px; display: grid; gap: 14px; }
+@media (min-width: 700px) { .clients__g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cl { margin: 0; display: flex; align-items: center; gap: 22px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--paper); border: 1px solid var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
+.cl:hover { transform: translateY(-3px); box-shadow: var(--sh); }
+.cl img { height: 132px; width: auto; flex: none; }
+.cl b { display: block; font: 700 21px/1.15 var(--f-disp); letter-spacing: -0.02em; }
+.cl span { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+.cl small { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font: 600 12.5px/1 var(--f-body); }
+.cl small svg { width: 14px; height: 14px; }
+@media (max-width: 420px) { .cl { gap: 16px; padding: 18px; } .cl img { height: 96px; } }
+.clients--rb { padding-block: 40px 0; }
+.clients--rb .clients { margin-top: 0; }
