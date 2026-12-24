@@ -216,14 +216,65 @@
         <p class="lede">Pasa de anotar a mano a controlar cada venta, cada producto y tu cierre diario desde el primer día.</p>
       </div>
 
-      <ol class="track" id="track">
-        <span class="track__rail" aria-hidden="true"><span class="track__fill"></span></span>
-        <li class="stp"><span class="stp__dot"></span><span class="stp__n">01</span><h3>Del cuaderno…</h3><p>Dejas atrás las libretas, los cálculos a mano y el stock perdido.</p></li>
-        <li class="stp"><span class="stp__dot"></span><span class="stp__n">02</span><h3>…al código de barras</h3><p>Usa la cámara del celular sin pistola lectora, o conecta una pistola USB.</p></li>
-        <li class="stp"><span class="stp__dot"></span><span class="stp__n">03</span><h3>Vendes en segundos</h3><p>Cobras rápido, el total se calcula solo y el stock se descuenta al instante.</p></li>
-        <li class="stp"><span class="stp__dot"></span><span class="stp__n">04</span><h3>Entregas boleta interna</h3><p>Impresa o por WhatsApp. <em>No reemplaza la boleta electrónica del SII.</em></p></li>
-        <li class="stp stp--end"><span class="stp__dot"></span><span class="stp__n">05</span><h3>Y sabes cuánto ganaste</h3><p>Al cerrar el día miras tu resumen, arqueo de caja y productos más vendidos.</p></li>
-      </ol>
+      <div class="story">
+        <ol class="track" id="track">
+          <span class="track__rail" aria-hidden="true"><span class="track__fill"></span></span>
+          <li class="stp" data-i="0">
+            <span class="stp__dot"></span><span class="stp__n">01</span><h3>Del cuaderno…</h3><p>Dejas atrás las libretas, los cálculos a mano y el stock perdido.</p>
+            <figure class="stp__fig fig-note" aria-hidden="true">
+              <div class="note">
+                <span class="note__h">Ventas martes</span>
+                <span><b>Pan amasado</b><b>1.500</b></span>
+                <span><b>Bebida 1,5 L</b><b>2.200</b></span>
+                <span class="tach"><b>Galletas</b><b>1.800</b></span>
+                <span><b>Fiado Sra. Rosa</b><b>¿?</b></span>
+                <span class="note__q">Total: ¿cuánto vendí?</span>
+              </div>
+              <span class="fig-tag fig-tag--bad"><i data-lucide="alert-triangle"></i> Stock perdido</span>
+            </figure>
+          </li>
+          <li class="stp" data-i="1">
+            <span class="stp__dot"></span><span class="stp__n">02</span><h3>…al código de barras</h3><p>Usa la cámara del celular sin pistola lectora, o conecta una pistola USB.</p>
+            <figure class="stp__fig fig-shot" aria-hidden="true">
+              <img src="assets/img/sistemas/celu-vender.jpg" alt="" loading="lazy">
+              <span class="scanline"></span>
+              <span class="fig-tag"><i data-lucide="scan-barcode"></i> 7800031504613 · Ampolleta LED ✓</span>
+            </figure>
+          </li>
+          <li class="stp" data-i="2">
+            <span class="stp__dot"></span><span class="stp__n">03</span><h3>Vendes en segundos</h3><p>Cobras rápido, el total se calcula solo y el stock se descuenta al instante.</p>
+            <figure class="stp__fig fig-shot" aria-hidden="true">
+              <img src="assets/img/sistemas/celu-vender-productos.jpg" alt="" loading="lazy">
+              <span class="fig-tag fig-tag--cu"><i data-lucide="shopping-cart"></i> 3 productos · $4.970</span>
+            </figure>
+          </li>
+          <li class="stp" data-i="3">
+            <span class="stp__dot"></span><span class="stp__n">04</span><h3>Entregas boleta interna</h3><p>Impresa o por WhatsApp. <em>No reemplaza la boleta electrónica del SII.</em></p>
+            <figure class="stp__fig fig-tick" aria-hidden="true">
+              <div class="mini-tk">
+                <b>MINIMARKET DON JUAN</b><small>Comprobante N° 000158</small>
+                <div><span>1× Agua 500 ml</span><span>$890</span></div>
+                <div><span>1× Ampolleta LED</span><span>$1.990</span></div>
+                <div><span>1× Bebida 1,5 L</span><span>$2.090</span></div>
+                <div class="t"><span>TOTAL</span><span>$4.970</span></div>
+                <svg class="mini-bc" data-bc="200000000158" viewBox="0 0 95 30" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="bub bub--fig">Te envío tu comprobante. ¡Gracias por tu compra!<small><i data-lucide="file-text"></i> comprobante-0158.pdf</small></div>
+            </figure>
+          </li>
+          <li class="stp stp--end" data-i="4">
+            <span class="stp__dot"></span><span class="stp__n">05</span><h3>Y sabes cuánto ganaste</h3><p>Al cerrar el día miras tu resumen, arqueo de caja y productos más vendidos.</p>
+            <figure class="stp__fig fig-shot" aria-hidden="true">
+              <img src="assets/img/sistemas/celu-inicio.jpg" alt="" loading="lazy">
+              <span class="fig-tag fig-tag--ok"><i data-lucide="trending-up"></i> Ganancia de hoy $8.100 · 46% margen</span>
+            </figure>
+          </li>
+        </ol>
+        <div class="stage" aria-hidden="true">
+          <div class="stage__ph"><div class="stage__scr" id="stage"></div></div>
+          <div class="stage__dots" id="stagedots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
 
       <div class="bh rv">
         <h3>Todo esto viene en todos los sistemas</h3>

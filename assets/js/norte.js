@@ -315,15 +315,32 @@
     if (desk.matches) showDetail(C.sel);
   }
 
-  /* ---------- Pasos que se encienden con el scroll ---------- */
+  /* ---------- Pasos con pantallas reales ---------- */
   function initTrack() {
     const tr = $('#track'); if (!tr) return;
     const steps = $$('.stp', tr);
+    const stage = $('#stage'), dots = $$('#stagedots i');
+    // En escritorio, cada figura se copia al teléfono fijo como una escena
+    steps.forEach((s, i) => {
+      const f = $('.stp__fig', s); if (!f || !stage) return;
+      const sc = document.createElement('div'); sc.className = 'scene' + (i === 0 ? ' on' : ''); sc.dataset.i = i;
+      sc.appendChild(f.cloneNode(true)); stage.appendChild(sc);
+    });
+    $$('.mini-bc').forEach((svg) => drawBars(svg, svg.dataset.bc, '#15171F'));
+    let cur = -1;
+    const setCur = (i) => {
+      if (i === cur) return; cur = i;
+      steps.forEach((s, k) => s.classList.toggle('cur', k === i));
+      $$('.scene', stage).forEach((sc) => sc.classList.toggle('on', +sc.dataset.i === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    };
     const upd = () => {
       const r = tr.getBoundingClientRect(), vh = window.innerHeight;
-      const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.2)));
+      const p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
       tr.style.setProperty('--p', RM ? 1 : p);
-      steps.forEach((s, i) => s.classList.toggle('lit', RM || p >= (i + 0.2) / steps.length));
+      let a = 0;
+      steps.forEach((s, i) => { const b = s.getBoundingClientRect(); if (b.top < vh * 0.6) a = i; s.classList.toggle('lit', RM || b.top < vh * 0.72); });
+      setCur(a);
     };
     upd(); window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
   }
