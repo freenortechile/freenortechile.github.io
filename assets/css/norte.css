@@ -719,3 +719,70 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .scene .fig-note, .scene .fig-tick { display: grid !important; place-items: center; align-content: center; }
 .scene .fig-note .note { margin-top: -30px; }
+
+/* =========================================================
+   Páginas por rubro (ferretería, botillería, minimarket…)
+   ========================================================= */
+.rb-hero { position: relative; background: radial-gradient(120% 90% at 80% 0%, #1B2654 0%, var(--night) 60%); color: #E8ECF8; overflow: hidden; padding: calc(var(--nav-h) + 40px) 0 0; }
+.rb-hero canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rb-hero__g { position: relative; z-index: 2; display: grid; gap: 40px; align-items: center; padding-bottom: 30px; }
+@media (min-width: 960px) { .rb-hero__g { grid-template-columns: 1.1fr .9fr; gap: 56px; padding-bottom: 60px; } }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font: 500 13px/1.3 var(--f-mono); color: #8E98B8; }
+.crumbs a { color: #C9D2EC; text-decoration: underline; text-underline-offset: 3px; }
+.rb-hero h1 { margin-top: 20px; font-size: clamp(38px, 6vw, 68px); line-height: 1; color: #fff; letter-spacing: -0.04em; }
+.rb-hero h1 em { font-style: normal; color: var(--star); }
+.rb-hero__lede { margin-top: 20px; font-size: clamp(17px, 1.7vw, 19px); color: #B9C3DF; max-width: 560px; }
+.rb-hero__ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.rb-hero__ctas .btn { flex: 1 1 220px; }
+@media (min-width: 560px) { .rb-hero__ctas .btn { flex: 0 0 auto; } }
+.rb-chips { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.rb-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); font: 500 14px/1 var(--f-body); color: #DCE3F5; }
+.rb-chips svg { width: 15px; height: 15px; color: var(--star); }
+.rb-vid { position: relative; border-radius: var(--r-xl); overflow: hidden; background: #000; box-shadow: 0 50px 90px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); aspect-ratio: 4 / 5; max-height: 560px; display: flex; justify-content: center; }
+.rb-vid img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px); opacity: .55; transform: scale(1.15); }
+.rb-vid video { position: relative; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.rb-vid figcaption { position: absolute; left: 14px; bottom: 14px; right: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(10,15,31,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 600 14px/1.3 var(--f-body); color: #fff; display: flex; align-items: center; gap: 8px; }
+.rb-vid figcaption svg { width: 17px; height: 17px; color: var(--star); flex: none; }
+.rb-feats { display: grid; gap: 14px; }
+@media (min-width: 700px) { .rb-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1060px) { .rb-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rf { padding: 26px; border-radius: var(--r-lg); background: var(--paper); border: 1px solid var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
+.rf:hover { transform: translateY(-4px); box-shadow: var(--sh); }
+.rf--big { background: var(--night); color: #C9D2EC; border-color: var(--night); }
+@media (min-width: 1060px) { .rf--big { grid-row: span 2; display: flex; flex-direction: column; } }
+.rf__ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--copper-soft); color: var(--copper-700); }
+.rf--big .rf__ic { background: rgba(255,230,168,.12); color: var(--star); }
+.rf__ic svg { width: 22px; height: 22px; }
+.rf h3 { margin-top: 18px; font-size: 24px; letter-spacing: -0.025em; }
+.rf--big h3 { color: #fff; font-size: clamp(28px, 3vw, 36px); }
+.rf p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); }
+.rf--big p { color: #AEB8D6; font-size: 16.5px; }
+.rf__ex { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.16); font: 400 13.5px/1.6 var(--f-mono); color: #E8ECF8; }
+@media (min-width: 1060px) { .rf--big .rf__ex { margin-top: auto; } }
+.rf__ex div { display: flex; justify-content: space-between; gap: 10px; }
+.rf__ex .t { border-top: 1px dashed rgba(255,255,255,.2); margin-top: 6px; padding-top: 6px; color: var(--star); font-weight: 700; }
+.rb-pain { display: grid; gap: 18px; }
+@media (min-width: 960px) { .rb-pain { grid-template-columns: 1fr 1fr; gap: 28px; } }
+.pain { padding: 26px; border-radius: var(--r-lg); }
+.pain--before { background: var(--sand-2); }
+.pain--after { background: var(--paper); border: 1.5px solid var(--ink); }
+.pain h3 { font-size: 22px; display: flex; align-items: center; gap: 10px; }
+.pain h3 svg { width: 22px; height: 22px; }
+.pain--before h3 svg { color: #8C2B1F; }
+.pain--after h3 svg { color: var(--ok); }
+.pain ul { margin-top: 16px; display: grid; gap: 10px; }
+.pain li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 16px; color: var(--ink-2); }
+.pain li svg { width: 18px; height: 18px; margin-top: 3px; }
+.pain--before li svg { color: #8C2B1F; }
+.pain--after li svg { color: var(--ok); }
+.rb-cta { position: relative; overflow: hidden; border-radius: var(--r-xl); background: var(--night); color: #C9D2EC; padding: 40px 26px; display: grid; gap: 22px; }
+@media (min-width: 960px) { .rb-cta { grid-template-columns: 1.3fr .7fr; align-items: center; padding: 56px; } }
+.rb-cta canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; pointer-events: none; }
+.rb-cta > * { position: relative; }
+.rb-cta h2 { color: #fff; font-size: clamp(30px, 4vw, 48px); }
+.rb-cta p { margin-top: 12px; font-size: 17px; }
+.rb-cta__a { display: grid; gap: 10px; }
+.rb-other { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.rb-other a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font: 600 15px/1 var(--f-body); transition: border-color .2s, transform .2s var(--ease); }
+.rb-other a:hover { border-color: var(--ink); transform: translateY(-2px); }
+.rb-other svg { width: 17px; height: 17px; color: var(--copper); }

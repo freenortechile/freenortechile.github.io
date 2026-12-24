@@ -271,6 +271,7 @@
           ${ml ? `<a class="btn btn--ml" href="${s.ml}" target="_blank" rel="noopener">Ver en Mercado Libre · ${s.price}</a>` : ''}
           <a class="btn btn--cu" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Freenorte, quiero cotizar el sistema ' + s.name + ' para mi negocio.')}" target="_blank" rel="noopener"><i data-lucide="message-circle" class="i"></i> Cotizar ${esc(s.name)}</a>
         </div>
+        ${(window.RUBRO_PAGES || {})[s.id] ? `<a class="link" style="display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:14px" href="${window.RUBRO_PAGES[s.id]}">Ver todo sobre ${esc(s.name)} <i data-lucide="arrow-right" class="i-s"></i></a>` : ''}
       </div>`;
   }
   function showDetail(id) {

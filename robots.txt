@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freenortechile.github.io/sitemap.xml

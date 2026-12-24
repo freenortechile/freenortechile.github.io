@@ -72,3 +72,6 @@ window.SYS_VIDEOS = {
       tallerpro: ['taller', true], bellezapro: ['belleza', true], gymnorte: ['gymnorte', true],
       bodegapro: ['bodega', true], faenapro: ['mineria', false], restauranpos: ['restauranpos', false]
     };
+
+// Páginas propias por rubro (para Google)
+window.RUBRO_PAGES = { ferrepos: 'ferreteria-iquique/', botipos: 'botilleria-alto-hospicio/', ventafacil: 'minimarket-iquique/' };
