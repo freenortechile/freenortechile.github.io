@@ -605,6 +605,48 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .caso__b p { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 
 /* ---------- A medida + mapa del norte ---------- */
+.svx { display: grid; gap: 16px; }
+@media (min-width: 700px) { .svx { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1060px) { .svx { grid-template-columns: repeat(3, 1fr); } }
+.sx { background: #fff; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 16px 36px -26px rgba(40,28,10,.4); transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .9s var(--ease); }
+.sx.in:hover { transform: translateY(-6px); box-shadow: 0 1px 0 var(--line), 0 28px 50px -24px rgba(200,97,44,.45); }
+.sx__v { background: radial-gradient(120% 140% at 0% 0%, #1a2350 0%, #0B1022 60%); height: 112px; display: grid; place-items: center; }
+.sx__v svg { width: 100%; max-width: 260px; height: 92px; }
+.sx__b { padding: 18px 20px 22px; position: relative; }
+.sx__i { position: absolute; top: -22px; right: 18px; width: 44px; height: 44px; border-radius: 14px; background: var(--copper); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 20px -8px rgba(200,97,44,.7); transition: transform .4s var(--ease); }
+.sx:hover .sx__i { transform: rotate(-8deg) scale(1.08); }
+.sx__i svg { width: 22px; height: 22px; }
+.sx h3 { font-size: 20px; letter-spacing: -0.02em; padding-right: 50px; }
+.sx p { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+/* micro-animaciones */
+.vz-code rect { animation: vzType 4s var(--ease) infinite; }
+.vz-code rect:nth-child(1) { --w: 120px; } .vz-code rect:nth-child(2) { --w: 150px; animation-delay: .35s; } .vz-code rect:nth-child(3) { --w: 96px; animation-delay: .7s; } .vz-code rect:nth-child(4) { --w: 132px; animation-delay: 1.05s; }
+@keyframes vzType { 0% { width: 0; } 30%, 85% { width: var(--w); } 100% { width: 0; } }
+.vz-cur { animation: vzCur 4s steps(1) infinite, vzBlink .8s steps(1) infinite; }
+@keyframes vzCur { 0% { transform: translateX(20px); } 30% { transform: translateX(152px); } }
+@keyframes vzBlink { 50% { opacity: 0; } }
+.vz-web rect, .vz-phone rect:not(:first-child) { transform-box: fill-box; transform-origin: left; animation: vzGrow 5s var(--ease) infinite; }
+.vz-web rect:nth-child(2) { animation-delay: .3s; } .vz-web rect:nth-child(3) { animation-delay: .55s; }
+.vz-phone rect:nth-child(2) { animation-delay: .8s; } .vz-phone rect:nth-child(3) { animation-delay: 1s; } .vz-phone rect:nth-child(4) { animation-delay: 1.2s; }
+@keyframes vzGrow { 0% { transform: scaleX(0); opacity: 0; } 18%, 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.vz-app > g { animation: vzRow 4.5s var(--ease) infinite; }
+.vz-app > g:nth-child(2) { animation-delay: .25s; } .vz-app > g:nth-child(3) { animation-delay: .5s; }
+@keyframes vzRow { 0% { transform: translateX(-24px); opacity: 0; } 15%, 85% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+.vz-bars rect { fill: #2f3a66; transform-box: fill-box; transform-origin: bottom; animation: vzBar 4s var(--ease) infinite; }
+.vz-bars rect:nth-child(4) { fill: var(--copper); }
+.vz-bars rect:nth-child(2) { animation-delay: .15s; } .vz-bars rect:nth-child(3) { animation-delay: .3s; } .vz-bars rect:nth-child(4) { animation-delay: .45s; }
+@keyframes vzBar { 0% { transform: scaleY(0); } 25%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+.vz-line { stroke-dasharray: 100; animation: vzDraw 4s var(--ease) infinite; }
+@keyframes vzDraw { 0% { stroke-dashoffset: 100; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
+.vz-dot { transform-box: fill-box; transform-origin: center; animation: vzPop 4s var(--ease) infinite; }
+@keyframes vzPop { 0%, 40% { transform: scale(0); } 50% { transform: scale(1.5); } 60%, 85% { transform: scale(1); } 100% { transform: scale(0); } }
+.vz-node rect { animation: vzGlow 2.6s ease-in-out infinite; } .vz-node rect:nth-child(2) { animation-delay: 1.3s; } .vz-node rect:nth-child(3) { animation-delay: 2.5s; }
+@keyframes vzGlow { 0%, 100% { fill: #1b2240; } 10% { fill: #33407a; } 25% { fill: #1b2240; } }
+.vz-gear > * { transform-origin: 0 0; animation: vzSpin 8s linear infinite; }
+@keyframes vzSpin { to { transform: rotate(360deg); } }
+.vz-pulse { stroke-dasharray: 100; animation: vzBeat 2.2s linear infinite; }
+@keyframes vzBeat { 0% { stroke-dashoffset: 100; } 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .sx__v *, .sx__v svg * { animation: none !important; } .vz-code rect { width: var(--w); } .vz-pkt { display: none; } }
 .serv { display: grid; border-top: 1px solid var(--line-2); }
 @media (min-width: 700px) { .serv { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1060px) { .serv { grid-template-columns: repeat(3, 1fr); } }
